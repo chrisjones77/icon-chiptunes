@@ -1,0 +1,32 @@
+{
+  "order": [
+    "Prior ICON2 DAC trio",
+    "ChipTune Hero octave-owned trio"
+  ],
+  "solo_register_checks": {
+    "bass": {
+      "solo_windows": 440,
+      "median_explained_power": 0.9999
+    },
+    "guitar": {
+      "solo_windows": 199,
+      "median_explained_power": 0.9995
+    },
+    "mandolin": {
+      "solo_windows": 672,
+      "median_explained_power": 0.9987
+    }
+  },
+  "anchors": [
+    {
+      "offset": 1.419421554588364,
+      "alarm_match": 0.8626495509497061,
+      "scale": 1.0002310397519978
+    },
+    {
+      "offset": 1.3885196012997554,
+      "alarm_match": 0.8646014440380042,
+      "scale": 1.0005830306942367
+    }
+  ]
+}

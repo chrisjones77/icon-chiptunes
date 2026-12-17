@@ -1,0 +1,39 @@
+{
+  "order": [
+    "Chorus Bass",
+    "Smoother choruses"
+  ],
+  "previous_capture_sha256": "73864c374b9f79185227095327359a2c081a4ca47e676fa593af9eac4512a4d4",
+  "smoother_capture_sha256": "bef5d59d94911849b8a72a246057fb21ed53cf5e459b2c6f2c9a4369d1a65524",
+  "capture_midrange_agreement": [
+    0.9976744186046511,
+    1.0
+  ],
+  "choruses": [
+    {
+      "chorus": 1,
+      "reference_slots": 6,
+      "previous_match": 5,
+      "smoother_match": 5,
+      "previous_note_attacks": 50,
+      "smoother_note_attacks": 48
+    },
+    {
+      "chorus": 2,
+      "reference_slots": 50,
+      "previous_match": 43,
+      "smoother_match": 43,
+      "previous_note_attacks": 52,
+      "smoother_note_attacks": 50
+    },
+    {
+      "chorus": 3,
+      "reference_slots": 27,
+      "previous_match": 18,
+      "smoother_match": 19,
+      "previous_note_attacks": 58,
+      "smoother_note_attacks": 48
+    }
+  ],
+  "interpretation": "Note attacks are estimated from the score. The captured pitch comparison uses estimated source vocal pitches."
+}

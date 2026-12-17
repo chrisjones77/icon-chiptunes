@@ -1,0 +1,55 @@
+{
+  "order": [
+    "Hero string trio",
+    "Hero full DAC band"
+  ],
+  "pipe_strikes": 38,
+  "pipe_midi_range": [
+    24,
+    35
+  ],
+  "kit_checks": {
+    "pump": {
+      "isolated_windows": 80,
+      "median_correlation": 1.0
+    },
+    "rim": {
+      "isolated_windows": 41,
+      "median_correlation": 0.973
+    },
+    "brush": {
+      "isolated_windows": 14,
+      "median_correlation": 0.904
+    },
+    "pipe": {
+      "isolated_windows": 13,
+      "median_correlation": 0.994
+    }
+  },
+  "solo_register_checks": {
+    "bass": {
+      "solo_windows": 242,
+      "median_explained_power": 0.9999
+    },
+    "guitar": {
+      "solo_windows": 153,
+      "median_explained_power": 0.9995
+    },
+    "mandolin": {
+      "solo_windows": 527,
+      "median_explained_power": 0.9987
+    }
+  },
+  "anchors": [
+    {
+      "offset": 1.3885196012997554,
+      "alarm_match": 0.8646014440380042,
+      "scale": 1.0005830306942367
+    },
+    {
+      "offset": 1.3582248167192565,
+      "alarm_match": 0.8593775231366281,
+      "scale": 1.0005830306942367
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "source_sha256": "052385c77ba6bf98919ffb49db05d3d691dbd022ad28c3310fc76da34d7b4923",
+  "lead_midi_sha256": "69debadab6bd592357483a44ee5f9e82dc4864097e7af554468b83f02db20eeb",
+  "capture_alignment": {
+    "first_icon": {
+      "sha256": "7ee95b2a3f57ebedef47f2fb4ddecac8e6cc5752a9d0f576df39d34b77534b3c",
+      "origin": 2.7949999999999977,
+      "scale": 0.9992499999999993,
+      "midrange_pitch_check_slots": 2421,
+      "within_score_exact_agreement": 0.9995869475423379
+    },
+    "lead_first_icon": {
+      "sha256": "8c6a894a2ad2d45bf2352a39344196e8be770c1bc7d7028397623cadee4bd9ee",
+      "origin": 2.7949999999999977,
+      "scale": 0.9992499999999993,
+      "midrange_pitch_check_slots": 1718,
+      "within_score_exact_agreement": 0.9965075669383003
+    }
+  },
+  "method": "Actual captured speaker pitch versus agreeing CREPE Tiny / YIN estimates from a vocal stem, with a separate YIN-only comparison",
+  "listening_order": [
+    "Original recording",
+    "First native ICON capture",
+    "Lead-first native ICON capture"
+  ],
+  "audition_adjustments": "mono, source time alignment, per-excerpt peak match, 0.75 s silence between excerpts",
+  "scope": "pitch agreement only; estimated vocal pitches, sparse first-chorus reference, no independent listener assessment",
+  "choruses": [
+    {
+      "chorus": 1,
+      "source_seconds": [
+        38.56,
+        51.3
+      ],
+      "consensus": {
+        "first_icon": {
+          "slots": 6,
+          "exact": 4,
+          "pitch_class": 5
+        },
+        "lead_first_icon": {
+          "slots": 6,
+          "exact": 5,
+          "pitch_class": 5
+        }
+      },
+      "yin_only": {
+        "first_icon": {
+          "slots": 12,
+          "exact": 7,
+          "pitch_class": 7
+        },
+        "lead_first_icon": {
+          "slots": 12,
+          "exact": 8,
+          "pitch_class": 8
+        }
+      },
+      "score_sounding_slots": {
+        "first_icon": 244,
+        "lead_first_icon": 175,
+        "total": 255
+      },
+      "title_hook": {
+        "source_seconds": [
+          47.64,
+          48.7
+        ],
+        "first_icon": {
+          "slots": 3,
+          "exact": 3,
+          "pitch_class": 3
+        },
+        "lead_first_icon": {
+          "slots": 3,
+          "exact": 3,
+          "pitch_class": 3
+        }
+      }
+    },
+    {
+      "chorus": 2,
+      "source_seconds": [
+        72.42,
+        85.92
+      ],
+      "consensus": {
+        "first_icon": {
+          "slots": 50,
+          "exact": 34,
+          "pitch_class": 37
+        },
+        "lead_first_icon": {
+          "slots": 50,
+          "exact": 43,
+          "pitch_class": 43
+        }
+      },
+      "yin_only": {
+        "first_icon": {
+          "slots": 61,
+          "exact": 39,
+          "pitch_class": 42
+        },
+        "lead_first_icon": {
+          "slots": 61,
+          "exact": 40,
+          "pitch_class": 40
+        }
+      },
+      "score_sounding_slots": {
+        "first_icon": 253,
+        "lead_first_icon": 142,
+        "total": 270
+      }
+    },
+    {
+      "chorus": 3,
+      "source_seconds": [
+        131.98,
+        147.88
+      ],
+      "consensus": {
+        "first_icon": {
+          "slots": 27,
+          "exact": 14,
+          "pitch_class": 14
+        },
+        "lead_first_icon": {
+          "slots": 27,
+          "exact": 18,
+          "pitch_class": 18
+        }
+      },
+      "yin_only": {
+        "first_icon": {
+          "slots": 38,
+          "exact": 17,
+          "pitch_class": 18
+        },
+        "lead_first_icon": {
+          "slots": 38,
+          "exact": 20,
+          "pitch_class": 21
+        }
+      },
+      "score_sounding_slots": {
+        "first_icon": 243,
+        "lead_first_icon": 147,
+        "total": 318
+      }
+    }
+  ]
+}

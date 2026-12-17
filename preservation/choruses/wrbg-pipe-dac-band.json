@@ -1,0 +1,75 @@
+{
+  "kit_checks": {
+    "pump": {
+      "isolated_windows": 96,
+      "median_correlation": 1.0
+    },
+    "rim": {
+      "isolated_windows": 42,
+      "median_correlation": 0.973
+    },
+    "brush": {
+      "isolated_windows": 30,
+      "median_correlation": 0.91
+    },
+    "pipe": {
+      "isolated_windows": 10,
+      "median_correlation": 0.998
+    }
+  },
+  "order": [
+    "ICON2 DAC trio",
+    "12.5 kHz DAC band"
+  ],
+  "slots_ms": 50,
+  "alarm_alignment": [
+    {
+      "score_offset_s": 1.419421554588364,
+      "median_alarm_window_correlation": 0.8626495509497061,
+      "capture_seconds_per_score_second": 1.0002310397519978
+    },
+    {
+      "score_offset_s": 1.3910594718464693,
+      "median_alarm_window_correlation": 0.8642653764797943,
+      "capture_seconds_per_score_second": 1.0005792705536076
+    }
+  ],
+  "choruses": [
+    {
+      "chorus": 1,
+      "source_seconds": [
+        38.56,
+        51.3
+      ],
+      "harmony_slots": 78,
+      "all_three_slots": 72,
+      "resolved_windows": 61,
+      "median_lead_above_harmony_db": 13.1,
+      "percussion_slots": 132
+    },
+    {
+      "chorus": 2,
+      "source_seconds": [
+        72.42,
+        85.92
+      ],
+      "harmony_slots": 66,
+      "all_three_slots": 60,
+      "resolved_windows": 48,
+      "median_lead_above_harmony_db": 13.07,
+      "percussion_slots": 139
+    },
+    {
+      "chorus": 3,
+      "source_seconds": [
+        131.98,
+        147.88
+      ],
+      "harmony_slots": 74,
+      "all_three_slots": 35,
+      "resolved_windows": 54,
+      "median_lead_above_harmony_db": 13.02,
+      "percussion_slots": 164
+    }
+  ]
+}

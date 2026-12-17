@@ -32,3 +32,5 @@ Follow the project README in that lab. Keep sibling projects together. Historica
 ## Archive boundaries
 
 The project folders contain source, musical inputs, selected prepared banks, score tables, picture data and test records. The archive excludes system disks, ROMs, compiler and guest executables, caches, full renders and raw emulator captures. Selected files in ignored build and dist directories are tracked explicitly. Preserve the music and third-party notices. The [emulator license](EMULATOR-LICENSE.txt) applies to emulator-derived code. Keep source recordings and stems private.
+
+[Preserved chorus reports, melody analysis and original conversion skill](preservation/)

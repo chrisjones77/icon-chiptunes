@@ -1,0 +1,135 @@
+{
+  "order": [
+    "Lead-first native ICON capture",
+    "Chorus-bass native ICON capture"
+  ],
+  "audio_preparation": "mono, aligned to source time, shared gain for each pair, 0.75 s separation",
+  "lead_first_capture_sha256": "8c6a894a2ad2d45bf2352a39344196e8be770c1bc7d7028397623cadee4bd9ee",
+  "bass_capture_sha256": "73864c374b9f79185227095327359a2c081a4ca47e676fa593af9eac4512a4d4",
+  "lead_first_midrange_agreement_with_score": 0.9988358556461001,
+  "bass_edition_midrange_agreement_with_score": 0.9976744186046511,
+  "lead_slots_changed": 0,
+  "pitch_probe": "Mid-slot rising-crossing period; out-of-range captures retried within the same slot to reject attack ringing.",
+  "captured_bass_fills": [
+    {
+      "chorus": 1,
+      "source_seconds": [
+        42.2,
+        42.300000000000004
+      ],
+      "treatment": "source-time",
+      "expected_midi": 52,
+      "captured_midi": 52,
+      "lead_first_rms": 2.4315246806213237e-05,
+      "bass_edition_rms": 0.2476893286766572
+    },
+    {
+      "chorus": 1,
+      "source_seconds": [
+        44.35,
+        44.5
+      ],
+      "treatment": "source-time",
+      "expected_midi": 47,
+      "captured_midi": 47,
+      "lead_first_rms": 6.0202925336281825e-05,
+      "bass_edition_rms": 0.2493221463035867
+    },
+    {
+      "chorus": 2,
+      "source_seconds": [
+        78.65,
+        78.75
+      ],
+      "treatment": "source-time",
+      "expected_midi": 47,
+      "captured_midi": 47,
+      "lead_first_rms": 0.00011728153419197084,
+      "bass_edition_rms": 0.2535909667676461
+    },
+    {
+      "chorus": 2,
+      "source_seconds": [
+        80.85000000000001,
+        80.95
+      ],
+      "treatment": "source-time",
+      "expected_midi": 33,
+      "captured_midi": 33,
+      "lead_first_rms": 0.0001042591160501814,
+      "bass_edition_rms": 0.250760701166075
+    },
+    {
+      "chorus": 3,
+      "source_seconds": [
+        132.05,
+        132.20000000000002
+      ],
+      "treatment": "carry",
+      "expected_midi": 39,
+      "captured_midi": 39,
+      "lead_first_rms": 2.4322706517932922e-05,
+      "bass_edition_rms": 0.2451635041222345
+    },
+    {
+      "chorus": 3,
+      "source_seconds": [
+        145.0,
+        145.1
+      ],
+      "treatment": "source-time",
+      "expected_midi": 47,
+      "captured_midi": 47,
+      "lead_first_rms": 0.0001434483255354087,
+      "bass_edition_rms": 0.24561004248788032
+    },
+    {
+      "chorus": 3,
+      "source_seconds": [
+        146.5,
+        146.65
+      ],
+      "treatment": "carry",
+      "expected_midi": 45,
+      "captured_midi": 45,
+      "lead_first_rms": 7.921955502072164e-05,
+      "bass_edition_rms": 0.24997740068348104
+    },
+    {
+      "chorus": 3,
+      "source_seconds": [
+        147.20000000000002,
+        147.35
+      ],
+      "treatment": "carry",
+      "expected_midi": 35,
+      "captured_midi": 35,
+      "lead_first_rms": 7.486133869907847e-05,
+      "bass_edition_rms": 0.24852389408345177
+    }
+  ],
+  "original_vocal_pitch_agreement": [
+    {
+      "chorus": 1,
+      "agreed_vocal_pitch_slots": 6,
+      "lead_first_exact": 5,
+      "bass_edition_exact": 5,
+      "bass_fills": 2
+    },
+    {
+      "chorus": 2,
+      "agreed_vocal_pitch_slots": 50,
+      "lead_first_exact": 43,
+      "bass_edition_exact": 43,
+      "bass_fills": 2
+    },
+    {
+      "chorus": 3,
+      "agreed_vocal_pitch_slots": 27,
+      "lead_first_exact": 18,
+      "bass_edition_exact": 18,
+      "bass_fills": 4
+    }
+  ],
+  "limits": "Pitch agreement is a machine comparison against an estimated source vocal, not listening acceptance."
+}

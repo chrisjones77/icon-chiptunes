@@ -1,0 +1,55 @@
+{
+  "order": [
+    "ICON2 DAC duet",
+    "ICON2 DAC trio"
+  ],
+  "slots_ms": 50,
+  "alarm_alignment": [
+    {
+      "score_offset_s": 1.4086167800453495,
+      "correlation": 0.7466528475489551
+    },
+    {
+      "score_offset_s": 1.4445804988662019,
+      "correlation": 0.7614119309981001
+    }
+  ],
+  "choruses": [
+    {
+      "chorus": 1,
+      "source_seconds": [
+        38.56,
+        51.3
+      ],
+      "harmony_slots": 78,
+      "all_three_slots": 72,
+      "resolved_windows": 61,
+      "median_lead_above_harmony_db": 14.18,
+      "median_harmony_gain_over_duet_at_same_pitch_db": 45.14
+    },
+    {
+      "chorus": 2,
+      "source_seconds": [
+        72.42,
+        85.92
+      ],
+      "harmony_slots": 66,
+      "all_three_slots": 60,
+      "resolved_windows": 48,
+      "median_lead_above_harmony_db": 14.2,
+      "median_harmony_gain_over_duet_at_same_pitch_db": 39.62
+    },
+    {
+      "chorus": 3,
+      "source_seconds": [
+        131.98,
+        147.88
+      ],
+      "harmony_slots": 74,
+      "all_three_slots": 35,
+      "resolved_windows": 54,
+      "median_lead_above_harmony_db": 14.19,
+      "median_harmony_gain_over_duet_at_same_pitch_db": 45.46
+    }
+  ]
+}
