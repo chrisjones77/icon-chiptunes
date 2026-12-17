@@ -1,0 +1,14 @@
+{
+  "Synth": {
+    "attacks": 812,
+    "active_ticks": 3411
+  },
+  "Keyboard": {
+    "attacks": 81,
+    "active_ticks": 269
+  },
+  "Bass": {
+    "attacks": 371,
+    "active_ticks": 1346
+  }
+}

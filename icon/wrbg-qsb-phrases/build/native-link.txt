@@ -1,0 +1,5 @@
+Linking...
+Segment:1   0000 to 3008 (12297 bytes)
+Segment:2   0000 to 04C3 (1220 bytes)
+Segment:3   04C4 to C713 (49744 bytes)
+Total size is F71D (63261) bytes

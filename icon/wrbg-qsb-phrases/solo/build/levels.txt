@@ -1,0 +1,4 @@
+peak=0.10076965
+samples=4851236
+frames=3300
+dac_frames=3250

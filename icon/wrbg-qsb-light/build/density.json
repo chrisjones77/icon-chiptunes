@@ -1,0 +1,32 @@
+{
+  "before": {
+    "attacks": [
+      978,
+      899,
+      1109
+    ],
+    "active_ticks": [
+      3724,
+      3609,
+      4116
+    ],
+    "three_parts": 3081,
+    "mean_voices": 2.6447216447216446,
+    "drum_hits": 1142
+  },
+  "after": {
+    "attacks": [
+      661,
+      439,
+      57
+    ],
+    "active_ticks": [
+      3546,
+      1515,
+      198
+    ],
+    "three_parts": 0,
+    "mean_voices": 1.2148302148302148,
+    "drum_hits": 272
+  }
+}

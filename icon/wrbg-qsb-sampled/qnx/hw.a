@@ -1,0 +1,236 @@
+; Native QNX 2 / ICON kernel services. Arguments use Quantum C stack ABI.
+        seg 1
+<track_start>:
+        mov ax,#46
+        int 92
+        ret
+<track_stop>:
+        mov ax,#47
+        int 92
+        ret
+<track_x>:
+        mov ax,#48
+        int 92
+        ret
+<track_y>:
+        mov ax,#49
+        int 92
+        ret
+<nv_read>:
+        mov ax,#45
+        int 92
+        ret
+<speech_tid>:
+        mov ax,#5
+        int 112
+        ret
+<irq_disable>:
+        cli
+        ret
+<irq_enable>:
+        sti
+        ret
+<out_word>:
+        push bp
+        mov bp,sp
+        push dx
+        mov dx,4[bp]
+        mov ax,6[bp]
+    b   data 239
+        pop dx
+        pop bp
+        ret
+<machine_kind>:
+        mov ax,#19
+        int 92
+        ret
+<in_word>:
+        push bp
+        mov bp,sp
+        push dx
+        mov dx,4[bp]
+    b   data 237
+        pop dx
+        pop bp
+        ret
+; Mix one wavetable directly into signed PCM. AX returns the next phase.
+<tone_mix>:
+        push bp
+        mov bp,sp
+        push bx
+        push cx
+        push dx
+        push si
+        push di
+        mov di,4[bp]
+        mov si,6[bp]
+        mov dx,8[bp]
+        mov cx,12[bp]
+<tone_loop>:
+        xor bx,bx
+        mov bl,dh
+        shl bx,1
+        add bx,si
+        mov ax,0[bx]
+        add 0[di],ax
+        add di,#2
+        add dx,10[bp]
+        loop <tone_loop>
+        mov ax,dx
+        pop di
+        pop si
+        pop dx
+        pop cx
+        pop bx
+        pop bp
+        ret
+<robot_mix>:
+        push bp
+        mov bp,sp
+        push bx
+        push cx
+        push dx
+        push si
+        push di
+        mov di,4[bp]
+        mov si,6[bp]
+        mov dx,8[bp]
+        mov cx,12[bp]
+<robot_loop>:
+        xor bx,bx
+        mov bl,dh
+        add bx,si
+        mov al,0[bx]
+; IMUL byte [BP+14] multiplies the signed sample by its frame gain.
+    b   data 246,110,14
+        add 0[di],ax
+        add di,#2
+        add dx,10[bp]
+        loop <robot_loop>
+        mov ax,dx
+        pop di
+        pop si
+        pop dx
+        pop cx
+        pop bx
+        pop bp
+        ret
+; LZ4 block: far source segment/offset and byte count, near destination.
+<unpack_frame>:
+        push bp
+        mov bp,sp
+        push ds
+        push es
+        push si
+        push di
+        push bx
+        push cx
+        push dx
+        mov ax,ds
+        mov es,ax
+        mov ds,4[bp]
+        mov si,6[bp]
+        mov dx,8[bp]
+        add dx,si
+        mov di,10[bp]
+        cld
+<next_token>:
+        lodsb
+        mov bl,al
+        xor cx,cx
+        mov cl,al
+    b   data 193,233,4
+        call <extended_length>
+    b   data 243,164
+        cmp si,dx
+        jae <frame_ready>
+        lodsw
+        push si
+        mov si,di
+        sub si,ax
+        xor cx,cx
+        mov cl,bl
+        and cx,#15
+        pop ax
+        xchg ax,si
+        call <extended_length_saved>
+        add cx,#4
+        push si
+        mov si,ax
+        push ds
+        push es
+        pop ds
+    b   data 243,164
+        pop ds
+        pop si
+        jmp <next_token>
+<extended_length_saved>:
+        push ax
+        call <extended_length>
+        pop ax
+        ret
+<extended_length>:
+        cmp cx,#15
+        jne <len_done>
+<len_more>:
+        xor ax,ax
+        lodsb
+        add cx,ax
+        cmp al,#255
+        je <len_more>
+<len_done>:
+        ret
+<frame_ready>:
+        pop dx
+        pop cx
+        pop bx
+        pop di
+        pop si
+        pop es
+        pop ds
+        pop bp
+        ret
+; Copy changed byte runs from near memory into the packed display bitmap.
+<patch_frame>:
+        push bp
+        mov bp,sp
+        push es
+        push si
+        push di
+        push cx
+        mov es,4[bp]
+        mov si,6[bp]
+        cld
+<next_run>:
+        lodsw
+        mov di,ax
+        lodsw
+        mov cx,ax
+        or cx,cx
+        jz <runs_done>
+    b   data 243,164
+        jmp <next_run>
+<runs_done>:
+        pop cx
+        pop di
+        pop si
+        pop es
+        pop bp
+        ret
+        seg 3
+        export <unpack_frame>
+        export <patch_frame>
+        export <robot_mix>
+        export <tone_mix>
+        export <machine_kind>
+        export <in_word>
+        export <irq_disable>
+        export <irq_enable>
+        export <out_word>
+        export <track_start>
+        export <track_stop>
+        export <track_x>
+        export <track_y>
+        export <nv_read>
+        export <speech_tid>
+        end

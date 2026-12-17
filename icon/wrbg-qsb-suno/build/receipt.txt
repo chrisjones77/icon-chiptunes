@@ -1,0 +1,4 @@
+ICON2 mode=5 colours=16 ticks=4329/4329 passes=1 notes=978 underruns=0 late?poll
+s=4 gap=2
+QSB alarms=0 joined=1 faults=0 control=0
+QSB play=0/0 mute=0 seek=0 reset=0 ball=0 action=0

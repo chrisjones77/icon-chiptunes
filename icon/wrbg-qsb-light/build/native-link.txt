@@ -1,0 +1,5 @@
+Linking...
+Segment:1   0000 to 316A (12651 bytes)
+Segment:2   0000 to 04CE (1231 bytes)
+Segment:3   04CF to C720 (49746 bytes)
+Total size is F88C (63628) bytes

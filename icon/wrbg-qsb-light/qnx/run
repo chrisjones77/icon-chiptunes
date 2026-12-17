@@ -1,0 +1,3 @@
+stty -edit -echo
+/qsb/play
+stty +edit +echo

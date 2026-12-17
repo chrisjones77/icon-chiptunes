@@ -1,0 +1,45 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Quantize Something Blue • A/B/C</title>
+<style>body{background:#0c1724;color:#f2faff;font:17px/1.5 system-ui;margin:9vh auto;padding:0 5%;max-width:620px}small{color:#7fe0cd;letter-spacing:2px}h1{line-height:1.1}button{background:#20354b;color:inherit;border:1px solid #486480;border-radius:9px;font:inherit;padding:12px;cursor:pointer}div{display:flex;gap:8px;margin:20px 0}button{flex:1}button[aria-pressed=true]{background:#88eed6;color:#11242a}input{width:100%;accent-color:#88eed6}p{color:#b8ccdf}output{font-variant-numeric:tabular-nums}</style>
+<small>WRBG　/　CHIPTUNE INSTRUMENTAL REMIX</small><h1>Quantize Something Blue</h1>
+<p>Switch takes during playback. All three follow the same clock and are matched for integrated loudness in mono.</p>
+<div><button id=a aria-pressed=true>A　Suno original</button><button id=b aria-pressed=false>B　First trio</button><button id=c aria-pressed=false>C　Phrase trio</button></div>
+<input type=range id=seek aria-label="Song position" min=0 max=216.432 step=.01 value=39><output id=stamp>0:39 / 3:36</output>
+<div><button id=play>Play</button><button onclick="jump(0)">Start</button><button onclick="jump(39)">0:39</button><button onclick="jump(169)">2:49</button></div>
+<label><input style="width:auto" type=checkbox id=repeat> Loop 8 seconds from selected position</label>
+<canvas id=roll width=1240 height=476 style="width:100%;margin-top:20px" aria-label="Eight seconds of Synth MIDI onsets and both ICON lead scores"></canvas>
+<small style="letter-spacing:0">Top row shows Suno Synth MIDI candidates from C4 to E6. Each block below is one lead attack at its original pitch. Higher notes sit higher.</small>
+<p>Listen for repeated notes around 0:40 and the lead around 2:50. The original includes the full mix. Both trios use Synth, Keyboard and Bass.</p>
+<script>
+const $=id=>document.getElementById(id),ctx=new AudioContext(),split=ctx.createChannelSplitter(3),g=Array.from({length:3},()=>ctx.createGain());
+let pos=39,anchor=39,clock=0,live=null,choice=0;
+const raw=Uint8Array.from(atob('WAVEDATA'),c=>c.charCodeAt(0));
+const samples=new Int16Array(raw.buffer),buffer=ctx.createBuffer(3,samples.length/3,22050);
+for(let k=0;k<3;k++){let channel=buffer.getChannelData(k);for(let i=0;i<channel.length;i++)channel[i]=samples[i+k*channel.length]/32768}
+const ready=Promise.resolve(buffer);
+g.forEach((gain,i)=>{split.connect(gain,i);gain.connect(ctx.destination);gain.gain.value=+(i===0)});
+function choose(i){choice=i;g.forEach((gain,j)=>{gain.gain.setTargetAtTime(+(i===j),ctx.currentTime,.006);$('abc'[j]).setAttribute('aria-pressed',i===j)})}
+$('a').onclick=()=>choose(0);$('b').onclick=()=>choose(1);$('c').onclick=()=>choose(2);
+function current(){return live?ctx.currentTime-clock:pos}
+function stop(){pos=current();if(live)live.stop();live=null;$('play').textContent='Play'}
+async function start(){await ctx.resume();let buf=await ready;if(live)return;if(pos>=buf.duration)pos=anchor=0;live=ctx.createBufferSource();live.buffer=buf;live.connect(split);clock=ctx.currentTime-pos;live.start(0,pos);$('play').textContent='Pause'}
+function jump(t){let on=!!live;stop();anchor=pos=t;if(on)start()}
+$('play').onclick=()=>live?stop():start();$('seek').oninput=e=>jump(+e.target.value);
+const lanes=NOTEDATA, pen=$('roll').getContext('2d');
+function draw(t){
+ const from=20*Math.min(208.432,anchor+8*Math.floor((t-anchor)/8));
+ pen.fillStyle='#0c1724';pen.fillRect(0,0,1240,476);
+ for(let k=0;k<3;k++){
+   const base=158*k;
+   pen.fillStyle=choice===k?'#20354b':'#152435';pen.fillRect(0,base,1240,154);
+   pen.fillStyle=['#f4ca81','#a9c4ff','#88eed6'][k];pen.font='24px system-ui';
+   pen.fillText(['Synth MIDI','First trio','Phrase trio'][k],12,base+85);
+   for(const [a,b,p] of lanes[k]){
+     if(b<=from||a>=from+160)continue;
+     pen.fillRect(180+6.6*Math.max(0,a-from),base+140-(p-60)*4.6,Math.max(2,6.6*(Math.min(b,from+160)-Math.max(a,from))-2),5);
+   }
+ }
+ pen.fillStyle='white';pen.fillRect(180+(t*20-from)*6.6,0,2,472);
+}
+function tick(){let t=current();if(live&&$('repeat').checked&&t>=Math.min(anchor+8,216.43))jump(anchor);else if(live&&t>=216.432){stop();pos=0}
+draw(t);$('seek').value=t;$('stamp').textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')+' / 3:36';requestAnimationFrame(tick)}tick()
+</script>

@@ -1,0 +1,7 @@
+LUFS -14.8
+Trio 812 exact tick and pitch 539 E-flat4 attacks [np.float64(40.5)]
+E-flat4 attack vs preceding 35ms, dB [0.0, -0.0, 0.0, -0.0, -0.0]
+LUFS -17.6
+Phrases 790 exact tick and pitch 790 E-flat4 attacks [np.float64(40.5), np.float64(40.6), np.float64(41.0), np.float64(41.15), np.float64(41.5), np.float64(41.75)]
+E-flat4 attack vs preceding 35ms, dB [0.9, 0.9, 1.0, 1.0, 1.0]
+LUFS -17.8

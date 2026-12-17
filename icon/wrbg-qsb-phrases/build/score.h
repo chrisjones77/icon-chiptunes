@@ -1,0 +1,3 @@
+#define SCORE_TICKS 4329
+#define CUE_COUNT 15
+static unsigned cue_tick[]={0,340,661,939,1160,1481,1880,2279,2701,2939,3179,3438,3680,3958,4240};
