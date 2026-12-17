@@ -1,0 +1,224 @@
+{
+  "Synth": [
+    {
+      "note": 60,
+      "source_midi": 60,
+      "stem_seconds": 21.45296,
+      "loop_samples": 1624
+    },
+    {
+      "note": 61,
+      "source_midi": 63,
+      "stem_seconds": 20.45296,
+      "loop_samples": 1623
+    },
+    {
+      "note": 62,
+      "source_midi": 63,
+      "stem_seconds": 20.45296,
+      "loop_samples": 1617
+    },
+    {
+      "note": 63,
+      "source_midi": 63,
+      "stem_seconds": 20.45296,
+      "loop_samples": 1607
+    },
+    {
+      "note": 65,
+      "source_midi": 65,
+      "stem_seconds": 20.20304,
+      "loop_samples": 1611
+    },
+    {
+      "note": 67,
+      "source_midi": 67,
+      "stem_seconds": 97.85296,
+      "loop_samples": 1626
+    },
+    {
+      "note": 69,
+      "source_midi": 70,
+      "stem_seconds": 121.50304,
+      "loop_samples": 1619
+    },
+    {
+      "note": 70,
+      "source_midi": 70,
+      "stem_seconds": 121.50304,
+      "loop_samples": 1636
+    },
+    {
+      "note": 72,
+      "source_midi": 72,
+      "stem_seconds": 147.20304,
+      "loop_samples": 1624
+    },
+    {
+      "note": 74,
+      "source_midi": 74,
+      "stem_seconds": 19.80304,
+      "loop_samples": 1617
+    },
+    {
+      "note": 75,
+      "source_midi": 75,
+      "stem_seconds": 19.40304,
+      "loop_samples": 1627
+    },
+    {
+      "note": 77,
+      "source_midi": 77,
+      "stem_seconds": 19.15304,
+      "loop_samples": 1629
+    },
+    {
+      "note": 79,
+      "source_midi": 79,
+      "stem_seconds": 148.70304,
+      "loop_samples": 1626
+    },
+    {
+      "note": 82,
+      "source_midi": 82,
+      "stem_seconds": 6.00304,
+      "loop_samples": 1622
+    },
+    {
+      "note": 86,
+      "source_midi": 86,
+      "stem_seconds": 18.90296,
+      "loop_samples": 1628
+    },
+    {
+      "note": 87,
+      "source_midi": 87,
+      "stem_seconds": 18.75296,
+      "loop_samples": 1627
+    }
+  ],
+  "Keyboard": [
+    {
+      "note": 48,
+      "source_midi": 48,
+      "stem_seconds": 180.10304,
+      "loop_samples": 1624
+    },
+    {
+      "note": 51,
+      "source_midi": 51,
+      "stem_seconds": 187.55304,
+      "loop_samples": 1607
+    },
+    {
+      "note": 53,
+      "source_midi": 53,
+      "stem_seconds": 178.90304,
+      "loop_samples": 1646
+    },
+    {
+      "note": 55,
+      "source_midi": 55,
+      "stem_seconds": 161.85296,
+      "loop_samples": 1594
+    },
+    {
+      "note": 58,
+      "source_midi": 58,
+      "stem_seconds": 209.75296,
+      "loop_samples": 1609
+    }
+  ],
+  "Bass": [
+    {
+      "note": 22,
+      "source_midi": 27,
+      "stem_seconds": 155.60304,
+      "loop_samples": 1716
+    },
+    {
+      "note": 24,
+      "source_midi": 27,
+      "stem_seconds": 155.60304,
+      "loop_samples": 1529
+    },
+    {
+      "note": 26,
+      "source_midi": 27,
+      "stem_seconds": 155.60304,
+      "loop_samples": 1703
+    },
+    {
+      "note": 27,
+      "source_midi": 27,
+      "stem_seconds": 155.60304,
+      "loop_samples": 1607
+    },
+    {
+      "note": 29,
+      "source_midi": 29,
+      "stem_seconds": 165.40304,
+      "loop_samples": 1718
+    },
+    {
+      "note": 31,
+      "source_midi": 31,
+      "stem_seconds": 165.15304,
+      "loop_samples": 1531
+    },
+    {
+      "note": 32,
+      "source_midi": 31,
+      "stem_seconds": 165.15304,
+      "loop_samples": 1686
+    },
+    {
+      "note": 33,
+      "source_midi": 31,
+      "stem_seconds": 165.15304,
+      "loop_samples": 1591
+    },
+    {
+      "note": 34,
+      "source_midi": 34,
+      "stem_seconds": 206.95296,
+      "loop_samples": 1716
+    },
+    {
+      "note": 36,
+      "source_midi": 36,
+      "stem_seconds": 113.75304,
+      "loop_samples": 1720
+    },
+    {
+      "note": 39,
+      "source_midi": 39,
+      "stem_seconds": 203.85296,
+      "loop_samples": 1607
+    },
+    {
+      "note": 41,
+      "source_midi": 41,
+      "stem_seconds": 194.60304,
+      "loop_samples": 1575
+    },
+    {
+      "note": 43,
+      "source_midi": 43,
+      "stem_seconds": 133.90304,
+      "loop_samples": 1658
+    },
+    {
+      "note": 45,
+      "source_midi": 45,
+      "stem_seconds": 91.40304,
+      "loop_samples": 1591
+    },
+    {
+      "note": 46,
+      "source_midi": 46,
+      "stem_seconds": 190.50304,
+      "loop_samples": 1609
+    }
+  ]
+}
