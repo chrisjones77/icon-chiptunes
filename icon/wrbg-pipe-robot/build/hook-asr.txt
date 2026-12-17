@@ -1,0 +1,5 @@
+[2026-12-12 12:28:04.778] [ctranslate2] [thread 6718593] [warning] Tip: experimental MPS backend is available and often 2x+ faster than CPU on Apple Silicon (varies by workload and hardware). Try device="mps".
+encoded-chorus.wav  A furrow closes, brings the oldest data, slips between, and all is long, you close the drawers,  Back again with forty more, the challenge freaks me out, and the cute gaze is fine,  The pups is who?
+robot-hook.wav  We love you, cakes of mine
+second-hook.wav  One of the few games that's mine
+final-hook.wav  We can't be fake, we won't get you, the game's a slide

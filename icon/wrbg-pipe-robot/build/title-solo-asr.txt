@@ -1,0 +1,4 @@
+[2026-12-12 12:31:57.067] [ctranslate2] [thread 6723524] [warning] Tip: experimental MPS backend is available and often 2x+ faster than CPU on Apple Silicon (varies by workload and hardware). Try device="mps".
+title-1.wav  The pipe says who.
+title-2.wav  The pipe says who.
+title-3.wav  The pipe says who.

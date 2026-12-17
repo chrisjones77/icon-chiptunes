@@ -1,0 +1,28 @@
+{
+  "old_offset": 1.3746235911338704,
+  "new_offset": 1.3870944515567605,
+  "scale": 1.0005821639849053,
+  "tested_windows": 446,
+  "median_voice_correlation": 0.7738822691539531,
+  "raw_peak": 0.17224334180355072,
+  "title_checks": [
+    {
+      "source_seconds": 47.6,
+      "windows": 18,
+      "band": 0.41470012156525554,
+      "robot": 0.910571691182947
+    },
+    {
+      "source_seconds": 81.9,
+      "windows": 18,
+      "band": 0.45841600253101783,
+      "robot": 0.9119507837081918
+    },
+    {
+      "source_seconds": 141.0,
+      "windows": 18,
+      "band": 0.32113282785551234,
+      "robot": 0.9810146907241128
+    }
+  ]
+}

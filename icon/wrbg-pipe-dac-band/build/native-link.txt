@@ -1,0 +1,5 @@
+Linking...
+Segment:1   0000 to 360C (13837 bytes)
+Segment:2   0000 to 0C3D (3134 bytes)
+Segment:3   0C3E to DC5A (53277 bytes)
+Total size is 11268 (70248) bytes

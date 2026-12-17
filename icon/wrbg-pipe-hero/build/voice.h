@@ -1,0 +1,1 @@
+#define VOICE2_BYTES 33750U

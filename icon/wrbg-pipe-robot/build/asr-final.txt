@@ -1,0 +1,5 @@
+[2026-12-12 12:33:21.018] [ctranslate2] [thread 6725959] [warning] Tip: experimental MPS backend is available and often 2x+ faster than CPU on Apple Silicon (varies by workload and hardware). Try device="mps".
+first-chorus.wav  I'll fur all the clothes as brings the oldest data  Stoods between ignore his body, close the doors  Back again with 40 more, the counting screams  We love the cute old games, that's fine  The pride says who?
+robot-hook.wav  In my cute case of fun, the props says who.
+second-hook.wav  When you gaze the sky, the pipe says who
+final-hook.wav  We can't be straight, we might cue the game  Since I'm the pipe's ass hoo

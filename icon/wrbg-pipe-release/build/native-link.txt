@@ -1,0 +1,5 @@
+Linking...
+Segment:1   0000 to 3616 (13847 bytes)
+Segment:2   0000 to 0BD8 (3033 bytes)
+Segment:3   0BD9 to CFBD (50149 bytes)
+Total size is 105D5 (67029) bytes

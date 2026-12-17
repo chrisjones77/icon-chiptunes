@@ -1,0 +1,212 @@
+{
+  "original_prepared_midi_sha256": "33a1d6e95762adabc7a0edc74e98881e0c8eb1a3555e9e66f9b10b1e5619153c",
+  "lead_score_sha256": "f84650d35803806187c4bd278c7d8b6d690204f6a7cac63d5b6be1eea2fd9a6c",
+  "bass_score_sha256": "b18d473b740f4feec95c4bd25222643ffddb285c23f2e1083b1a8d885275239c",
+  "bass_midi_sha256": "0bc78c18025497bfb705e4de4270940247d243d509fff767042b4d52c9763d6b",
+  "slot_seconds": 0.05,
+  "minimum_rest_slots": 6,
+  "guards": [
+    1,
+    2
+  ],
+  "minimum_pitch_separation": 5,
+  "bass_midi_range": [
+    33,
+    53
+  ],
+  "max_carry_from_release_seconds": 0.12,
+  "max_carry_slots": 3,
+  "chorus_ranges_seconds": [
+    [
+      38.56,
+      51.3
+    ],
+    [
+      72.42,
+      85.92
+    ],
+    [
+      131.98,
+      147.88
+    ]
+  ],
+  "guarded_title_hook_seconds": [
+    47.64,
+    48.7
+  ],
+  "changed_lead_notes": 0,
+  "choruses": [
+    {
+      "chorus": 1,
+      "eligible_rests": 2,
+      "filled_rests": 2,
+      "bass_slots": 5
+    },
+    {
+      "chorus": 2,
+      "eligible_rests": 4,
+      "filled_rests": 2,
+      "bass_slots": 4
+    },
+    {
+      "chorus": 3,
+      "eligible_rests": 7,
+      "filled_rests": 4,
+      "bass_slots": 11
+    }
+  ],
+  "fills": [
+    {
+      "chorus": 1,
+      "rest_slots": [
+        840,
+        848
+      ],
+      "slots": [
+        844,
+        846
+      ],
+      "pitch": 52,
+      "treatment": "source-time",
+      "midi_source_time": [
+        42.17461606249969,
+        42.328725499999685
+      ],
+      "source_channel": 2,
+      "source_velocity": 60
+    },
+    {
+      "chorus": 1,
+      "rest_slots": [
+        886,
+        893
+      ],
+      "slots": [
+        887,
+        890
+      ],
+      "pitch": 47,
+      "treatment": "source-time",
+      "midi_source_time": [
+        44.33214818749966,
+        44.48625762499966
+      ],
+      "source_channel": 1,
+      "source_velocity": 58
+    },
+    {
+      "chorus": 2,
+      "rest_slots": [
+        1572,
+        1580
+      ],
+      "slots": [
+        1573,
+        1575
+      ],
+      "pitch": 47,
+      "treatment": "source-time",
+      "midi_source_time": [
+        78.62149803125082,
+        78.74992256250084
+      ],
+      "source_channel": 1,
+      "source_velocity": 71
+    },
+    {
+      "chorus": 2,
+      "rest_slots": [
+        1616,
+        1623
+      ],
+      "slots": [
+        1617,
+        1619
+      ],
+      "pitch": 33,
+      "treatment": "source-time",
+      "midi_source_time": [
+        80.8560848750011,
+        80.9331395937511
+      ],
+      "source_channel": 0,
+      "source_velocity": 42
+    },
+    {
+      "chorus": 3,
+      "rest_slots": [
+        2640,
+        2647
+      ],
+      "slots": [
+        2641,
+        2644
+      ],
+      "pitch": 39,
+      "treatment": "carry",
+      "midi_source_time": [
+        131.89199359375553,
+        132.02041812500553
+      ],
+      "source_channel": 1,
+      "source_velocity": 32
+    },
+    {
+      "chorus": 3,
+      "rest_slots": [
+        2899,
+        2906
+      ],
+      "slots": [
+        2900,
+        2902
+      ],
+      "pitch": 47,
+      "treatment": "source-time",
+      "midi_source_time": [
+        144.99129578125547,
+        145.0940354062555
+      ],
+      "source_channel": 1,
+      "source_velocity": 92
+    },
+    {
+      "chorus": 3,
+      "rest_slots": [
+        2929,
+        2936
+      ],
+      "slots": [
+        2930,
+        2933
+      ],
+      "pitch": 45,
+      "treatment": "carry",
+      "midi_source_time": [
+        146.4039656250055,
+        146.4810203437555
+      ],
+      "source_channel": 1,
+      "source_velocity": 50
+    },
+    {
+      "chorus": 3,
+      "rest_slots": [
+        2943,
+        2953
+      ],
+      "slots": [
+        2944,
+        2947
+      ],
+      "pitch": 35,
+      "treatment": "carry",
+      "midi_source_time": [
+        146.9947184687555,
+        147.14882790625546
+      ],
+      "source_channel": 0,
+      "source_velocity": 59
+    }
+  ]
+}

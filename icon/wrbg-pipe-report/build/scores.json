@@ -1,0 +1,92 @@
+{
+  "original": {
+    "base": {
+      "hooks": [
+        true,
+        true,
+        true
+      ],
+      "word_edits": [
+        2,
+        0,
+        3
+      ],
+      "pooled": 5,
+      "words": 37
+    },
+    "small": {
+      "hooks": [
+        true,
+        true,
+        true
+      ],
+      "word_edits": [
+        0,
+        0,
+        4
+      ],
+      "pooled": 4,
+      "words": 37
+    }
+  },
+  "current": {
+    "base": {
+      "hooks": [
+        false,
+        true,
+        false
+      ],
+      "word_edits": [
+        5,
+        13,
+        13
+      ],
+      "pooled": 31,
+      "words": 37
+    },
+    "small": {
+      "hooks": [
+        false,
+        true,
+        false
+      ],
+      "word_edits": [
+        8,
+        8,
+        10
+      ],
+      "pooled": 26,
+      "words": 37
+    }
+  },
+  "trial": {
+    "base": {
+      "hooks": [
+        false,
+        true,
+        false
+      ],
+      "word_edits": [
+        8,
+        8,
+        10
+      ],
+      "pooled": 26,
+      "words": 37
+    },
+    "small": {
+      "hooks": [
+        false,
+        true,
+        false
+      ],
+      "word_edits": [
+        6,
+        8,
+        10
+      ],
+      "pooled": 24,
+      "words": 37
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "guest": [
+    "ICON2 mode=5 colours=16 ticks=3304/3304 passes=1 notes=595 underruns=0 late?poll",
+    "s=1 gap=2",
+    "PIPE alarms=1 joined=1 faults=0 control=0",
+    "PIPE play=0/0 mute=0 seek=0 reset=0 ball=0 action=0"
+  ],
+  "controls": [
+    "ICON2 mode=5 colours=16 ticks=0/3304 passes=0 notes=43 underruns=0 late?polls=3",
+    "gap=3",
+    "PIPE alarms=0 joined=1 faults=0 control=0",
+    "PIPE play=1/1 mute=2 seek=1 reset=1 ball=1 action=0"
+  ],
+  "signal": {
+    "old_offset": 1.3746235911338704,
+    "new_offset": 1.3870944515567605,
+    "scale": 1.0005821639849053,
+    "tested_windows": 446,
+    "median_voice_correlation": 0.7738822691539531,
+    "raw_peak": 0.17224334180355072,
+    "title_checks": [
+      {
+        "source_seconds": 47.6,
+        "windows": 18,
+        "band": 0.41470012156525554,
+        "robot": 0.910571691182947
+      },
+      {
+        "source_seconds": 81.9,
+        "windows": 18,
+        "band": 0.45841600253101783,
+        "robot": 0.9119507837081918
+      },
+      {
+        "source_seconds": 141.0,
+        "windows": 18,
+        "band": 0.32113282785551234,
+        "robot": 0.9810146907241128
+      }
+    ]
+  },
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 640,
+      "height": 480,
+      "duration": "168.000000",
+      "nb_frames": "2520"
+    },
+    {
+      "codec_name": "aac",
+      "duration": "167.973152",
+      "nb_frames": "3618"
+    }
+  ],
+  "raw_peak": 0.17224334180355072,
+  "capture_gain": 4,
+  "decoded_peak": 0.6749674081802368,
+  "disk_sha256": "abd4a91f7a8e5b27b53bb41544c3591cf632f7604b1aba1dda0c76f27d272f3a"
+}

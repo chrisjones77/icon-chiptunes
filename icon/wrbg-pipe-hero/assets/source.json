@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "trackId": "49994749-b70b-4972-8c36-e62ab2c917e1",
+  "sourceSha256": "052385c77ba6bf98919ffb49db05d3d691dbd022ad28c3310fc76da34d7b4923",
+  "pipelineSha256": "4ba004987d4fcedd11214b43e7f2d326c1c6fa0ced17a69183e9b7b14b4e8ccd",
+  "backend": "Spotify Basic Pitch TS 1.0.1 / TensorFlow.js 3.21.0 \u00b7 WebGL GPU",
+  "midiFile": "49994749-b70b-4972-8c36-e62ab2c917e1.mid",
+  "midiByteLength": 55692,
+  "midiSha256": "33a1d6e95762adabc7a0edc74e98881e0c8eb1a3555e9e66f9b10b1e5619153c",
+  "renderPipelineSha256": "7816ee4a91215e0e2e2413e77c01151fddc1f619a3f79946fd4cce2b1cb6538d",
+  "repo_revision": "093776b415abef93cf7046c4ed1d13e363e71bd7",
+  "title": "The Pipe Says Who (SCADA Chiptune)",
+  "cataloguePage": "/songs/49994749-b70b-4972-8c36-e62ab2c917e1.html",
+  "catalogueAudio": "/audio/49994749-b70b-4972-8c36-e62ab2c917e1.mp3",
+  "sourceDurationSeconds": 165.2,
+  "sourceLyricsOrigin": "suno-visible-source-field",
+  "midiRepoPath": "wrbg-midi-compare/prepared-bob/49994749-b70b-4972-8c36-e62ab2c917e1.mid",
+  "alignmentEdition": "2026-12-03-scada-chiptune-r02-aligned"
+}

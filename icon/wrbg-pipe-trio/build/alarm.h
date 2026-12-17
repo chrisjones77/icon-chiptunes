@@ -1,0 +1,1 @@
+#define ALARM_BYTES 53200U

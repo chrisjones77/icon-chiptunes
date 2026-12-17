@@ -1,0 +1,8 @@
+{
+  "workstation": true,
+  "duration": 180,
+  "events": [
+    {"at": 0, "keys": "sh /pipe/run\r", "click": false, "caption": "Start native QNX player"},
+    {"at": 175, "keys": "q", "click": false, "caption": "Quit after the complete score"}
+  ]
+}

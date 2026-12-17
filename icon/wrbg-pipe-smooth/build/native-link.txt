@@ -1,0 +1,5 @@
+Linking...
+Segment:1   0000 to 3464 (13413 bytes)
+Segment:2   0000 to 0BE0 (3041 bytes)
+Segment:3   0BE1 to 7531 (26961 bytes)
+Total size is A997 (43415) bytes

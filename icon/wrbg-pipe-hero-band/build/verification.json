@@ -1,0 +1,133 @@
+{
+  "machine": "ICON2 Video card, node 24, SSW 4.10.05 / QNX 2.05b",
+  "guest": [
+    "ICON2 mode=5 colours=16 ticks=3304/3304 passes=1 notes=535 underruns=0 late?poll",
+    "s=0 gap=1",
+    "PIPE alarms=1 joined=1 faults=0 control=0",
+    "PIPE play=0/0 mute=0 seek=0 reset=0 ball=0 action=0"
+  ],
+  "controls": [
+    "ICON2 mode=5 colours=16 ticks=0/3304 passes=0 notes=20 underruns=0 late?polls=1",
+    "gap=2",
+    "PIPE alarms=0 joined=1 faults=0 control=0",
+    "PIPE play=1/1 mute=2 seek=1 reset=1 ball=1 action=0"
+  ],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 640,
+      "height": 480,
+      "duration": "168.000000",
+      "nb_frames": "2520"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "22050",
+      "duration": "167.973152",
+      "nb_frames": "3618"
+    }
+  ],
+  "chorus_comparison": {
+    "order": [
+      "Hero string trio",
+      "Hero full DAC band"
+    ],
+    "pipe_strikes": 38,
+    "pipe_midi_range": [
+      24,
+      35
+    ],
+    "kit_checks": {
+      "pump": {
+        "isolated_windows": 80,
+        "median_correlation": 1.0
+      },
+      "rim": {
+        "isolated_windows": 41,
+        "median_correlation": 0.973
+      },
+      "brush": {
+        "isolated_windows": 14,
+        "median_correlation": 0.904
+      },
+      "pipe": {
+        "isolated_windows": 13,
+        "median_correlation": 0.994
+      }
+    },
+    "solo_register_checks": {
+      "bass": {
+        "solo_windows": 242,
+        "median_explained_power": 0.9999
+      },
+      "guitar": {
+        "solo_windows": 153,
+        "median_explained_power": 0.9995
+      },
+      "mandolin": {
+        "solo_windows": 527,
+        "median_explained_power": 0.9987
+      }
+    },
+    "anchors": [
+      {
+        "offset": 1.3885196012997554,
+        "alarm_match": 0.8646014440380042,
+        "scale": 1.0005830306942367
+      },
+      {
+        "offset": 1.3582248167192565,
+        "alarm_match": 0.8593775231366281,
+        "scale": 1.0005830306942367
+      }
+    ]
+  },
+  "dac_status": [
+    "peak=0.15753421",
+    "samples=3704633",
+    "frames=2520",
+    "dac_frames=2480"
+  ],
+  "native_rate_hz": 12500,
+  "registers": {
+    "fixtures": 312,
+    "hero_modules": {
+      "synth.mjs": "51e59e5dbb439517a5b89a96719d06180cb6e5a04e0bb03ebfde5582639cb46c",
+      "fixtures.mjs": "aece3b13dbfca2aa14dfe8c1c69e089bf313fe32fcce7cb69129c5f42ee4610a"
+    },
+    "lead_octave_moved_slots": 1141,
+    "lead_sounding_slots": 1945,
+    "voices": {
+      "bass": {
+        "range": [
+          36,
+          47
+        ],
+        "attacks": 298
+      },
+      "guitar": {
+        "range": [
+          48,
+          59
+        ],
+        "attacks": 365
+      },
+      "mandolin": {
+        "range": [
+          60,
+          83
+        ],
+        "attacks": 535
+      }
+    },
+    "triple_slots": 161
+  },
+  "harmony_sha256": "4b7a2e025408c4a5b1ec8f3b2105fe058ec5cda49129b0c70a85f8d40a104bff",
+  "bass_sha256": "94f2f0b96b2a0ec85386351e5fc7e041a1c2f4f6e2f017d88e595e330dae71dc",
+  "native_score_sha256": "90c2a8f56ebbb34e48be29201206ed4cf0e0d6ab12d003b493c35020ccfd97c5",
+  "disk_sha256": "d44b4351138d40162025ef967915daaab67f9829afeb19201eb1315fd6d025ee",
+  "capture_sha256": "96cb0d9a1fa779cdd88d641da705b7f038f1b3335fb0f1ead5e8fb950f4a4544",
+  "raw_peak": 0.15753421187400818,
+  "capture_gain": 4,
+  "decoded_peak": 0.6309882402420044
+}

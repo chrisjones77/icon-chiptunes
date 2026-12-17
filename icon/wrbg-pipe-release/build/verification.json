@@ -1,0 +1,239 @@
+{
+  "guest": "ICON2 mode=5 colours=16 ticks=3304/3304 passes=1 notes=595 underruns=0 late?poll\ns=332 gap=2\nPIPE alarms=1 joined=1 faults=0 control=0\nPIPE play=0/0 mute=0 seek=0 reset=0 ball=0 action=0",
+  "controls": "ICON2 mode=5 colours=16 ticks=20/3304 passes=0 notes=59 underruns=0 late?polls=3\n gap=3\nPIPE alarms=0 joined=1 faults=0 control=0\nPIPE play=1/1 mute=2 seek=1 reset=1 ball=1 action=0",
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 640,
+      "height": 480,
+      "duration": "168.000000",
+      "nb_frames": "2520"
+    },
+    {
+      "codec_name": "aac",
+      "duration": "167.973152",
+      "nb_frames": "3618"
+    }
+  ],
+  "art_frames": 351,
+  "chapter_checks": [
+    {
+      "scene": "BOOT / INSTRUMENTAL",
+      "source_midpoint": 3.22,
+      "audio_time": 3.27,
+      "first_seen_song_time": 0.27,
+      "cut_delay": 0.27,
+      "closest_frame_tick": 60,
+      "mean_rgb_error": 1.45
+    },
+    {
+      "scene": "INTRO / PLANT",
+      "source_midpoint": 11.98,
+      "audio_time": 12.06,
+      "first_seen_song_time": 6.87,
+      "cut_delay": 0.43,
+      "closest_frame_tick": 230,
+      "mean_rgb_error": 1.18
+    },
+    {
+      "scene": "GAUGES",
+      "source_midpoint": 19.47,
+      "audio_time": 19.46,
+      "first_seen_song_time": 18.26,
+      "cut_delay": 0.74,
+      "closest_frame_tick": 380,
+      "mean_rgb_error": 1.21
+    },
+    {
+      "scene": "THERMOS / BLUE",
+      "source_midpoint": 23.020000000000003,
+      "audio_time": 23.06,
+      "first_seen_song_time": 22.06,
+      "cut_delay": 0.64,
+      "closest_frame_tick": 440,
+      "mean_rgb_error": 1.38
+    },
+    {
+      "scene": "REPORTS",
+      "source_midpoint": 27.82,
+      "audio_time": 27.85,
+      "first_seen_song_time": 25.25,
+      "cut_delay": 0.63,
+      "closest_frame_tick": 550,
+      "mean_rgb_error": 1.36
+    },
+    {
+      "scene": "CAPACITY QUESTION",
+      "source_midpoint": 32.43,
+      "audio_time": 32.45,
+      "first_seen_song_time": 31.65,
+      "cut_delay": 0.63,
+      "closest_frame_tick": 640,
+      "mean_rgb_error": 1.46
+    },
+    {
+      "scene": "SELF CHECK",
+      "source_midpoint": 36.2,
+      "audio_time": 36.25,
+      "first_seen_song_time": 34.25,
+      "cut_delay": 0.41,
+      "closest_frame_tick": 710,
+      "mean_rgb_error": 1.46
+    },
+    {
+      "scene": "FIRST OVERFLOW",
+      "source_midpoint": 40.95,
+      "audio_time": 41.04,
+      "first_seen_song_time": 39.44,
+      "cut_delay": 0.88,
+      "closest_frame_tick": 810,
+      "mean_rgb_error": 1.46
+    },
+    {
+      "scene": "FORTY MORE",
+      "source_midpoint": 47.32,
+      "audio_time": 47.24,
+      "first_seen_song_time": 44.04,
+      "cut_delay": 0.7,
+      "closest_frame_tick": 930,
+      "mean_rgb_error": 1.51
+    },
+    {
+      "scene": "NIGHT SHIFT",
+      "source_midpoint": 52.94,
+      "audio_time": 53.03,
+      "first_seen_song_time": 51.83,
+      "cut_delay": 0.53,
+      "closest_frame_tick": 1060,
+      "mean_rgb_error": 1.44
+    },
+    {
+      "scene": "CABINET TONE",
+      "source_midpoint": 57.94,
+      "audio_time": 58.03,
+      "first_seen_song_time": 55.23,
+      "cut_delay": 0.65,
+      "closest_frame_tick": 1150,
+      "mean_rgb_error": 1.25
+    },
+    {
+      "scene": "COUNTER",
+      "source_midpoint": 63.5,
+      "audio_time": 63.43,
+      "first_seen_song_time": 62.23,
+      "cut_delay": 0.93,
+      "closest_frame_tick": 1260,
+      "mean_rgb_error": 1.35
+    },
+    {
+      "scene": "CHART RESPONSE",
+      "source_midpoint": 69.06,
+      "audio_time": 69.02,
+      "first_seen_song_time": 66.42,
+      "cut_delay": 0.72,
+      "closest_frame_tick": 1370,
+      "mean_rgb_error": 1.48
+    },
+    {
+      "scene": "SECOND OVERFLOW",
+      "source_midpoint": 79.17,
+      "audio_time": 79.22,
+      "first_seen_song_time": 72.82,
+      "cut_delay": 0.4,
+      "closest_frame_tick": 1570,
+      "mean_rgb_error": 1.48
+    },
+    {
+      "scene": "GLITCH BREAK",
+      "source_midpoint": 88.9,
+      "audio_time": 88.81,
+      "first_seen_song_time": 86.81,
+      "cut_delay": 0.89,
+      "closest_frame_tick": 1770,
+      "mean_rgb_error": 1.41
+    },
+    {
+      "scene": "LATE SHIFT",
+      "source_midpoint": 95.35,
+      "audio_time": 95.4,
+      "first_seen_song_time": 92.61,
+      "cut_delay": 0.73,
+      "closest_frame_tick": 1900,
+      "mean_rgb_error": 1.3
+    },
+    {
+      "scene": "VISIBLE LIMIT",
+      "source_midpoint": 103.72,
+      "audio_time": 103.8,
+      "first_seen_song_time": 99.4,
+      "cut_delay": 0.58,
+      "closest_frame_tick": 2070,
+      "mean_rgb_error": 1.32
+    },
+    {
+      "scene": "CAPACITY ALARM",
+      "source_midpoint": 111.93,
+      "audio_time": 111.99,
+      "first_seen_song_time": 109.0,
+      "cut_delay": 0.38,
+      "closest_frame_tick": 2230,
+      "mean_rgb_error": 1.53
+    },
+    {
+      "scene": "BACKUP / KEY",
+      "source_midpoint": 123.60999999999999,
+      "audio_time": 123.58,
+      "first_seen_song_time": 115.59,
+      "cut_delay": 0.35,
+      "closest_frame_tick": 2460,
+      "mean_rgb_error": 1.25
+    },
+    {
+      "scene": "FINAL CHORUS",
+      "source_midpoint": 139.93,
+      "audio_time": 139.97,
+      "first_seen_song_time": 132.78,
+      "cut_delay": 0.8,
+      "closest_frame_tick": 2790,
+      "mean_rgb_error": 1.25
+    },
+    {
+      "scene": "NEXT SHIFT",
+      "source_midpoint": 149.8,
+      "audio_time": 149.77,
+      "first_seen_song_time": 148.57,
+      "cut_delay": 0.69,
+      "closest_frame_tick": 2980,
+      "mean_rgb_error": 1.32
+    },
+    {
+      "scene": "NEW READING",
+      "source_midpoint": 153.11,
+      "audio_time": 153.16,
+      "first_seen_song_time": 152.36,
+      "cut_delay": 0.64,
+      "closest_frame_tick": 3060,
+      "mean_rgb_error": 1.29
+    },
+    {
+      "scene": "INSTRUMENTAL TAIL",
+      "source_midpoint": 159.85,
+      "audio_time": 159.76,
+      "first_seen_song_time": 154.76,
+      "cut_delay": 0.26,
+      "closest_frame_tick": 3190,
+      "mean_rgb_error": 1.33
+    }
+  ],
+  "robot_title_correlations": [
+    1.0,
+    1.0,
+    0.994
+  ],
+  "audio_offset": 0.32888545824233756,
+  "audio_scale": 1.0006974253416003,
+  "raw_peak": 0.1674925982952118,
+  "capture_gain": 4,
+  "decoded_peak": 0.662650465965271,
+  "disk_sha256": "2d9d9530901ec5adf284aef46a8a35fca24f2de885b47a69e26ac9a66d1f46ee"
+}

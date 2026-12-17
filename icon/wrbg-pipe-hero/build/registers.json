@@ -1,0 +1,33 @@
+{
+  "fixtures": 312,
+  "hero_modules": {
+    "synth.mjs": "51e59e5dbb439517a5b89a96719d06180cb6e5a04e0bb03ebfde5582639cb46c",
+    "fixtures.mjs": "aece3b13dbfca2aa14dfe8c1c69e089bf313fe32fcce7cb69129c5f42ee4610a"
+  },
+  "lead_octave_moved_slots": 1141,
+  "lead_sounding_slots": 1945,
+  "voices": {
+    "bass": {
+      "range": [
+        36,
+        47
+      ],
+      "attacks": 298
+    },
+    "guitar": {
+      "range": [
+        48,
+        59
+      ],
+      "attacks": 365
+    },
+    "mandolin": {
+      "range": [
+        60,
+        83
+      ],
+      "attacks": 535
+    }
+  },
+  "triple_slots": 161
+}

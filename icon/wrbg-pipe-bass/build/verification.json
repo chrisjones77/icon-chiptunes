@@ -1,0 +1,505 @@
+{
+  "target": "ICON1, 1024 KiB, QNX 2.05b / SSW 4.10.05, ROM Rel 2.11, Quantum C",
+  "music_source": {
+    "schemaVersion": 2,
+    "trackId": "49994749-b70b-4972-8c36-e62ab2c917e1",
+    "sourceSha256": "052385c77ba6bf98919ffb49db05d3d691dbd022ad28c3310fc76da34d7b4923",
+    "pipelineSha256": "4ba004987d4fcedd11214b43e7f2d326c1c6fa0ced17a69183e9b7b14b4e8ccd",
+    "backend": "Spotify Basic Pitch TS 1.0.1 / TensorFlow.js 3.21.0 \u00b7 WebGL GPU",
+    "midiFile": "49994749-b70b-4972-8c36-e62ab2c917e1.mid",
+    "midiByteLength": 55692,
+    "midiSha256": "33a1d6e95762adabc7a0edc74e98881e0c8eb1a3555e9e66f9b10b1e5619153c",
+    "renderPipelineSha256": "7816ee4a91215e0e2e2413e77c01151fddc1f619a3f79946fd4cce2b1cb6538d",
+    "repo_revision": "093776b415abef93cf7046c4ed1d13e363e71bd7",
+    "title": "The Pipe Says Who (SCADA Chiptune)",
+    "cataloguePage": "/songs/49994749-b70b-4972-8c36-e62ab2c917e1.html",
+    "catalogueAudio": "/audio/49994749-b70b-4972-8c36-e62ab2c917e1.mp3",
+    "sourceDurationSeconds": 165.2,
+    "sourceLyricsOrigin": "suno-visible-source-field",
+    "midiRepoPath": "wrbg-midi-compare/prepared-bob/49994749-b70b-4972-8c36-e62ab2c917e1.mid",
+    "alignmentEdition": "2026-12-03-scada-chiptune-r02-aligned"
+  },
+  "lead_arrangement": {
+    "source_sha256": "052385c77ba6bf98919ffb49db05d3d691dbd022ad28c3310fc76da34d7b4923",
+    "estimated_vocal_stem_sha256": "d7d714aead0448d368ce9108ed13fae916193c6511068045bfce9052ee16081a",
+    "icon_capture_sha256": "7ee95b2a3f57ebedef47f2fb4ddecac8e6cc5752a9d0f576df39d34b77534b3c",
+    "midi_sha256": "69debadab6bd592357483a44ee5f9e82dc4864097e7af554468b83f02db20eeb",
+    "alignment": {
+      "capture_seconds_at_score_zero": 2.7949999999999977,
+      "capture_seconds_per_score_second": 0.9992499999999993,
+      "expected_pitch_match_on_midrange_ticks": 0.9995869475423379
+    },
+    "crepe_seed": 49994749,
+    "reference": "htdemucs vocal estimate; CREPE tiny and YIN-like period estimator exact-pitch consensus",
+    "comparison_caveat": "CREPE contributes to candidate generation and to the consensus; agreement is diagnostic only.",
+    "search": {
+      "trials": [
+        {
+          "periodicity": 0.48,
+          "minimum_ticks": 2,
+          "training_agreement": 0.8571428571428571,
+          "training_onsets": 98,
+          "merit": 0.7591428571428571
+        },
+        {
+          "periodicity": 0.48,
+          "minimum_ticks": 3,
+          "training_agreement": 0.6071428571428571,
+          "training_onsets": 102,
+          "merit": 0.5051428571428571
+        },
+        {
+          "periodicity": 0.48,
+          "minimum_ticks": 4,
+          "training_agreement": 0.26785714285714285,
+          "training_onsets": 108,
+          "merit": 0.15985714285714286
+        },
+        {
+          "periodicity": 0.58,
+          "minimum_ticks": 2,
+          "training_agreement": 0.8571428571428571,
+          "training_onsets": 98,
+          "merit": 0.7591428571428571
+        },
+        {
+          "periodicity": 0.58,
+          "minimum_ticks": 3,
+          "training_agreement": 0.6071428571428571,
+          "training_onsets": 102,
+          "merit": 0.5051428571428571
+        },
+        {
+          "periodicity": 0.58,
+          "minimum_ticks": 4,
+          "training_agreement": 0.26785714285714285,
+          "training_onsets": 107,
+          "merit": 0.16085714285714287
+        },
+        {
+          "periodicity": 0.68,
+          "minimum_ticks": 2,
+          "training_agreement": 0.8214285714285714,
+          "training_onsets": 96,
+          "merit": 0.7254285714285714
+        },
+        {
+          "periodicity": 0.68,
+          "minimum_ticks": 3,
+          "training_agreement": 0.625,
+          "training_onsets": 97,
+          "merit": 0.528
+        },
+        {
+          "periodicity": 0.68,
+          "minimum_ticks": 4,
+          "training_agreement": 0.26785714285714285,
+          "training_onsets": 103,
+          "merit": 0.16485714285714284
+        },
+        {
+          "periodicity": 0.78,
+          "minimum_ticks": 2,
+          "training_agreement": 0.7321428571428571,
+          "training_onsets": 95,
+          "merit": 0.6371428571428571
+        },
+        {
+          "periodicity": 0.78,
+          "minimum_ticks": 3,
+          "training_agreement": 0.6071428571428571,
+          "training_onsets": 96,
+          "merit": 0.5111428571428571
+        },
+        {
+          "periodicity": 0.78,
+          "minimum_ticks": 4,
+          "training_agreement": 0.4107142857142857,
+          "training_onsets": 99,
+          "merit": 0.3117142857142857
+        }
+      ],
+      "selected": {
+        "periodicity": 0.48,
+        "minimum_ticks": 2,
+        "training_agreement": 0.8571428571428571,
+        "training_onsets": 98,
+        "merit": 0.7591428571428571
+      },
+      "fit": "Choruses 1 and 2 only; chorus 3 retained for checking the selected parameters."
+    },
+    "all_choruses": [
+      {
+        "chorus": 1,
+        "source_range_seconds": [
+          38.56,
+          51.3
+        ],
+        "consensus_slots": 6,
+        "total_slots": 255,
+        "yin_only_check": {
+          "slots": 12,
+          "icon_exact": 0.5833333333333334,
+          "candidate_exact": 0.6666666666666666
+        },
+        "icon_capture_exact": 0.6666666666666666,
+        "shipped_score_exact": 0.6666666666666666,
+        "candidate_exact": 0.8333333333333334,
+        "icon_capture_octave_agnostic": 0.8333333333333334,
+        "shipped_score_octave_agnostic": 0.8333333333333334,
+        "candidate_octave_agnostic": 0.8333333333333334,
+        "title_hook": {
+          "consensus_slots": 3,
+          "range_seconds": [
+            47.64,
+            48.7
+          ],
+          "icon_capture_exact": 3,
+          "shipped_score_exact": 3,
+          "candidate_exact": 3,
+          "pitch_counts": {
+            "49": 1,
+            "51": 1,
+            "64": 1
+          }
+        }
+      },
+      {
+        "chorus": 2,
+        "source_range_seconds": [
+          72.42,
+          85.92
+        ],
+        "consensus_slots": 50,
+        "total_slots": 270,
+        "yin_only_check": {
+          "slots": 61,
+          "icon_exact": 0.639344262295082,
+          "candidate_exact": 0.6557377049180327
+        },
+        "icon_capture_exact": 0.68,
+        "shipped_score_exact": 0.68,
+        "candidate_exact": 0.86,
+        "icon_capture_octave_agnostic": 0.74,
+        "shipped_score_octave_agnostic": 0.74,
+        "candidate_octave_agnostic": 0.86
+      },
+      {
+        "chorus": 3,
+        "source_range_seconds": [
+          131.98,
+          147.88
+        ],
+        "consensus_slots": 27,
+        "total_slots": 318,
+        "yin_only_check": {
+          "slots": 38,
+          "icon_exact": 0.4473684210526316,
+          "candidate_exact": 0.5263157894736842
+        },
+        "icon_capture_exact": 0.5185185185185185,
+        "shipped_score_exact": 0.5185185185185185,
+        "candidate_exact": 0.6666666666666666,
+        "icon_capture_octave_agnostic": 0.5185185185185185,
+        "shipped_score_octave_agnostic": 0.5185185185185185,
+        "candidate_octave_agnostic": 0.6666666666666666
+      }
+    ],
+    "guarded_source_phrase": {
+      "seconds": [
+        47.64,
+        48.7
+      ],
+      "policy": "Retain exact shipped slots across the first title hook due to sparse agreement and supported shipped pitches"
+    },
+    "hero_revision": "32131a86d9060e933ca1666fc7f7ed7208fa5f00",
+    "hero_fixture_count": 29,
+    "export_timebase_bpm": 150,
+    "native_score_slots": 3304,
+    "native_score_note_changes": 535
+  },
+  "bass_fills": {
+    "original_prepared_midi_sha256": "33a1d6e95762adabc7a0edc74e98881e0c8eb1a3555e9e66f9b10b1e5619153c",
+    "lead_score_sha256": "f84650d35803806187c4bd278c7d8b6d690204f6a7cac63d5b6be1eea2fd9a6c",
+    "bass_score_sha256": "b18d473b740f4feec95c4bd25222643ffddb285c23f2e1083b1a8d885275239c",
+    "bass_midi_sha256": "0bc78c18025497bfb705e4de4270940247d243d509fff767042b4d52c9763d6b",
+    "slot_seconds": 0.05,
+    "minimum_rest_slots": 6,
+    "guards": [
+      1,
+      2
+    ],
+    "minimum_pitch_separation": 5,
+    "bass_midi_range": [
+      33,
+      53
+    ],
+    "max_carry_from_release_seconds": 0.12,
+    "max_carry_slots": 3,
+    "chorus_ranges_seconds": [
+      [
+        38.56,
+        51.3
+      ],
+      [
+        72.42,
+        85.92
+      ],
+      [
+        131.98,
+        147.88
+      ]
+    ],
+    "guarded_title_hook_seconds": [
+      47.64,
+      48.7
+    ],
+    "changed_lead_notes": 0,
+    "choruses": [
+      {
+        "chorus": 1,
+        "eligible_rests": 2,
+        "filled_rests": 2,
+        "bass_slots": 5
+      },
+      {
+        "chorus": 2,
+        "eligible_rests": 4,
+        "filled_rests": 2,
+        "bass_slots": 4
+      },
+      {
+        "chorus": 3,
+        "eligible_rests": 7,
+        "filled_rests": 4,
+        "bass_slots": 11
+      }
+    ],
+    "fills": [
+      {
+        "chorus": 1,
+        "rest_slots": [
+          840,
+          848
+        ],
+        "slots": [
+          844,
+          846
+        ],
+        "pitch": 52,
+        "treatment": "source-time",
+        "midi_source_time": [
+          42.17461606249969,
+          42.328725499999685
+        ],
+        "source_channel": 2,
+        "source_velocity": 60
+      },
+      {
+        "chorus": 1,
+        "rest_slots": [
+          886,
+          893
+        ],
+        "slots": [
+          887,
+          890
+        ],
+        "pitch": 47,
+        "treatment": "source-time",
+        "midi_source_time": [
+          44.33214818749966,
+          44.48625762499966
+        ],
+        "source_channel": 1,
+        "source_velocity": 58
+      },
+      {
+        "chorus": 2,
+        "rest_slots": [
+          1572,
+          1580
+        ],
+        "slots": [
+          1573,
+          1575
+        ],
+        "pitch": 47,
+        "treatment": "source-time",
+        "midi_source_time": [
+          78.62149803125082,
+          78.74992256250084
+        ],
+        "source_channel": 1,
+        "source_velocity": 71
+      },
+      {
+        "chorus": 2,
+        "rest_slots": [
+          1616,
+          1623
+        ],
+        "slots": [
+          1617,
+          1619
+        ],
+        "pitch": 33,
+        "treatment": "source-time",
+        "midi_source_time": [
+          80.8560848750011,
+          80.9331395937511
+        ],
+        "source_channel": 0,
+        "source_velocity": 42
+      },
+      {
+        "chorus": 3,
+        "rest_slots": [
+          2640,
+          2647
+        ],
+        "slots": [
+          2641,
+          2644
+        ],
+        "pitch": 39,
+        "treatment": "carry",
+        "midi_source_time": [
+          131.89199359375553,
+          132.02041812500553
+        ],
+        "source_channel": 1,
+        "source_velocity": 32
+      },
+      {
+        "chorus": 3,
+        "rest_slots": [
+          2899,
+          2906
+        ],
+        "slots": [
+          2900,
+          2902
+        ],
+        "pitch": 47,
+        "treatment": "source-time",
+        "midi_source_time": [
+          144.99129578125547,
+          145.0940354062555
+        ],
+        "source_channel": 1,
+        "source_velocity": 92
+      },
+      {
+        "chorus": 3,
+        "rest_slots": [
+          2929,
+          2936
+        ],
+        "slots": [
+          2930,
+          2933
+        ],
+        "pitch": 45,
+        "treatment": "carry",
+        "midi_source_time": [
+          146.4039656250055,
+          146.4810203437555
+        ],
+        "source_channel": 1,
+        "source_velocity": 50
+      },
+      {
+        "chorus": 3,
+        "rest_slots": [
+          2943,
+          2953
+        ],
+        "slots": [
+          2944,
+          2947
+        ],
+        "pitch": 35,
+        "treatment": "carry",
+        "midi_source_time": [
+          146.9947184687555,
+          147.14882790625546
+        ],
+        "source_channel": 0,
+        "source_velocity": 59
+      }
+    ]
+  },
+  "guest_receipt": [
+    "PIPE ticks=3304/3304 passes=1 notes=543 missed=0 gap=1",
+    "PIPE alarms=1 frames=131 joined=1 speech=1 faults=0 control=0",
+    "PIPE play=0/0 mute=0 seek=0 reset=0 ball=0 action=0"
+  ],
+  "control_receipt": [
+    "PIPE ticks=54/3304 passes=0 notes=32 missed=0 gap=1",
+    "PIPE alarms=0 frames=0 joined=1 speech=1 faults=0 control=0",
+    "PIPE play=1/1 mute=2 seek=2 reset=1 ball=1 action=2"
+  ],
+  "filesystem_and_base": "754 files, 33 folders; 53720 of 65536 blocks free; 0 deleted entries (0 recoverable); clean\nBase SHA-256 3096757d833d5da9b8d56f5227c1fb0676c9f1867c75fdcf1765a967edd3cb9c\nNew image SHA-256 a71ee57035ade35d72ecc18f4c0cbf8459e2fcb364c505ca8a3007203488ad7b",
+  "capture": {
+    "audio_rate": 22050,
+    "audio_seconds": 180.0043083900227,
+    "audio_source": "actual ICON speaker and speech chip output from unchanged emulator core",
+    "emulated_seconds": 281.1996815237691,
+    "fps": 15,
+    "frames": 2700,
+    "peak": 0.799975574016571,
+    "samples": 3969095,
+    "video_seconds": 180
+  },
+  "audio": {
+    "raw_pcm": {
+      "peak": 0.799975574016571,
+      "overrange_samples": 0,
+      "samples": 3969095
+    },
+    "decoded_aac": {
+      "peak": 0.803934633731842,
+      "overrange_samples": 0,
+      "samples": 3968000
+    },
+    "mux_gain": 1.0,
+    "host_soundtrack": false,
+    "source_separation": "Speaker quiet throughout the 5.25 s spoken alarm window and until LPC clears"
+  },
+  "limits": [
+    "Prepared source MIDI bass notes added only in eligible lead-first rests.",
+    "Captions follow archival ASR/editorial cues, quantized to QNX ticks.",
+    "No separate listening acceptance or physical hardware verification."
+  ],
+  "artifacts": {
+    "WRBG-The-Pipe-Says-Who-Chorus-Bass-ICON-QNX.img": {
+      "sha256": "a71ee57035ade35d72ecc18f4c0cbf8459e2fcb364c505ca8a3007203488ad7b",
+      "bytes": 42823680
+    },
+    "WRBG-The-Pipe-Says-Who-Chorus-Bass-ICON-QNX-Demo.mp4": {
+      "sha256": "73864c374b9f79185227095327359a2c081a4ca47e676fa593af9eac4512a4d4",
+      "bytes": 2638402
+    },
+    "pipe": {
+      "sha256": "f602d3638f16a9da19044b8f6722b20782dff13d8802dc976a79c8c97bc6cf99",
+      "bytes": 17807
+    },
+    "score": {
+      "sha256": "b18d473b740f4feec95c4bd25222643ffddb285c23f2e1083b1a8d885275239c",
+      "bytes": 3304
+    },
+    "alarm": {
+      "sha256": "a17e00f825eee118e0439a4d5749ee5b27a6df10996e54cf46c5013222cfa198",
+      "bytes": 1572
+    },
+    "lead.mid": {
+      "sha256": "69debadab6bd592357483a44ee5f9e82dc4864097e7af554468b83f02db20eeb",
+      "bytes": 4856
+    },
+    "chorus-bass.mid": {
+      "sha256": "0bc78c18025497bfb705e4de4270940247d243d509fff767042b4d52c9763d6b",
+      "bytes": 4917
+    }
+  }
+}

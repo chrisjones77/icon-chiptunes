@@ -1,0 +1,110 @@
+{
+  "machine": "ICON2 Video card, node 24, SSW 4.10.05 / QNX 2.05b",
+  "guest": [
+    "ICON2 mode=5 colours=16 ticks=3304/3304 passes=1 notes=535 underruns=0 late?poll",
+    "s=0 gap=1",
+    "PIPE alarms=1 joined=1 faults=0 control=0",
+    "PIPE play=0/0 mute=0 seek=0 reset=0 ball=0 action=0"
+  ],
+  "controls": [
+    "ICON2 mode=5 colours=16 ticks=0/3304 passes=0 notes=23 underruns=0 late?polls=2",
+    "gap=2",
+    "PIPE alarms=0 joined=1 faults=0 control=0",
+    "PIPE play=1/1 mute=2 seek=1 reset=1 ball=1 action=0"
+  ],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 640,
+      "height": 480,
+      "duration": "168.000000",
+      "nb_frames": "2520"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "22050",
+      "duration": "167.973152",
+      "nb_frames": "3618"
+    }
+  ],
+  "chorus_comparison": {
+    "order": [
+      "Prior ICON2 DAC trio",
+      "ChipTune Hero octave-owned trio"
+    ],
+    "solo_register_checks": {
+      "bass": {
+        "solo_windows": 440,
+        "median_explained_power": 0.9999
+      },
+      "guitar": {
+        "solo_windows": 199,
+        "median_explained_power": 0.9995
+      },
+      "mandolin": {
+        "solo_windows": 672,
+        "median_explained_power": 0.9987
+      }
+    },
+    "anchors": [
+      {
+        "offset": 1.419421554588364,
+        "alarm_match": 0.8626495509497061,
+        "scale": 1.0002310397519978
+      },
+      {
+        "offset": 1.3885196012997554,
+        "alarm_match": 0.8646014440380042,
+        "scale": 1.0005830306942367
+      }
+    ]
+  },
+  "dac_status": [
+    "peak=0.151527",
+    "samples=3704633",
+    "frames=2520",
+    "dac_frames=2480"
+  ],
+  "native_rate_hz": 12500,
+  "registers": {
+    "fixtures": 312,
+    "hero_modules": {
+      "synth.mjs": "51e59e5dbb439517a5b89a96719d06180cb6e5a04e0bb03ebfde5582639cb46c",
+      "fixtures.mjs": "aece3b13dbfca2aa14dfe8c1c69e089bf313fe32fcce7cb69129c5f42ee4610a"
+    },
+    "lead_octave_moved_slots": 1141,
+    "lead_sounding_slots": 1945,
+    "voices": {
+      "bass": {
+        "range": [
+          36,
+          47
+        ],
+        "attacks": 298
+      },
+      "guitar": {
+        "range": [
+          48,
+          59
+        ],
+        "attacks": 365
+      },
+      "mandolin": {
+        "range": [
+          60,
+          83
+        ],
+        "attacks": 535
+      }
+    },
+    "triple_slots": 161
+  },
+  "harmony_sha256": "4b7a2e025408c4a5b1ec8f3b2105fe058ec5cda49129b0c70a85f8d40a104bff",
+  "bass_sha256": "94f2f0b96b2a0ec85386351e5fc7e041a1c2f4f6e2f017d88e595e330dae71dc",
+  "native_score_sha256": "90c2a8f56ebbb34e48be29201206ed4cf0e0d6ab12d003b493c35020ccfd97c5",
+  "disk_sha256": "cada9617f047af4016c90ed813cb05097cc78a6bc8520d858cc7b0bf59dc7331",
+  "capture_sha256": "3fd375a72a1e0a8fc0602569e9e349d34a5ba32f2efc55552583cce86f85167c",
+  "raw_peak": 0.15152700245380402,
+  "capture_gain": 4,
+  "decoded_peak": 0.6057310104370117
+}

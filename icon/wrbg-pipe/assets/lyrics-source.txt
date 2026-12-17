@@ -1,0 +1,106 @@
+[Intro: Sparse telemetry beeps]
+Pressure steady. Screen is green.
+Count the packets. Keep it clean.
+
+[Verse 1: Male Lead]
+At the river plant the gauges blink,
+A thousand little readings in the queue.
+The operator lifts his thermos,
+Says, “The numbers look unusually blue.”
+The buffer fills with flow reports,
+Each signed and filed in triplicate.
+One more line from yesterday—
+The whole console starts to hesitate.
+
+[Pre-Chorus: Female Response]
+How much room remains?
+[Male Lead]
+The meter says enough.
+[Gang]
+Who checked the meter?
+[Male Lead]
+The meter checked itself.
+
+[Chorus: Lead, Female Harmony, Gang]
+Buffer overflow, the screen says green,
+The oldest data slips between.
+Acknowledge, log it, close the door—
+It’s back again with forty more!
+We count each bit, we mind the queue,
+The gauge says fine; the pipe says “Who?”
+
+[Verse 2: Male Lead]
+The night shift checks the alarm list,
+Every warning neatly filed as “known.”
+A field tech taps the cabinet twice;
+The cabinet answers in a tone.
+The river keeps its measured pace,
+The clipboard keeps a perfect face.
+The counter rolls past nine-nine-nine—
+Then writes the next report in space.
+
+[Pre-Chorus: Female Response]
+Is the system stable?
+[Male Lead]
+According to the chart.
+[Gang]
+And what does the chart say?
+[Male Lead]
+“Please restart.”
+
+[Chorus: Lead, Female Harmony, Gang]
+Buffer overflow, the screen says green,
+The oldest data slips between.
+Acknowledge, log it, close the door—
+It’s back again with forty more!
+We count each bit, we mind the queue,
+The gauge says fine; the pipe says “Who?”
+
+[Glitch Break]
+One more reading.
+One more field.
+The panel blinks.
+The numbers peel.
+
+[Bridge: Male Lead, Female Harmony]
+There’s a hand beside the panel,
+There’s a voice beside the gate.
+When the neat report says “normal,”
+Ask the person on the late shift.
+Write the limit where it’s visible,
+Keep a copy off the line.
+A machine can hold a thousand facts—
+It can’t decide what they mean.
+
+[Alarm]
+[Spoken Male Lead]
+Queue capacity exceeded. Please consult the operator.
+
+[Verse 3: Male Lead]
+The backup waits in labeled folders,
+The spare key hangs beside the phone.
+We clear the queue, confirm the readings,
+And leave no night shift on their own.
+The river keeps on going by,
+The frost stays sharp along the rail.
+One careful note in plain small print:
+“Check the limit before the tale.”
+
+[Final Chorus: Gang Vocals]
+Buffer overflow, the screen says green,
+The oldest data slips between.
+Acknowledge, log it, close the door—
+It’s back again with forty more!
+We count each bit, we mind the queue,
+The gauge says fine; the pipe says “Who?”
+Buffer overflow—read the page,
+Check the person, check the gauge!
+
+[Outro: Male Lead, Female Response, Gang]
+Is it fixed?
+The queue is clear.
+Is it done?
+We’ll check next shift.
+[Gang]
+New reading received.
+[Hard Stop]

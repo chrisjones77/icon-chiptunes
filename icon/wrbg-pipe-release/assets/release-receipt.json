@@ -1,0 +1,38 @@
+{
+  "title": "The Pipe Says Who (SCADA Chiptune)",
+  "songId": "49994749-b70b-4972-8c36-e62ab2c917e1",
+  "recordedAt": "2026-12-03T13:58:29.859550+00:00",
+  "approvedCut": "r02-aligned",
+  "master": {
+    "file": "the-pipe-says-who-scada-chiptune-1080p-r02.mp4",
+    "bytes": 14994541,
+    "sha256": "d3b9a00bb425a4b4303beaba33988fe199ea4b2114f897ef82240322f24007c0",
+    "dimensions": "1920x1080",
+    "durationSeconds": 165.2
+  },
+  "website": {
+    "state": "verified",
+    "songPage": "https://bridgeincluded.ca/songs/49994749-b70b-4972-8c36-e62ab2c917e1",
+    "video": "https://bridgeincluded.ca/videos/49994749-b70b-4972-8c36-e62ab2c917e1.mp4",
+    "gatewayVersion": "7662c182-76c2-42b4-874d-3195c5402386",
+    "videoWorkerVersion": "56d274dc-fd2f-41b4-af68-b66018ddc5d6",
+    "rustSourceCommit": "f1d21109c601e90e15435e285de34c5b3eb8f1a7",
+    "publicationReceipt": "/Users/jonesc/.codex/worktrees/pipe-says-who-rust-pin/bridgeincluded-codex/.wrangler/rusty-local/1796305750974-f1d21109c601/publication.json",
+    "verification": "Public MP4 full SHA-256 matched local master; HEAD, GET, byte range and browser playback passed."
+  },
+  "facebook": {
+    "metricoolBrand": "Wasi River Bluegrass",
+    "brandId": "7401928",
+    "status": "Published in Metricool",
+    "publishedLocalTime": "2026-12-03 08:56 America/Toronto",
+    "postUrlFromMetricool": "https://facebook.com/122122610241418055/posts/1151959247822191",
+    "media": "MP4 attached in Metricool composer",
+    "caption": "New WRBG video: “The Pipe Says Who (SCADA Chiptune).” A fictional treatment plant becomes an eight-bit control room and a bluegrass-industrial stage. Full video attached.\n\nSong page: https://bridgeincluded.ca/songs/49994749-b70b-4972-8c36-e62ab2c917e1\n\n#WasiRiverBluegrass #ThePipeSaysWho #SCADAChiptune #TreatmentPlant #MusicVideo",
+    "independentFacebookVerification": "unverified: Metricool permalink displayed Facebook content unavailable in signed-in browser; Page feed posts remained loading. Do not claim live Facebook playback or transcoding quality."
+  },
+  "repository": {
+    "operationsPr": 683,
+    "rustPinPr": 684,
+    "mainCommit": "2ee05b4f209067844e320ec9b5f53cb135e143d7"
+  }
+}

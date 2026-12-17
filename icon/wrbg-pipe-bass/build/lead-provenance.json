@@ -1,0 +1,199 @@
+{
+  "source_sha256": "052385c77ba6bf98919ffb49db05d3d691dbd022ad28c3310fc76da34d7b4923",
+  "estimated_vocal_stem_sha256": "d7d714aead0448d368ce9108ed13fae916193c6511068045bfce9052ee16081a",
+  "icon_capture_sha256": "7ee95b2a3f57ebedef47f2fb4ddecac8e6cc5752a9d0f576df39d34b77534b3c",
+  "midi_sha256": "69debadab6bd592357483a44ee5f9e82dc4864097e7af554468b83f02db20eeb",
+  "alignment": {
+    "capture_seconds_at_score_zero": 2.7949999999999977,
+    "capture_seconds_per_score_second": 0.9992499999999993,
+    "expected_pitch_match_on_midrange_ticks": 0.9995869475423379
+  },
+  "crepe_seed": 49994749,
+  "reference": "htdemucs vocal estimate; CREPE tiny and YIN-like period estimator exact-pitch consensus",
+  "comparison_caveat": "CREPE contributes to candidate generation and to the consensus; agreement is diagnostic only.",
+  "search": {
+    "trials": [
+      {
+        "periodicity": 0.48,
+        "minimum_ticks": 2,
+        "training_agreement": 0.8571428571428571,
+        "training_onsets": 98,
+        "merit": 0.7591428571428571
+      },
+      {
+        "periodicity": 0.48,
+        "minimum_ticks": 3,
+        "training_agreement": 0.6071428571428571,
+        "training_onsets": 102,
+        "merit": 0.5051428571428571
+      },
+      {
+        "periodicity": 0.48,
+        "minimum_ticks": 4,
+        "training_agreement": 0.26785714285714285,
+        "training_onsets": 108,
+        "merit": 0.15985714285714286
+      },
+      {
+        "periodicity": 0.58,
+        "minimum_ticks": 2,
+        "training_agreement": 0.8571428571428571,
+        "training_onsets": 98,
+        "merit": 0.7591428571428571
+      },
+      {
+        "periodicity": 0.58,
+        "minimum_ticks": 3,
+        "training_agreement": 0.6071428571428571,
+        "training_onsets": 102,
+        "merit": 0.5051428571428571
+      },
+      {
+        "periodicity": 0.58,
+        "minimum_ticks": 4,
+        "training_agreement": 0.26785714285714285,
+        "training_onsets": 107,
+        "merit": 0.16085714285714287
+      },
+      {
+        "periodicity": 0.68,
+        "minimum_ticks": 2,
+        "training_agreement": 0.8214285714285714,
+        "training_onsets": 96,
+        "merit": 0.7254285714285714
+      },
+      {
+        "periodicity": 0.68,
+        "minimum_ticks": 3,
+        "training_agreement": 0.625,
+        "training_onsets": 97,
+        "merit": 0.528
+      },
+      {
+        "periodicity": 0.68,
+        "minimum_ticks": 4,
+        "training_agreement": 0.26785714285714285,
+        "training_onsets": 103,
+        "merit": 0.16485714285714284
+      },
+      {
+        "periodicity": 0.78,
+        "minimum_ticks": 2,
+        "training_agreement": 0.7321428571428571,
+        "training_onsets": 95,
+        "merit": 0.6371428571428571
+      },
+      {
+        "periodicity": 0.78,
+        "minimum_ticks": 3,
+        "training_agreement": 0.6071428571428571,
+        "training_onsets": 96,
+        "merit": 0.5111428571428571
+      },
+      {
+        "periodicity": 0.78,
+        "minimum_ticks": 4,
+        "training_agreement": 0.4107142857142857,
+        "training_onsets": 99,
+        "merit": 0.3117142857142857
+      }
+    ],
+    "selected": {
+      "periodicity": 0.48,
+      "minimum_ticks": 2,
+      "training_agreement": 0.8571428571428571,
+      "training_onsets": 98,
+      "merit": 0.7591428571428571
+    },
+    "fit": "Choruses 1 and 2 only; chorus 3 retained for checking the selected parameters."
+  },
+  "all_choruses": [
+    {
+      "chorus": 1,
+      "source_range_seconds": [
+        38.56,
+        51.3
+      ],
+      "consensus_slots": 6,
+      "total_slots": 255,
+      "yin_only_check": {
+        "slots": 12,
+        "icon_exact": 0.5833333333333334,
+        "candidate_exact": 0.6666666666666666
+      },
+      "icon_capture_exact": 0.6666666666666666,
+      "shipped_score_exact": 0.6666666666666666,
+      "candidate_exact": 0.8333333333333334,
+      "icon_capture_octave_agnostic": 0.8333333333333334,
+      "shipped_score_octave_agnostic": 0.8333333333333334,
+      "candidate_octave_agnostic": 0.8333333333333334,
+      "title_hook": {
+        "consensus_slots": 3,
+        "range_seconds": [
+          47.64,
+          48.7
+        ],
+        "icon_capture_exact": 3,
+        "shipped_score_exact": 3,
+        "candidate_exact": 3,
+        "pitch_counts": {
+          "49": 1,
+          "51": 1,
+          "64": 1
+        }
+      }
+    },
+    {
+      "chorus": 2,
+      "source_range_seconds": [
+        72.42,
+        85.92
+      ],
+      "consensus_slots": 50,
+      "total_slots": 270,
+      "yin_only_check": {
+        "slots": 61,
+        "icon_exact": 0.639344262295082,
+        "candidate_exact": 0.6557377049180327
+      },
+      "icon_capture_exact": 0.68,
+      "shipped_score_exact": 0.68,
+      "candidate_exact": 0.86,
+      "icon_capture_octave_agnostic": 0.74,
+      "shipped_score_octave_agnostic": 0.74,
+      "candidate_octave_agnostic": 0.86
+    },
+    {
+      "chorus": 3,
+      "source_range_seconds": [
+        131.98,
+        147.88
+      ],
+      "consensus_slots": 27,
+      "total_slots": 318,
+      "yin_only_check": {
+        "slots": 38,
+        "icon_exact": 0.4473684210526316,
+        "candidate_exact": 0.5263157894736842
+      },
+      "icon_capture_exact": 0.5185185185185185,
+      "shipped_score_exact": 0.5185185185185185,
+      "candidate_exact": 0.6666666666666666,
+      "icon_capture_octave_agnostic": 0.5185185185185185,
+      "shipped_score_octave_agnostic": 0.5185185185185185,
+      "candidate_octave_agnostic": 0.6666666666666666
+    }
+  ],
+  "guarded_source_phrase": {
+    "seconds": [
+      47.64,
+      48.7
+    ],
+    "policy": "Retain exact shipped slots across the first title hook due to sparse agreement and supported shipped pitches"
+  },
+  "hero_revision": "32131a86d9060e933ca1666fc7f7ed7208fa5f00",
+  "hero_fixture_count": 29,
+  "export_timebase_bpm": 150,
+  "native_score_slots": 3304,
+  "native_score_note_changes": 535
+}

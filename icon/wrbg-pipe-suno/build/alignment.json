@@ -1,0 +1,34 @@
+{
+  "Vocals": {
+    "seconds": 0.191,
+    "correlation": 0.22
+  },
+  "Backing Vocals": {
+    "seconds": 0.191,
+    "correlation": 0.299
+  },
+  "Bass": {
+    "seconds": 0.301,
+    "correlation": 0.297
+  },
+  "Synth": {
+    "seconds": 0.191,
+    "correlation": 0.347
+  },
+  "Keyboard": {
+    "seconds": 0.191,
+    "correlation": 0.455
+  },
+  "Guitar": {
+    "seconds": 0.201,
+    "correlation": 0.245
+  },
+  "Percussion": {
+    "seconds": null,
+    "correlation": null
+  },
+  "Drums": {
+    "seconds": 0.201,
+    "correlation": 0.247
+  }
+}

@@ -1,0 +1,5 @@
+Linking...
+Segment:1   0000 to 3566 (13671 bytes)
+Segment:2   0000 to 0C25 (3110 bytes)
+Segment:3   0C26 to DB9C (53111 bytes)
+Total size is 11104 (69892) bytes

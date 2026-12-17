@@ -1,0 +1,89 @@
+{
+  "machine": "ICON2 Video card, node 24, SSW 4.10.05 / QNX 2.05b",
+  "guest": [
+    "ICON2 mode=5 colours=16 ticks=3304/3304 passes=1 notes=535 underruns=0 late?poll",
+    "s=0 gap=1",
+    "PIPE alarms=1 joined=1 faults=0 control=0",
+    "PIPE play=0/0 mute=0 seek=0 reset=0 ball=0 action=0"
+  ],
+  "controls": [
+    "ICON2 mode=5 colours=16 ticks=0/3304 passes=0 notes=26 underruns=0 late?polls=2",
+    "gap=2",
+    "PIPE alarms=0 joined=1 faults=0 control=0",
+    "PIPE play=1/1 mute=2 seek=1 reset=1 ball=1 action=0"
+  ],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 640,
+      "height": 480,
+      "duration": "168.000000",
+      "nb_frames": "2520"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "22050",
+      "duration": "167.973152",
+      "nb_frames": "3618"
+    }
+  ],
+  "chorus_comparison": {
+    "order": [
+      "Prior ICON2 speaker",
+      "ICON2 DAC duet"
+    ],
+    "slots_ms": 50,
+    "alarm_alignment": [
+      {
+        "score_offset_s": 1.276507936507926,
+        "correlation": 0.866750266859871
+      },
+      {
+        "score_offset_s": 1.4086167800453495,
+        "correlation": 0.7466528475489551
+      }
+    ],
+    "choruses": [
+      {
+        "chorus": 1,
+        "source_seconds": [
+          38.56,
+          51.3
+        ],
+        "dual_voice_slots": 130,
+        "resolved_windows": 106,
+        "median_lead_above_bass_db": 11.86,
+        "bass_detected_fraction": 1.0
+      },
+      {
+        "chorus": 2,
+        "source_seconds": [
+          72.42,
+          85.92
+        ],
+        "dual_voice_slots": 103,
+        "resolved_windows": 91,
+        "median_lead_above_bass_db": 11.86,
+        "bass_detected_fraction": 1.0
+      },
+      {
+        "chorus": 3,
+        "source_seconds": [
+          131.98,
+          147.88
+        ],
+        "dual_voice_slots": 64,
+        "resolved_windows": 56,
+        "median_lead_above_bass_db": 11.86,
+        "bass_detected_fraction": 1.0
+      }
+    ]
+  },
+  "bass_sha256": "30691c4009896ed55aeac1354126f4bc7407bcacdebd8492afd8d0ff924c6dea",
+  "native_score_sha256": "f84650d35803806187c4bd278c7d8b6d690204f6a7cac63d5b6be1eea2fd9a6c",
+  "disk_sha256": "4cca3a5c133dc69d257a99548a2c34fac08e9cf7bd1cc7b990c63ec1d7ed170c",
+  "capture_sha256": "4882191a5fb103a2624e76b0c7c63d807a8b7995ae568b5627b0709fdecf49f4",
+  "raw_peak": 0.11951825767755508,
+  "capture_gain": 4,
+  "decoded_peak": 0.47935324907302856
+}

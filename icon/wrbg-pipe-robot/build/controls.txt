@@ -1,0 +1,4 @@
+ICON2 mode=5 colours=16 ticks=0/3304 passes=0 notes=43 underruns=0 late?polls=3
+gap=3
+PIPE alarms=0 joined=1 faults=0 control=0
+PIPE play=1/1 mute=2 seek=1 reset=1 ball=1 action=0

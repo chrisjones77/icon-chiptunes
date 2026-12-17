@@ -1,0 +1,27 @@
+{
+  "whole": {
+    "frames": 585,
+    "hero": 409,
+    "suno": 430
+  },
+  "first": {
+    "frames": 24,
+    "hero": 13,
+    "suno": 21
+  },
+  "second": {
+    "frames": 62,
+    "hero": 40,
+    "suno": 49
+  },
+  "final": {
+    "frames": 35,
+    "hero": 17,
+    "suno": 16
+  },
+  "title": {
+    "frames": 5,
+    "hero": 5,
+    "suno": 5
+  }
+}

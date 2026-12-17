@@ -1,0 +1,3 @@
+[2026-12-12 12:30:48.087] [ctranslate2] [thread 6721746] [warning] Tip: experimental MPS backend is available and often 2x+ faster than CPU on Apple Silicon (varies by workload and hardware). Try device="mps".
+encoded-chorus.wav  I'll throw up some of this crazy old estate  A switch between acknowledge, longie, close the door  It's back again with forty more  The challenge, quick, we might accuse  The game's just fine  I'm content
+encoded-title.wav  I'M HIDE A FOOF!

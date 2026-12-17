@@ -1,0 +1,93 @@
+{
+  "machine": "ICON2 Video card, node 24, SSW 4.10.05 / QNX 2.05b",
+  "guest": [
+    "ICON2 mode=5 colours=16 ticks=3304/3304 passes=1 notes=535 underruns=0 late?poll",
+    "s=0 gap=1",
+    "PIPE alarms=1 joined=1 faults=0 control=0",
+    "PIPE play=0/0 mute=0 seek=0 reset=0 ball=0 action=0"
+  ],
+  "controls": [
+    "ICON2 mode=5 colours=16 ticks=0/3304 passes=0 notes=27 underruns=0 late?polls=2",
+    "gap=2",
+    "PIPE alarms=0 joined=1 faults=0 control=0",
+    "PIPE play=1/1 mute=2 seek=1 reset=1 ball=1 action=0"
+  ],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 640,
+      "height": 480,
+      "duration": "168.000000",
+      "nb_frames": "2520"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "22050",
+      "duration": "167.973152",
+      "nb_frames": "3618"
+    }
+  ],
+  "chorus_comparison": {
+    "order": [
+      "ICON2 DAC duet",
+      "ICON2 DAC trio"
+    ],
+    "slots_ms": 50,
+    "alarm_alignment": [
+      {
+        "score_offset_s": 1.4086167800453495,
+        "correlation": 0.7466528475489551
+      },
+      {
+        "score_offset_s": 1.4445804988662019,
+        "correlation": 0.7614119309981001
+      }
+    ],
+    "choruses": [
+      {
+        "chorus": 1,
+        "source_seconds": [
+          38.56,
+          51.3
+        ],
+        "harmony_slots": 78,
+        "all_three_slots": 72,
+        "resolved_windows": 61,
+        "median_lead_above_harmony_db": 14.18,
+        "median_harmony_gain_over_duet_at_same_pitch_db": 45.14
+      },
+      {
+        "chorus": 2,
+        "source_seconds": [
+          72.42,
+          85.92
+        ],
+        "harmony_slots": 66,
+        "all_three_slots": 60,
+        "resolved_windows": 48,
+        "median_lead_above_harmony_db": 14.2,
+        "median_harmony_gain_over_duet_at_same_pitch_db": 39.62
+      },
+      {
+        "chorus": 3,
+        "source_seconds": [
+          131.98,
+          147.88
+        ],
+        "harmony_slots": 74,
+        "all_three_slots": 35,
+        "resolved_windows": 54,
+        "median_lead_above_harmony_db": 14.19,
+        "median_harmony_gain_over_duet_at_same_pitch_db": 45.46
+      }
+    ]
+  },
+  "harmony_sha256": "ea24b89040b91af29470fbff42628f2f0c26323c1bc6a673f9d7cc6b57c4ebdb",
+  "bass_sha256": "30691c4009896ed55aeac1354126f4bc7407bcacdebd8492afd8d0ff924c6dea",
+  "native_score_sha256": "f84650d35803806187c4bd278c7d8b6d690204f6a7cac63d5b6be1eea2fd9a6c",
+  "disk_sha256": "527bec2e8fa7802406e015262a00414ca8d5dbfbf2e1b6f501c546a5c0c400c3",
+  "capture_sha256": "55047aab57ab3771c79eb6672eaae67a5c612fd8bb254b95eed3bdf96073958f",
+  "raw_peak": 0.13391372561454773,
+  "capture_gain": 4,
+  "decoded_peak": 0.5360238552093506
+}

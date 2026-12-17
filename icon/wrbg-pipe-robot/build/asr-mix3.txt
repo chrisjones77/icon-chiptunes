@@ -1,0 +1,5 @@
+[2026-12-12 12:31:32.149] [ctranslate2] [thread 6722939] [warning] Tip: experimental MPS backend is available and often 2x+ faster than CPU on Apple Silicon (varies by workload and hardware). Try device="mps".
+first-chorus.wav  I'll throw up all those friends we all want to stay  The steps between ignore and sorry  Close the doors, back again with forty more  The counting sprints, we all kill the games that's fine
+robot-hook.wav  You can't kill the game so fine
+second-hook.wav  When you gave this part, your mind's off-
+final-hook.wav  we kill these people in the queue, the game says fine

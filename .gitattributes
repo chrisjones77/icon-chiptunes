@@ -1,0 +1,11 @@
+*.mid binary
+*.mp3 binary
+*.wav binary
+*.zip binary
+*.dat binary
+*.npz binary
+**/build/* binary
+**/build/*.json text diff
+**/build/*.txt text diff
+**/build/*.h text diff
+**/build/*.py text diff

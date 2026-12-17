@@ -1,0 +1,3 @@
+stty -edit -echo
+/pipe/pipe
+stty +edit +echo

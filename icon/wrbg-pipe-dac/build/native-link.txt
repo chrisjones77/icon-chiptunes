@@ -1,0 +1,5 @@
+Linking...
+Segment:1   0000 to 34B9 (13498 bytes)
+Segment:2   0000 to 0C19 (3098 bytes)
+Segment:3   0C1A to CCA6 (49293 bytes)
+Total size is 10161 (65889) bytes

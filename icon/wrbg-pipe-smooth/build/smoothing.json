@@ -1,0 +1,581 @@
+{
+  "previous_score_sha256": "b18d473b740f4feec95c4bd25222643ffddb285c23f2e1083b1a8d885275239c",
+  "smooth_score_sha256": "dd9eeb82e85feb903ac89da1ad0598b5589c88bed6f5275f84cdeda5e02957a0",
+  "edition": "Smoother chorus phrasing",
+  "slot_ms": 50,
+  "changes": [
+    {
+      "kind": "tame-octave-spike",
+      "slots": [
+        795,
+        796
+      ],
+      "before": [
+        69
+      ],
+      "pitch": 57
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        775,
+        777
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 63
+    },
+    {
+      "kind": "tie-repeated-pitch",
+      "slots": [
+        791,
+        795
+      ],
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pitch": 57
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        827,
+        829
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 52
+    },
+    {
+      "kind": "tie-repeated-pitch",
+      "slots": [
+        923,
+        927
+      ],
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pitch": 69
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        930,
+        932
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 69
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        974,
+        976
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 64
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        1482,
+        1484
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 69
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        1500,
+        1501
+      ],
+      "before": [
+        0
+      ],
+      "pitch": 63
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        1513,
+        1515
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 52
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        1523,
+        1524
+      ],
+      "before": [
+        0
+      ],
+      "pitch": 64
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        1545,
+        1547
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 69
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        1583,
+        1585
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 64
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        1596,
+        1598
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 68
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        1607,
+        1608
+      ],
+      "before": [
+        0
+      ],
+      "pitch": 68
+    },
+    {
+      "kind": "tie-repeated-pitch",
+      "slots": [
+        1632,
+        1636
+      ],
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pitch": 63
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        1640,
+        1642
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 63
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        1670,
+        1671
+      ],
+      "before": [
+        0
+      ],
+      "pitch": 63
+    },
+    {
+      "kind": "tie-repeated-pitch",
+      "slots": [
+        1685,
+        1689
+      ],
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pitch": 64
+    },
+    {
+      "kind": "tame-octave-spike",
+      "slots": [
+        2735,
+        2736
+      ],
+      "before": [
+        57
+      ],
+      "pitch": 69
+    },
+    {
+      "kind": "tame-octave-spike",
+      "slots": [
+        2890,
+        2891
+      ],
+      "before": [
+        73
+      ],
+      "pitch": 61
+    },
+    {
+      "kind": "tame-octave-spike",
+      "slots": [
+        2914,
+        2915
+      ],
+      "before": [
+        63
+      ],
+      "pitch": 75
+    },
+    {
+      "kind": "tie-repeated-pitch",
+      "slots": [
+        2664,
+        2668
+      ],
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pitch": 69
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        2674,
+        2675
+      ],
+      "before": [
+        0
+      ],
+      "pitch": 64
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        2680,
+        2682
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 63
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        2690,
+        2692
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 66
+    },
+    {
+      "kind": "tie-repeated-pitch",
+      "slots": [
+        2698,
+        2702
+      ],
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pitch": 64
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        2705,
+        2707
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 64
+    },
+    {
+      "kind": "tie-repeated-pitch",
+      "slots": [
+        2731,
+        2735
+      ],
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pitch": 69
+    },
+    {
+      "kind": "tie-repeated-pitch",
+      "slots": [
+        2745,
+        2749
+      ],
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pitch": 66
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        2753,
+        2755
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 66
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        2762,
+        2764
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 66
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        2779,
+        2781
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 68
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        2801,
+        2803
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 69
+    },
+    {
+      "kind": "tie-repeated-pitch",
+      "slots": [
+        2808,
+        2812
+      ],
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pitch": 63
+    },
+    {
+      "kind": "tie-repeated-pitch",
+      "slots": [
+        2813,
+        2816
+      ],
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "pitch": 63
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        2822,
+        2824
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 63
+    },
+    {
+      "kind": "tie-repeated-pitch",
+      "slots": [
+        2844,
+        2848
+      ],
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pitch": 64
+    },
+    {
+      "kind": "tie-repeated-pitch",
+      "slots": [
+        2855,
+        2856
+      ],
+      "before": [
+        0
+      ],
+      "pitch": 64
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        2870,
+        2872
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 64
+    },
+    {
+      "kind": "tie-repeated-pitch",
+      "slots": [
+        2889,
+        2890
+      ],
+      "before": [
+        0
+      ],
+      "pitch": 61
+    },
+    {
+      "kind": "sustain-lead-tail",
+      "slots": [
+        2910,
+        2912
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "pitch": 64
+    },
+    {
+      "kind": "tie-repeated-pitch",
+      "slots": [
+        2915,
+        2919
+      ],
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pitch": 75
+    },
+    {
+      "kind": "raise-deep-bass-octave",
+      "slots": [
+        1617,
+        1619
+      ],
+      "before": [
+        33,
+        33
+      ],
+      "pitch": 45
+    },
+    {
+      "kind": "raise-deep-bass-octave",
+      "slots": [
+        2641,
+        2644
+      ],
+      "before": [
+        39,
+        39,
+        39
+      ],
+      "pitch": 51
+    },
+    {
+      "kind": "raise-deep-bass-octave",
+      "slots": [
+        2944,
+        2947
+      ],
+      "before": [
+        35,
+        35,
+        35
+      ],
+      "pitch": 47
+    }
+  ],
+  "counts": {
+    "raise-deep-bass-octave": 3,
+    "sustain-lead-tail": 25,
+    "tame-octave-spike": 4,
+    "tie-repeated-pitch": 14
+  },
+  "rest_slots_filled": 94
+}
