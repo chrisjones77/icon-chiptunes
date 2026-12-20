@@ -6,6 +6,7 @@ WRBG music experiments for the Unisys ICON and ICON2 running QNX 2. This private
 
 | Project | What to explore |
 |---|---|
+| [suno2icon](ensemble/suno2icon/) | Compile a Suno MIDI folder or ZIP into a native QNX 2 band. Build Pipe or QSB, deploy to ICON2s and verify the device recordings. |
 | [Quantize Something Blue · 5-Bit Wall](ensemble/qsb/) | Nine MIDI-driven ICON2 synthesizers, a 32-screen panorama, offline mixer, reconstructed syslog and phone editions. |
 | [5-Bit ICON Video Wall](ensemble/five/) | [31 ICON2s and one LEXICON](ensemble/lab/), native marquee, ten-channel offline mixer and diagnostic cut. See the [build guide](ensemble/BUILD.md) and [verification record](ensemble/five/verification.json). |
 | [The Pipe Says Who?](icon/wrbg-pipe-release/) | ICON2 release visuals, [robot vocals](icon/wrbg-pipe-robot/), [Suno band](icon/wrbg-pipe-suno/), [report card](icon/wrbg-pipe-report/REPORT-CARD.md) and the [original ICON version](icon/wrbg-pipe/) |

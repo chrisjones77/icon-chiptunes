@@ -7,6 +7,7 @@ here=Path(__file__).resolve().parent
 root=here.parent
 headers='--synth-headers' in sys.argv
 out=root/('build/synth/headers' if headers else 'build/ten')
+if headers and len(sys.argv)==3:out=Path(sys.argv[2])
 if headers:out.mkdir(parents=True,exist_ok=True)
 tools=root.parents[1]/'icon-emu/target/release'
 release=root.parent/'icon/wrbg-pipe-release/qnx'
