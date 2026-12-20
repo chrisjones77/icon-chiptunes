@@ -5,7 +5,9 @@ import subprocess as sp,sys,os
 os.umask(0o077)
 here=Path(__file__).resolve().parent
 root=here.parent
-out=root/'build/ten'
+headers='--synth-headers' in sys.argv
+out=root/('build/synth/headers' if headers else 'build/ten')
+if headers:out.mkdir(parents=True,exist_ok=True)
 tools=root.parents[1]/'icon-emu/target/release'
 release=root.parent/'icon/wrbg-pipe-release/qnx'
 socket=sys.argv[1]
@@ -27,6 +29,7 @@ sampler=(root.parent/'icon/wrbg-qsb-sampler/qnx/hw.a').read_text()
 sampler=sampler[sampler.index('<sample_mix>:'):sampler.index('; Mix one wavetable')]
 rewind=(root/'rewind.a').read_text().replace('#10000','#20480').replace('#5000','#10240').replace('5000-word','10240-word')
 (out/'hw.a').write_text(hw.replace('        seg 3\n',rewind+routines()+sampler+'        seg 3\n        export <sample_mix>\n        export <decode40>\n        export <vertical>\n        export <rewind_ring>\n'))
+if headers:sys.exit()
 (out/'ten.c').write_text(('#define TESTPULSE 1\n' if '--calibration' in sys.argv else '')+(here/'player.c').read_text())
 ci('floppy-new')
 for f in [out/'ten.c',out/'steps.h',out/'sync.h',out/'graphics.h',here/'sampler.h',release/'font.h',out/'hw.a']:

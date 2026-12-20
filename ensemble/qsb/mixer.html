@@ -1,0 +1,81 @@
+<!doctype html><html lang=en><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Quantize Something Blue · 5-Bit ICON Wall</title>
+<style>
+*{box-sizing:border-box}body{max-width:1360px;background:#06142a;color:#fff1ce;margin:auto;padding:16px;font:15px system-ui}
+header,footer,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+header,footer{justify-content:space-between}h1{font:900 clamp(18px,3vw,34px) monospace;margin:0;letter-spacing:-1px}
+small,output,time,footer,label{font:13px monospace;color:#a0dfff}label{letter-spacing:2px}
+#glass{aspect-ratio:8/3;overflow:hidden;position:relative;cursor:zoom-in;background:black}
+video{width:100%;display:block;transform-origin:top left;image-rendering:pixelated}
+#glass.big{cursor:zoom-out;aspect-ratio:4/3;max-height:62vh;margin:auto;width:min(100%,82.66vh)}
+button,select{border:1px solid #477ab0;border-radius:4px;background:#102b54;color:inherit;padding:7px 11px;cursor:pointer;font-weight:650}
+button:hover,select:hover{border-color:#fff}button.on,#play{background:#ffba49;color:#13243c}button:disabled{opacity:.6}
+input{accent-color:#ffba49;cursor:pointer;min-width:50px;flex:1}#seek{min-width:120px}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}section{padding:7px 12px;background:#10294b;border-left:4px solid var(--ink);min-width:0}
+section .row{margin:3px 0}strong{color:var(--ink);flex:1}
+section button{padding:4px 8px}section input{accent-color:var(--ink)}section output{width:48px;text-align:right}
+i{display:block;height:3px;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+@media(max-width:780px){main{grid-template-columns:repeat(2,1fr)}body{padding:6px}section small{display:none}section{padding:5px}.row{gap:4px}section button{padding:4px}select{max-width:170px}}
+@media(max-width:410px){main{grid-template-columns:1fr}}
+</style>
+<header><div><label>WASI RIVER BLUEGRASS &nbsp; / &nbsp; 5-BIT ICON VIDEO WALL</label><h1>QUANTIZE SOMETHING BLUE</h1></div><small>31 ICON2 · 1 LEXICON · QNX / ARCNET</small></header>
+<div id=glass title="Click a tile to enlarge it"><video id=v muted playsinline preload=auto></video></div>
+<nav><button id=play disabled>Loading…</button><time id=clock>0:00</time><input type=range id=seek min=0 max=216.6 step=.01 value=0 aria-label="Position"><time>3:37</time>
+<select id=jump aria-label="Storyboard shot"></select><button id=full>Full wall</button></nav>
+<nav><label>MIX</label><button id=reset>Original</button><button id=high>Melody</button><button id=low>Rhythm</button><button id=odd>Colour</button><small id=status></small></nav>
+<main id=board></main>
+<footer><span>S solo · M mute · Space plays or pauses · Click a screen to zoom</span><span>Nine guest DAC recordings · 22.05 kHz · Offline</span></footer>
+<script>
+const data=__PAYLOAD__, $=id=>document.getElementById(id), v=$('v'), play=$('play'), seek=$('seek'),jump=$('jump');
+const ctx=new AudioContext({sampleRate:22050}), bus=ctx.createGain(), tracks=data.parts;
+bus.connect(ctx.destination);
+function bytes(b){const a=atob(b),r=new Uint8Array(a.length);for(let i=0;i<a.length;i++)r[i]=a.charCodeAt(i);return r}
+v.src=URL.createObjectURL(new Blob([bytes(data.movie)],{type:'video/mp4'}));
+function stamp(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+data.cuts.forEach(([t,,name],k)=>jump.add(new Option(String(k+1).padStart(2,'0')+'  /  '+name.toUpperCase()+'   '+stamp(+t),+t)));
+let started=null;
+function stop(){for(const p of tracks){if(p.src)p.src.stop();p.src=null}started=null}
+function sync(){
+ stop();if(v.paused||v.seeking||v.ended||!tracks.every(p=>p.clip))return;
+ const at=ctx.currentTime+.03,offset=v.currentTime+.03;
+ started=at-offset;
+ for(const p of tracks){p.src=ctx.createBufferSource();p.src.buffer=p.clip;p.src.connect(p.g);p.src.start(at,offset)}
+}
+function mix(){
+ const any=tracks.some(p=>p.solo);
+ for(const p of tracks){
+ const active=!p.mute&&(!any||p.solo);
+ p.g.gain.setTargetAtTime(active?p.slider.value/100:0,ctx.currentTime,.01);
+ for(const key of ['solo','mute']){p[key+'Btn'].classList.toggle('on',!!p[key]);p[key+'Btn'].setAttribute('aria-pressed',!!p[key])}
+ p.out.textContent=p.slider.value+'%';
+ }
+}
+function preset(ids){tracks.forEach((p,i)=>{p.solo=false;p.mute=ids&&!ids.includes(i);p.slider.value=100});mix()}
+$('reset').onclick=()=>preset(null);$('low').onclick=()=>preset([5,6,7]);$('high').onclick=()=>preset([0,1,2]);$('odd').onclick=()=>preset([3,4,8]);
+tracks.forEach((p,i)=>{
+ let el=document.createElement('section');el.style.setProperty('--ink',['#ffe493','#9eeaff','#a5baff','#ffaf90','#fc9abd','#ffc25e','#6fe4cf','#97ccff','#ffdfac'][i]);
+ el.innerHTML='<div class=row><strong>'+p.name+'</strong><small>NODE '+p.node+'</small><button>S</button><button>M</button></div><div class=row><input type=range min=0 max=125 value=100><output>100%</output></div><i></i>';
+ $('board').append(el);p.slider=el.querySelector('input');p.slider.setAttribute('aria-label',p.name+' level');p.slider.oninput=mix;p.out=el.querySelector('output');p.meter=el.querySelector('i');
+ [p.soloBtn,p.muteBtn]=el.querySelectorAll('button');
+ for(const key of ['solo','mute']){let b=p[key+'Btn'];b.setAttribute('aria-label',key+' '+p.name);b.onclick=()=>{p[key]=!p[key];if(key==='solo'&&p.solo)p.mute=false;mix()}}
+ p.g=ctx.createGain();p.an=ctx.createAnalyser();p.an.fftSize=512;p.buf=new Float32Array(512);p.g.connect(p.an);
+ const stereo=ctx.createChannelMerger(2);
+ p.pair.forEach((gain,j)=>{let pan=ctx.createGain();pan.gain.value=gain;p.an.connect(pan);pan.connect(stereo,0,j)});stereo.connect(bus)
+});
+mix();
+function tick(){
+ seek.value=v.currentTime;$('clock').textContent=stamp(v.currentTime);
+ if(document.activeElement!==jump)jump.selectedIndex=Math.max(0,data.cuts.findLastIndex(c=>+c[0]<=v.currentTime));
+ if(started!==null&&Math.abs(ctx.currentTime-started-v.currentTime)>.12)sync();
+ for(const p of tracks){p.an.getFloatTimeDomainData(p.buf);let peak=0;for(let x of p.buf)peak=Math.max(peak,Math.abs(x));p.meter.style.transform='scaleX('+Math.min(1,peak*4)+')'}
+ requestAnimationFrame(tick)
+}
+function zoom(x,y){let big=x!==undefined;$('glass').classList.toggle('big',big);v.style.transform=big?'scale(8) translate('+(-x*12.5)+'%,'+(-y*25)+'%)':''}
+$('glass').onclick=e=>{let r=$('glass').getBoundingClientRect();if($('glass').classList.contains('big'))zoom();else zoom(Math.floor((e.clientX-r.left)*8/r.width),Math.floor((e.clientY-r.top)*4/r.height))};
+$('full').onclick=()=>zoom();jump.onchange=()=>{v.currentTime=+jump.value;jump.blur()};seek.oninput=()=>{v.currentTime=+seek.value};
+play.onclick=async()=>{await ctx.resume();if(v.paused)await v.play();else v.pause()};
+v.onplaying=()=>{play.textContent='Pause';sync()};v.onpause=()=>{stop();play.textContent='Play'};v.onwaiting=stop;v.onseeking=stop;v.onseeked=sync;
+document.onkeydown=e=>{if(e.code==='Space'&&!['INPUT','BUTTON','SELECT'].includes(e.target.tagName)){e.preventDefault();play.click()}if(e.key==='Escape')zoom()};
+Promise.all(tracks.map(async p=>{p.clip=await ctx.decodeAudioData(bytes(p.audio).buffer);delete p.audio})).then(()=>{play.disabled=false;play.textContent='Play';tick()}).catch(e=>{$('status').textContent=e.message});
+</script></html>
