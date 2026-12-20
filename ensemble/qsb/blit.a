@@ -1,0 +1,45 @@
+; draw_run(segment, list, length). Each instruction has a byte address,
+; word width, row count and replicated colour. Never touch another tile.
+        seg 1
+<draw_run>:
+        push bp
+        mov bp,sp
+        push es
+        push di
+        push bx
+        push cx
+        push dx
+        push si
+        mov es,4[bp]
+        mov si,6[bp]
+        mov bx,8[bp]
+        cld
+<run_next>:
+        lodsw
+        mov di,ax
+        lodsw
+        mov dx,ax
+        lodsw
+        push bx
+        mov bx,#80
+        sub bl,dl
+        add bx,bx
+<run_row>:
+        xor cx,cx
+        mov cl,dl
+    b   data 243,171
+        add di,bx
+        dec dh
+        jnz <run_row>
+        pop bx
+        dec bx
+        jnz <run_next>
+        pop si
+        pop dx
+        pop cx
+        pop bx
+        pop di
+        pop es
+        pop bp
+        ret
+        export <draw_run>

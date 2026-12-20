@@ -1,0 +1,33 @@
+; Quantum C: tone(dst, waveform, count, gain, phase, increment).
+; DH is the high byte of a wrapping Q0.16 cycle. Signed 8 x 8 product.
+        seg 1
+<tone>:
+        push bp
+        mov bp,sp
+        push bx
+        push cx
+        push dx
+        push si
+        push di
+        mov di,4[bp]
+        mov bx,6[bp]
+        mov cx,8[bp]
+        mov dx,12[bp]
+        mov si,14[bp]
+<cycle>:
+        mov al,dh
+    b   data 215
+    b   data 246,110,10
+        add 0[di],ax
+        add dx,si
+        add di,#2
+        loop <cycle>
+        mov ax,dx
+        pop di
+        pop si
+        pop dx
+        pop cx
+        pop bx
+        pop bp
+        ret
+        export <tone>

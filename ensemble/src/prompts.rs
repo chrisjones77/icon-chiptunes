@@ -28,7 +28,7 @@ fn matches(fb: &[u8], prompt: &[u32]) -> bool {
         hash == prompt.get(x).copied().unwrap_or(SPACE)
     })
 }
-fn ready(r: &mut Rig, k: usize, prompt: &[u32]) -> bool {
+pub(super) fn ready(r: &mut Rig, k: usize, prompt: &[u32]) -> bool {
     let w = ws(r, k);
     if w.ports.get(&0xf700).map(|v| v & 0x27) != Some(0x20) {
         return false;
