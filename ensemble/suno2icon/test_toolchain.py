@@ -112,6 +112,111 @@ class Toolchain(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "ambiguous"):
             stems(source)
 
+    def test_v2_independent_routing(self):
+        for name in ("Bass", "Guitar"):
+            (self.tmp / f"{name}.mid").write_bytes(midi())
+        self.cli("init", self.tmp, self.show, "--v2")
+        self.assertEqual(json.loads(self.show.read_text())["version"], 2)
+        for layout, count in [("solo", 1), ("spread", 2)]:
+            out = self.tmp / layout
+            self.cli("build", self.show, "--hardware", layout, "-o", out)
+            plan = json.loads((out / "plan.json").read_text())
+            self.assertEqual(len(plan["players"]), count)
+            self.assertEqual(sum(p["events"] for p in plan["players"]), 4)
+            self.assertEqual([p["mode"] for p in plan["parts"]], ["synth"] * 2)
+        self.cli(
+            "build",
+            self.show,
+            "--mode",
+            "Guitar=speaker",
+            "--hardware",
+            "solo",
+            "-o",
+            self.out,
+            fail=True,
+        )
+        self.cli(
+            "build",
+            self.show,
+            "--mode",
+            "Guitar=speaker",
+            "--hardware",
+            "spread",
+            "-o",
+            self.out,
+        )
+        plan = json.loads((self.out / "plan.json").read_text())
+        self.assertEqual([p["model"] for p in plan["players"]], ["icon2", "icon1"])
+        self.assertIn("TARGET-192", (self.out / "sync.h").read_text())
+        self.assertIn("speaker_open", (self.out / "old.c").read_text())
+
+    def test_v2_bad_map_and_missing_inputs(self):
+        (self.tmp / "Bass.mid").write_bytes(midi())
+        self.cli("init", self.tmp, self.show, "--v2")
+        hardware = self.tmp / "hardware.json"
+        hardware.write_text(json.dumps([{"node": 24, "parts": ["Bass", "Bass"]}]))
+        for options in (
+            ["--mode", "Typo=synth"],
+            ["--mode", "Bass=companded"],
+            ["--mode", "Bass=speech"],
+            ["--hardware", hardware],
+        ):
+            self.cli("build", self.show, *options, "-o", self.out, fail=True)
+            self.assertFalse(self.out.exists())
+
+    def test_v2_recording_and_sampler(self):
+        import shutil
+        import wave
+
+        if not shutil.which("ffmpeg"):
+            self.skipTest("needs FFmpeg")
+        for name in ("Bass", "Guitar", "Synth", "FX"):
+            (self.tmp / f"{name}.mid").write_bytes(midi())
+            with wave.open(str(self.tmp / f"{name}.wav"), "wb") as w:
+                w.setparams((1, 2, 6400, 0, "NONE", ""))
+                w.writeframes(
+                    (10000 * np.sin(np.arange(12800) * 0.1)).astype("<i2").tobytes()
+                )
+        self.cli("init", self.tmp, self.show, "--v2")
+        self.cli(
+            "build",
+            self.show,
+            "--mode",
+            "Guitar=sampler",
+            "--mode",
+            "Bass=pcm",
+            "--mode",
+            "FX=companded",
+            "--hardware",
+            "solo",
+            "-o",
+            self.out,
+        )
+        plan = json.loads((self.out / "plan.json").read_text())
+        self.assertEqual(
+            {p["mode"] for p in plan["players"][0]["slots"]},
+            {"sampler", "synth", "pcm", "companded"},
+        )
+        self.assertEqual(plan["players"][0]["events"], 4)
+        self.assertLessEqual(
+            int(np.abs(np.fromfile(self.out / "oracle0.pcm", "<i2")).max()), 27000
+        )
+        (self.out / "w02").write_bytes(b"")
+        self.cli("verify", self.out, fail=True)
+
+    def test_v2_choir(self):
+        from arrange import modes, route
+
+        parts = json.loads((HERE / "pipe.json").read_text())["parts"]
+        modes(parts, "maximum", "pipe")
+        routed = route(parts, str(HERE / "pipe-mixed.json"))
+        self.assertEqual(
+            [p["node"] for p in routed if p["model"] == "icon1"], [19, 28, 29, 30, 31]
+        )
+        self.assertEqual([p["voice"] for p in routed if "voice" in p], [1, 2, 3])
+        with self.assertRaises(ValueError):
+            modes(parts, "robot-choir", "qsb")
+
     def test_invalid_audio(self):
         for samples in (50, 10000):
             with self.assertRaises(ValueError):

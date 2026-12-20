@@ -1,0 +1,9 @@
+[
+  {"node":24,"parts":["Synth","Brass"]},
+  {"node":16,"parts":["Keyboard","Percussion"]},
+  {"node":17,"parts":["Drums","Guitar"]},
+  {"node":18,"parts":["Bass"]},
+  {"node":19,"parts":["FX"]},
+  {"node":28,"parts":["Vocals"]},
+  {"node":29,"parts":["Backing Vocals"],"voices":[1,2,3],"nodes":[29,30,31]}
+]
