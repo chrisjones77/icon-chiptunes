@@ -7,18 +7,34 @@ tools="$PWD/../../icon-emu/target/release"
 cd build/five
 test ! -e "$1.img" && test ! -L "$1.img" || { echo "Choose a fresh disk name" >&2; exit 1; }
 ci(){ "$tools/icon-ci" --socket "$SOCKET" "$@"; }
+
+# A returned shell prompt does not imply guest command success. Use fresh
+# object and executable names even on a previously used compiler guest.
+tag=$(python3 -c 'import secrets;print(secrets.token_hex(3))')
+compile(){
+ local output
+ output=$(ci run --timeout 420 "$1")
+ printf '%s\n' "$output"
+ if [[ "$output" != *"$2"* ]] || grep -Eiq 'error|fatal|failed' <<<"$output"; then
+  echo "Guest tool failed: $1" >&2
+  exit 1
+ fi
+}
 ci floppy-new
 for file in hw.a display.h ../../../icon/wrbg-pipe-release/qnx/font.h ../../five/art.h ../../five/marq.c; do
  name=$(basename "$file")
+ case "$name" in hw.a) name="h$tag.a";; marq.c) name="m$tag.c";; esac
  ci put fd "$file" "/$name" --text
  ci run "copy 2:/$name /tmp/$name"
 done
 ci run 'cd /tmp'
-ci run --timeout 420 'cc /tmp/hw.a -core'
-ci run --timeout 420 'cc /tmp/marq.c -core'
-ci run --timeout 420 'cc /tmp/marq.o /tmp/hw.o s=4096 c=/tmp/marq'
-ci run 'copy /tmp/marq 2:/marq'
-ci get fd /marq marq
+compile "cc /tmp/h$tag.a -core" 'Assembling'
+compile "cc /tmp/m$tag.c -core" 'Assembling'
+compile "cc /tmp/m$tag.o /tmp/h$tag.o s=4096 c=/tmp/m$tag" 'Total size is'
+ci run "copy /tmp/m$tag 2:/marq"
+ci get fd /marq "marq.$tag"
+test -s "marq.$tag"
+mv "marq.$tag" marq
 (set -C; cat "$base" > "$1.img")
 disk(){ "$tools/icon-cli" disk "$1.img" "${@:2}"; }
 disk "$1" mkdir /pipe

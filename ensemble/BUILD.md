@@ -67,3 +67,13 @@ The final export writes Five-Bit.mp4, Five-Bit.html, Five-Bit-Syslog.mp4 and sys
 The title recorder samples every guest at 20 Hz. The checker selects a common sample phase and compares 60 pictures per machine against the C renderer. The film check separately decodes both videos, compares the encoded tiles, checks the mix against the earlier take and confirms identical decoded audio in both cuts. The [recorded results](five/verification.json) apply to the retained local files. Encoder versions and future guest runs can change the hashes.
 
 The title starts with a shared Return key. The song uses QNX virtual circuits, a guest rendezvous and local DAC deadlines. Measurements describe one emulated network on a common host clock. They do not establish timing on physical ARCNET, independent oscillator drift or listening approval.
+
+## Failure checks
+
+The recorders check the last nonblank row in each workstation’s mode 0 display for the expected SSW 4.10.05 prompt, space and cursor. They wait up to 60 emulated seconds for every station before sending input. Unsupported fonts or prompts stop the run. Confirm the profile on a disposable guest before changing [the prompt checks](src/prompts.rs). Never fall back to a fixed delay. The following test delays one username while another workstation waits for a password. It uses a dummy username and sends no passwords.
+
+```sh
+TEST_IMG="$BASE" cargo test --release --offline --locked --bin wall delayed_station -- --ignored
+```
+
+The title build uses fresh guest source, object and executable names on each invocation. It requires assembly and link confirmations before creating the disk. To test the failure path in a disposable checkout, build once successfully, introduce a syntax error in a copy of the title source and run the build again against the same guest with a different output name. Expect a nonzero exit and no second image.

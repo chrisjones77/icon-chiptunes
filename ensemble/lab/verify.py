@@ -75,7 +75,10 @@ def verify_movie(folder):
             corr=np.corrcoef(crop.ravel(),ref.ravel())[0,1]
             assert corr>.97,(frame,slot,corr)
             levels.append(corr)
-        compare(3,rgb[frame])
+        stamps=np.memmap(folder/'24.meter',mode='r',dtype=t.single)['us']
+        i=np.searchsorted(stamps,frame*200000,side='right')-1
+        assert i>=0 and stamps[i] <= frame*200000
+        compare(3,rgb[i])
         for k,n in enumerate(t.ids):
             kind='meter' if k<10 else 'tile' if k<16 else 'unit'
             r=np.memmap(folder/f'{n}.{kind}',mode='r',dtype=t.single)

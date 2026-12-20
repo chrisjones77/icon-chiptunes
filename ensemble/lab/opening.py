@@ -44,7 +44,9 @@ views=[np.memmap(cap/f"{n}.{'meter' if i<10 else 'tile'}",mode='r',dtype=single)
 server=lex()
 def begin(t):
     # Keep the final public shell crop until each board displays its first frame.
-    place(3,Image.fromarray(server[t]))
+    # The recorder samples the server and meters together at (3*j+1)/15 s.
+    # Hold the shell at t=0. Sample j=t is still in the future at t/5.
+    if t>0:place(3,Image.fromarray(server[t-1]))
     for k,r in enumerate(views):
         j=int(np.searchsorted(r['us'],t*200000,side='right'))-1
         if j<0:continue

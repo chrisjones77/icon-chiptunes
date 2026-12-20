@@ -95,6 +95,8 @@ fn snapshot(r: &mut Rig, phase: &str, n: usize) {
 }
 #[path = "../marquee.rs"]
 mod marquee;
+#[path = "../prompts.rs"]
+mod prompts;
 fn main() {
     let args: Vec<_> = env::args().collect();
     let mut r = Rig::new(&fs::read(&args[1]).unwrap(), 0).unwrap();
@@ -148,13 +150,7 @@ fn main() {
             idle(&mut r, 18.);
         }
     }
-    for i in 0..2 {
-        idle(&mut r, 10.);
-        println!("boot {}", i * 10 + 10);
-        if (0..stations).all(|k| ws(&mut r, k).screen_text().contains("Login:")) {
-            break;
-        }
-    }
+    prompts::wait(&mut r, stations, prompts::LOGIN);
     for k in 0..stations {
         fs::write(format!("build/boot{k}.rgba"), ws(&mut r, k).render_rgba()).unwrap();
     }
@@ -171,7 +167,7 @@ fn main() {
             idle(&mut r, 2.);
         }
     }
-    for (cmd, t) in [
+    for ((cmd, t), prompt) in [
         (&user, 8.),
         (&pass, 14.),
         (
@@ -182,9 +178,17 @@ fn main() {
             }),
             3.,
         ),
-    ] {
-        broadcast(&mut r, &format!("{cmd}\r"), stations);
+    ]
+    .into_iter()
+    .zip([prompts::LOGIN, prompts::PASSWORD, prompts::SHELL])
+    {
+        prompts::send(&mut r, stations, prompt, cmd);
         idle(&mut r, if train { t + 6. } else { t });
+        if t == 8. {
+            prompts::wait(&mut r, stations, prompts::PASSWORD);
+        } else {
+            prompts::wait(&mut r, stations, prompts::SHELL);
+        }
         if grid {
             let phase = if t == 8. {
                 "password"

@@ -15,7 +15,8 @@ assert len(net)==2535 and np.all(net[:,0]==np.arange(len(net)))
 clock=np.loadtxt(base/'stage/build/clock')
 meta=json.loads((cap/'mix.json').read_text())
 receipts=(cap/'receipt.txt').read_text().splitlines()
-assert 'TOP reports=415 reads=8260 error=0' in receipts
+summary=next(s for s in receipts if s.startswith('TOP '))
+assert summary=='TOP reports=415 reads=8260 error=0'
 views=[np.memmap(cap/f'{n}.{"tile" if i<16 else "unit"}',mode='r',dtype=single) for i,n in enumerate(ids) if i>=10]
 tracks=[np.fromfile(cap/f'{n}.f32','<f4')[:845*4410].reshape(-1,4410) for n in ids[:10]]
 vol=np.array([np.sqrt(np.mean((x*r['gain'])**2,axis=1)) for x,r in zip(tracks,meta['roles'])])
@@ -69,7 +70,6 @@ with sp.Popen(cmd,stdin=sp.PIPE) as enc:
             delta=packets-net[max(0,k*3-16),1]
             flips=sum(np.searchsorted(x['us'],k*200000,'right') for x in views)
             event(f,'ARCNET',f'{packets:6} packets   +{delta:3}   {flips:5} stage + plant flips')
-        if k>=830 and k%5==0:event(f,'RECEIPT', ['Guest results after flush', 'TOP reports=415 reads=8260 error=0','10 players / 6 scenes / 15 receivers / 1 server'][(k-830)//5])
         line(1050,17,'03  /  RECORDED CHANNEL LEVELS    •    RMS',gold,bold)
         for i,r in enumerate(meta['roles']):
             x=1050+i//5*425;y=69+i%5*55
@@ -77,7 +77,17 @@ with sp.Popen(cmd,stdin=sp.PIPE) as enc:
             d.rectangle((x,y+30,x+373,y+38),fill='#203b57')
             w=int(374*np.clip((20*np.log10(vol[i,k]+1e-7)+60)/60,0,1))
             if w:d.rectangle((x,y+30,x+w,y+38),fill=gold if i<2 else aqua)
-    for i,msg in enumerate(history[-9:]):line(30,65+i*31,msg,aqua if msg==history[-1] else blue if i<3 else light)
+    # Keep late disk receipts out of the chronological event stream.
+    final=f>=950
+    for i,msg in enumerate(history[-(5 if final else 9):]):
+        line(30,65+i*31,msg,aqua if msg==history[-1] else blue if i<3 else light)
+    if final:
+        d.rectangle((26,228,978,340),fill='#18324b')
+        line(42,237,'POST-RUN SUMMARY   /   AFTER DISK FLUSH',gold,bold)
+        line(42,271,summary)
+        line(42,303,'10 players / 6 scenes / 15 receivers / 1 server',aqua)
     enc.stdin.write(img.tobytes())
  enc.stdin.close()
  assert enc.wait()==0
+print('\nPOST-RUN SUMMARY / AFTER DISK FLUSH')
+print(summary)

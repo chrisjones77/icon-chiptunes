@@ -23,11 +23,6 @@ fn mode(r: &mut Rig, k: usize) -> u8 {
 fn idle(r: &mut Rig, t: f64) {
     r.lan.run((CPU_HZ as f64 * t) as u64);
 }
-fn broadcast(r: &mut Rig, s: &str) {
-    for k in 0..N {
-        ws(r, k).type_text(s);
-    }
-}
 fn show(r: &mut Rig) {
     for k in 0..N {
         if mode(r, k) != 5 {
@@ -45,6 +40,8 @@ fn show(r: &mut Rig) {
         }
     }
 }
+#[path = "../prompts.rs"]
+mod prompts;
 fn main() {
     let args: Vec<_> = env::args().collect();
     let mut r = Rig::new(&fs::read(&args[1]).unwrap(), 0).unwrap();
@@ -69,24 +66,21 @@ fn main() {
         );
         idle(&mut r, 18.);
     }
-    for i in 0..2 {
-        idle(&mut r, 10.);
-        println!("boot {}", i * 10 + 10);
-        if (0..N).all(|k| ws(&mut r, k).screen_text().contains("Login:")) {
-            break;
-        }
-    }
+    prompts::wait(&mut r, N, prompts::LOGIN);
     for k in 0..N {
         fs::write(format!("build/boot{k}.rgba"), ws(&mut r, k).render_rgba()).unwrap();
     }
     println!("booted {}", r.seconds());
     show(&mut r);
-    for (cmd, t) in [
+    for ((cmd, t), prompt) in [
         (&user, 8.),
         (&pass, 14.),
         (&String::from("stty -edit -echo"), 3.),
-    ] {
-        broadcast(&mut r, &format!("{cmd}\r"));
+    ]
+    .into_iter()
+    .zip([prompts::LOGIN, prompts::PASSWORD, prompts::SHELL])
+    {
+        prompts::send(&mut r, N, prompt, cmd);
         idle(&mut r, t);
     }
     for k in 0..N {

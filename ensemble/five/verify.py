@@ -33,3 +33,8 @@ for file in ['display.mp4','Five-Bit.mp4','Five-Bit-Syslog.mp4']:
     err=np.abs(cells(decoded)-cells(title)).mean(axis=(3,4,5))
     print(file,'worst tile RGB MAE',err.max())
     assert err.max()<15
+
+from performance import reference,verify
+refs=reference(b.parent/'groove/stage/build/capture')
+for name in ('display.mp4','Five-Bit.mp4','Five-Bit-Syslog.mp4'):
+    verify(b/name,refs)

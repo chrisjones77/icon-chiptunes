@@ -45,8 +45,8 @@ def draw(t):
         if t==0:board.paste((0,0,0),(0,0,2560,960))
         # The LEXICON returns to its console after the last report.
         # Hold the last native monitoring frame just like each workstation.
-        if np.array_equal(server[t,0,0],server[0,0,0]):
-            place(3,Image.fromarray(server[t]))
+        if t>0 and np.array_equal(server[t-1,0,0],server[0,0,0]):
+            place(3,Image.fromarray(server[t-1]))
     for k,r in enumerate(views):
         j=int(np.searchsorted(r['us'],us,side='right'))-1
         if j<0:continue

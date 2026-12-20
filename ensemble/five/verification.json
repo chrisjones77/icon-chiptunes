@@ -25,28 +25,46 @@
     "measurements": [
       "Five-Bit 12 24 0.999869768534374",
       "Five-Bit 24 193 0.9997277056178152",
-      "Five-Bit.mp4 cbc0cf27c32827540af78296a3d558dbd7eb83cc46e4fdbfe7ae74dbfa5e162d",
+      "Five-Bit.mp4 bbe5acf7525d9ba2b0c63b6bfd11c820801babe56810963dbb89cac8d9775728",
       "Five-Bit-Syslog 12 24 0.999869768534374",
       "Five-Bit-Syslog 24 193 0.9997277056178152",
-      "Five-Bit-Syslog.mp4 fc0fb7acb5c2f6fa3bafd2d9e9bdfff8d684ba6b4587d4439717bfcd7a2d1b12",
+      "Five-Bit-Syslog.mp4 3c7c4b47f6236a8be75e3ea8d3695c4c0c2690f75c2719f2b39d6f152eae7e4a",
       "display.mp4 worst tile RGB MAE 5.545034461152882",
       "Five-Bit.mp4 worst tile RGB MAE 5.563753132832081",
-      "Five-Bit-Syslog.mp4 worst tile RGB MAE 7.176300125313284"
+      "Five-Bit-Syslog.mp4 worst tile RGB MAE 7.176300125313284",
+      "display.mp4 performance crops 416 minimum correlation 0.999878",
+      "Five-Bit.mp4 performance crops 416 minimum correlation 0.999841",
+      "Five-Bit-Syslog.mp4 performance crops 416 minimum correlation 0.965133"
     ],
-    "browser": "PASS grid, launch silence, music, 32 zoom views, 5 treatment pairs, cue seeking, mobile"
+    "browser": "PASS grid, launch silence, music, 32 zoom views, 5 treatment pairs, cue seeking, mobile",
+    "performance_sample_frames": [
+      15,
+      60,
+      120,
+      205,
+      270,
+      340,
+      410,
+      478,
+      550,
+      620,
+      710,
+      780,
+      820
+    ]
   },
   "files": {
     "Five-Bit-Syslog.mp4": {
-      "bytes": 42355720,
-      "sha256": "fc0fb7acb5c2f6fa3bafd2d9e9bdfff8d684ba6b4587d4439717bfcd7a2d1b12"
+      "bytes": 42338072,
+      "sha256": "3c7c4b47f6236a8be75e3ea8d3695c4c0c2690f75c2719f2b39d6f152eae7e4a"
     },
     "Five-Bit.html": {
-      "bytes": 62303012,
-      "sha256": "7f1a5fc4076c2a427063cd4c0a665bd4f21228d889d47dfd3071c6ccbdbb461d"
+      "bytes": 62277396,
+      "sha256": "0c34f0cf312d40b9f428d0adb6e37e970b5b89544b406c9961d9b8f7ffa8e7f9"
     },
     "Five-Bit.mp4": {
-      "bytes": 29172110,
-      "sha256": "cbc0cf27c32827540af78296a3d558dbd7eb83cc46e4fdbfe7ae74dbfa5e162d"
+      "bytes": 29130451,
+      "sha256": "bbe5acf7525d9ba2b0c63b6bfd11c820801babe56810963dbb89cac8d9775728"
     }
   }
 }
