@@ -1,0 +1,30 @@
+; Rewind one mirrored 5000-word DMA ring within one sample period.
+; Keep the count and 20-bit source coherent, including a 64K borrow.
+; ED and EF are IN AX,DX and OUT DX,AX.
+<rewind_ring>:
+        push dx
+        pushf
+        cli
+        mov dx,#63178
+        mov ax,#4
+    b   data 239
+        mov dx,#63168
+    b   data 237
+        sub ax,#10000
+    b   data 239
+        jnc <ring_count>
+        mov dx,#63170
+    b   data 237
+        dec ax
+    b   data 239
+<ring_count>:
+        mov dx,#63176
+    b   data 237
+        add ax,#5000
+    b   data 239
+        mov dx,#63178
+        mov ax,#30375
+    b   data 239
+        popf
+        pop dx
+        ret

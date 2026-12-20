@@ -1,0 +1,35 @@
+; Solid horizontal pixel pairs into mode 5. paint(seg,offset,width,rows,colour)
+        seg 1
+<paint>:
+        push bp
+        mov bp,sp
+        push es
+        push di
+        push bx
+        push cx
+        push dx
+        mov es,4[bp]
+        mov di,6[bp]
+        mov bx,#160
+        sub bx,8[bp]
+        mov dx,10[bp]
+        mov ax,12[bp]
+        cld
+<paintrow>:
+        mov cx,8[bp]
+        shr cx,1
+    b   data 243,171
+        jnc <paintsquare>
+    b   data 170
+<paintsquare>:
+        add di,bx
+        dec dx
+        jnz <paintrow>
+        pop dx
+        pop cx
+        pop bx
+        pop di
+        pop es
+        pop bp
+        ret
+        export <paint>

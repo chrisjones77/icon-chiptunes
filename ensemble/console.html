@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Pipe Says Who? • ICON2 Quartet</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1220px;padding:3vh 3vw;background:#0a1019;color:#f7edd2;font:14px ui-monospace,monospace}
+header,.line,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between}
+small,footer{color:#9db4c4;font-size:12px;letter-spacing:1px}h1{font:bold clamp(28px,4vw,54px)/1 system-ui;letter-spacing:-.045em;margin:6px 0 18px}
+strong{color:#6aebcd;letter-spacing:2px}main{display:grid;grid-template-columns:minmax(0,1fr) 335px;gap:22px}
+video{width:100%;aspect-ratio:4/3;background:black;display:block;image-rendering:pixelated}
+button{background:#1b2838;border:1px solid #3a4b5b;color:inherit;font:inherit;padding:7px 10px;cursor:pointer;border-radius:4px}
+button:hover{border-color:currentColor}button:focus-visible,input:focus-visible{outline:2px solid white}button[aria-pressed=true],#play{background:var(--ink,#6aebcd);color:#09141c;border-color:transparent;font-weight:bold}
+#play{min-width:85px}nav{margin-top:14px}input{accent-color:var(--ink,#6aebcd);flex:1;min-width:55px;margin:0;cursor:pointer}
+article{padding:14px;background:#131e2d;border-left:4px solid var(--ink);margin-bottom:10px}
+article b{font-size:17px;color:var(--ink);margin-right:auto}article small{color:var(--ink)}
+article .line+div{margin-top:10px}output{width:4ch;text-align:right}aside>div{justify-content:space-between;margin-bottom:10px}
+.meter{background:#263449;height:5px}.meter i{display:block;background:var(--ink);height:100%;transform-origin:left;transform:scaleX(0)}
+footer{border-top:1px solid #334459;padding-top:12px;margin-top:18px;letter-spacing:0}
+@media(max-width:900px){main{grid-template-columns:1fr}header small{margin-bottom:10px}body{padding:16px}.line{gap:6px}article{padding:10px}}
+</style>
+<header><div><strong>WASI RIVER BLUEGRASS</strong><h1>The Pipe Says Who?</h1></div><small>04 ICON2 &nbsp; / &nbsp; 01 LEXICON &nbsp; / &nbsp; ARCNET TAKE</small></header>
+<main><section>
+<video muted playsinline preload="auto" src="data:video/mp4;base64,@@WALL@@"></video>
+<nav class="line"><button id="play">▶ Play</button><span id="clock">0:00</span><input id="seek" type="range" min="0" max="168" step=".05" value="0" aria-label="Position"><span id="end">2:48</span></nav>
+<nav class="line"><small>CUES</small><button data-t="0">Start</button><button data-t="47.3">Hook</button><button data-t="108.4">Alarm</button><button data-t="131.8">Overflow</button></nav>
+</section><aside><div class="line"><strong>NODE MIX</strong><button id="reset">Reset mix</button></div></aside></main>
+<footer><span id="status" role="status">Press Play to hear the quartet. Solo any combination of nodes.</span><span>QNX 2 · ARCNET · 22.05 kHz DAC</span></footer>
+<script>
+const tracks=@@STEMS@@;
+const $=s=>document.querySelector(s),video=$('video'),play=$('#play'),seek=$('#seek'),statusLine=$('#status');
+let ctx,ready,running=false,start,offset=0,total=168;
+const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function mix(){
+ const any=tracks.some(t=>t.solo);
+ tracks.forEach(t=>{
+  t.m.setAttribute('aria-pressed',t.mute);t.s.setAttribute('aria-pressed',t.solo);
+  t.label.textContent=t.f.value+'%';
+  if(t.g)t.g.gain.setTargetAtTime(t.mute||any&&!t.solo?0:t.f.value/100,ctx.currentTime,.006);
+ });
+}
+tracks.forEach((t,i)=>{
+ const el=document.createElement('article');
+ el.style.setProperty('--ink',['#b4f794','#5ee7f0','#ff8bcd','#ffbe69'][i]);
+ el.innerHTML='<div class="line"><small>'+ (24+i) +'</small><b>'+t.name+'</b><button>Mute</button><button>Solo</button></div><div class="line"><input type="range" min="0" max="100" value="100"><output></output></div><div class="meter"><i></i></div>';
+ $('aside').append(el);
+ [t.m,t.s]=el.querySelectorAll('button');t.f=el.querySelector('input');t.label=el.querySelector('output');t.bar=el.querySelector('i');
+ for(const [control,action] of [[t.m,'Mute'],[t.s,'Solo'],[t.f,'Volume']])control.setAttribute('aria-label',action+' '+t.name);
+ t.solo=t.mute=false;t.m.onclick=()=>{t.mute=!t.mute;mix()};t.s.onclick=()=>{t.solo=!t.solo;mix()};t.f.oninput=mix;
+});
+$('#reset').onclick=()=>{tracks.forEach(t=>{t.solo=t.mute=false;t.f.value=100});mix()};mix();
+async function load(){
+ ctx=new AudioContext();await ctx.resume();
+ const out=ctx.createChannelMerger(2);out.connect(ctx.destination);
+ await Promise.all(tracks.map(async t=>{
+  t.buf=await ctx.decodeAudioData(Uint8Array.from(atob(t.file),c=>c.charCodeAt(0)).buffer);
+  t.g=ctx.createGain();t.a=ctx.createAnalyser();t.a.fftSize=2048;t.data=new Float32Array(2048);t.g.connect(t.a);
+  t.pair.forEach((v,i)=>{const p=ctx.createGain();p.gain.value=v;t.g.connect(p);p.connect(out,0,i)});
+ }));
+ total=Math.min(...tracks.map(t=>t.buf.duration));seek.max=total;$('#end').textContent=time(total);mix();
+}
+function position(){return running?offset+Math.max(0,ctx.currentTime-start):offset}
+function stop(){
+ if(!running)return;
+ offset=position();running=false;video.pause();play.textContent='▶ Play';
+ tracks.forEach(t=>{t.src.stop();t.src.disconnect();t.bar.style.transform='scaleX(0)'});
+}
+function begin(){
+ if(offset>=total)offset=0;
+ start=ctx.currentTime+.06;
+ tracks.forEach(t=>{t.src=ctx.createBufferSource();t.src.buffer=t.buf;t.src.connect(t.g);t.src.start(start,offset)});
+ running=true;play.textContent='Ⅱ Pause';video.currentTime=offset;video.play().catch(e=>{if(e.name!=='AbortError')statusLine.textContent='Video unavailable. Audio is running.'});
+}
+play.onclick=async()=>{
+ if(running){stop();return}
+ play.disabled=true;statusLine.textContent='Opening four local DAC recordings…';
+ try{await (ready??=load());await ctx.resume();begin();statusLine.textContent='Native QNX sync · No timing edits · Solo a node to hear its part.'}
+ catch(e){statusLine.textContent='Audio could not open. Try this file in Chrome.'}
+ finally{play.disabled=false}
+};
+function jump(t){const resume=running;stop();offset=t;video.currentTime=t;seek.value=t;$('#clock').textContent=time(t);if(resume)begin()}
+seek.oninput=()=>jump(+seek.value);
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>jump(+b.dataset.t));
+function frame(){
+ if(running){
+  const t=position();seek.value=t;$('#clock').textContent=time(t);
+  if(t>=total){stop();jump(0)}
+  else if(!video.seeking && Math.abs(video.currentTime-t)>.16)video.currentTime=t;
+  tracks.forEach(l=>{l.a.getFloatTimeDomainData(l.data);let peak=0;for(const x of l.data)peak=Math.max(peak,Math.abs(x));l.bar.style.transform='scaleX('+Math.min(1,Math.sqrt(peak*2))+')'});
+ }
+ requestAnimationFrame(frame);
+}
+frame();
+</script>
+</html>

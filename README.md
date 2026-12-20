@@ -1,11 +1,12 @@
 # ICON Chiptunes
 
-WRBG music experiments for the Unisys ICON and ICON2 running QNX 2. This private archive preserves 22 project snapshots from development with [Dani Sarfati’s ICON emulator](https://github.com/danifunker/icon-emu/tree/ad760e3745108466fcd60542456c95bbdeeffa80). The commits group the imported projects by subject. The individual folders preserve intermediate versions.
+WRBG music experiments for the Unisys ICON and ICON2 running QNX 2. This private archive preserves the original 22 project snapshots from development with [Dani Sarfati’s ICON emulator](https://github.com/danifunker/icon-emu/tree/ad760e3745108466fcd60542456c95bbdeeffa80). The commits group the imported projects by subject. The individual folders preserve intermediate versions.
 
 ## Start here
 
 | Project | What to explore |
 |---|---|
+| [5-Bit ICON Video Wall](ensemble/five/) | [31 ICON2s and one LEXICON](ensemble/lab/), native marquee, ten-channel offline mixer and diagnostic cut. See the [build guide](ensemble/BUILD.md) and [verification record](ensemble/five/verification.json). |
 | [The Pipe Says Who?](icon/wrbg-pipe-release/) | ICON2 release visuals, [robot vocals](icon/wrbg-pipe-robot/), [Suno band](icon/wrbg-pipe-suno/), [report card](icon/wrbg-pipe-report/REPORT-CARD.md) and the [original ICON version](icon/wrbg-pipe/) |
 | [Quantize Something Blue](icon/wrbg-qsb/) | Instrumental remix, [phrase recovery](icon/wrbg-qsb-continuity/) and the [three-stem streaming player](icon/wrbg-qsb-sampled/) |
 | [ICON2 MIDI sampler](icon/wrbg-qsb-sampler/) | [Native mixer](icon/wrbg-qsb-sampler/qnx/audio.c), [sample extraction](icon/wrbg-qsb-sampler/banks.py), [arranged MIDI](icon/wrbg-qsb-sampler/dist/QSB-Sampler.mid) and [emulator checks](icon/wrbg-qsb-sampler/build/verification.json) |
@@ -16,7 +17,9 @@ The sampler plays 36 pitched samples at 12,500 Hz. The guest reads note, retrigg
 
 Run `shasum -a 256 -c SHA256SUMS` from a fresh checkout to check the imported project files. The receipts describe the original emulator runs. Hardware tests and listening approval are separate.
 
-The scripts expect the emulator's directory structure. To stage the projects without touching an existing checkout, run these commands from the repository root with an unused destination.
+The ensemble builds beside a sibling emulator checkout. Its [instructions](ensemble/BUILD.md) cover the current performance and the private inputs needed to render it. The commands below apply to the original snapshots.
+
+The original scripts expect the emulator's directory structure. To stage the projects without touching an existing checkout, run these commands from the repository root with an unused destination.
 
 ```sh
 set -e

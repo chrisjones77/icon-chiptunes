@@ -1,0 +1,7 @@
+[package]
+name = "pipe-ensemble"
+version = "0.1.0"
+edition = "2021"
+[workspace]
+[dependencies]
+icon-core = { path = "../../icon-emu/crates/icon-core" }

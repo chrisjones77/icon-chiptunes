@@ -1,0 +1,26 @@
+"""Build an independent boot disk. Never modify a mounted image."""
+import os,sys,subprocess,shutil
+from pathlib import Path
+os.umask(0o077)
+root=Path(__file__).resolve().parents[1]
+b=root/'build/ten'
+disk=Path(sys.argv[2])
+with open(sys.argv[1],'rb') as src,disk.open('xb') as dest:
+    shutil.copyfileobj(src,dest)
+def cli(*args):
+    return subprocess.check_output([root.parents[1]/'icon-emu/target/release/icon-cli','disk',disk,*args],text=True)
+cli('mkdir','/pipe')
+for i in range(10):
+    for j in range(8 if i<2 else 6):
+        f=b/(f's{i}{j}' if i<2 else f'm{i}{j}')
+        path='/pipe/'+f.name
+        cli('put',f,path)
+        cli('get',path,b/'check')
+        assert f.read_bytes()==(b/'check').read_bytes()
+cli('put',b/'ten','/pipe/pipe')
+cli('chmod','/pipe/pipe','rwaem','r--e-','r--e-')
+cli('get','/pipe/pipe',b/'check')
+assert (b/'ten').read_bytes()==(b/'check').read_bytes()
+status=cli('check')
+print('65 verified',status[-180:])
+assert '; clean' in status

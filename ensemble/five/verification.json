@@ -1,0 +1,52 @@
+{
+  "scope": "Local emulator capture. Files are excluded from Git. No physical hardware or listening signoff.",
+  "emulator": "danifunker/icon-emu@ad760e3745108466fcd60542456c95bbdeeffa80",
+  "title": {
+    "screens": 32,
+    "frames": 60,
+    "matched_logical_screens": 1920,
+    "capture_hz": 20,
+    "stride": 4,
+    "phase": 0
+  },
+  "band": {
+    "midi_attacks": 7965,
+    "players": 10,
+    "scene_guests": 6,
+    "matched_pages": 4956,
+    "dac_start_spread_us": 329,
+    "server_reports": 415,
+    "server_readings": 8260
+  },
+  "media": {
+    "frames": 965,
+    "fps": 5,
+    "decoded_audio_identical_between_cuts": true,
+    "measurements": [
+      "Five-Bit 12 24 0.999869768534374",
+      "Five-Bit 24 193 0.9997277056178152",
+      "Five-Bit.mp4 cbc0cf27c32827540af78296a3d558dbd7eb83cc46e4fdbfe7ae74dbfa5e162d",
+      "Five-Bit-Syslog 12 24 0.999869768534374",
+      "Five-Bit-Syslog 24 193 0.9997277056178152",
+      "Five-Bit-Syslog.mp4 fc0fb7acb5c2f6fa3bafd2d9e9bdfff8d684ba6b4587d4439717bfcd7a2d1b12",
+      "display.mp4 worst tile RGB MAE 5.545034461152882",
+      "Five-Bit.mp4 worst tile RGB MAE 5.563753132832081",
+      "Five-Bit-Syslog.mp4 worst tile RGB MAE 7.176300125313284"
+    ],
+    "browser": "PASS grid, launch silence, music, 32 zoom views, 5 treatment pairs, cue seeking, mobile"
+  },
+  "files": {
+    "Five-Bit-Syslog.mp4": {
+      "bytes": 42355720,
+      "sha256": "fc0fb7acb5c2f6fa3bafd2d9e9bdfff8d684ba6b4587d4439717bfcd7a2d1b12"
+    },
+    "Five-Bit.html": {
+      "bytes": 62303012,
+      "sha256": "7f1a5fc4076c2a427063cd4c0a665bd4f21228d889d47dfd3071c6ccbdbb461d"
+    },
+    "Five-Bit.mp4": {
+      "bytes": 29172110,
+      "sha256": "cbc0cf27c32827540af78296a3d558dbd7eb83cc46e4fdbfe7ae74dbfa5e162d"
+    }
+  }
+}
