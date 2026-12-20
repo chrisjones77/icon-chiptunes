@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "title": "Quantize Something Blue",
+  "source": "../../icon/wrbg-qsb-suno/assets",
+  "layout": "qsb",
+  "lead_ms": 327,
+  "ticks": 4332,
+  "parts": [
+    {
+      "stem": "Vocals",
+      "patch": "reed",
+      "node": 24,
+      "weight": 1,
+      "label": "Chip lead"
+    },
+    {
+      "stem": "Woodwinds",
+      "patch": "choir",
+      "node": 16,
+      "weight": 0.74
+    },
+    {
+      "stem": "Synth",
+      "patch": "pulse",
+      "node": 17,
+      "weight": 0.87
+    },
+    {
+      "stem": "Keyboard",
+      "patch": "tine",
+      "node": 18,
+      "weight": 0.83
+    },
+    {
+      "stem": "FX",
+      "patch": "horn",
+      "node": 19,
+      "weight": 0.47
+    },
+    {
+      "stem": "Bass",
+      "patch": "bass",
+      "node": 20,
+      "weight": 1.04
+    },
+    {
+      "stem": "Drums",
+      "patch": "drums",
+      "node": 21,
+      "weight": 1.1
+    },
+    {
+      "stem": "Percussion",
+      "patch": "percussion",
+      "node": 22,
+      "weight": 0.69
+    },
+    {
+      "stem": "Guitar",
+      "patch": "guitar",
+      "node": 23,
+      "weight": 0.82
+    }
+  ]
+}
