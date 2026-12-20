@@ -38,7 +38,11 @@ for i, r in report.items():
         and r["ticks"] == 4332
     ), (i, r)
     assert r["notes"] == (roles[i]["events"] if i < 9 else 0)
-assert min(first) > 0 and np.ptp(first) < 2000
+assert (
+    len(first) == 9
+    and 0 < min(first) <= max(first) <= 3_300_000
+    and np.ptp(first) < 2000
+)
 rate = 22050
 windows = []
 for i, part in enumerate(roles):
@@ -48,6 +52,7 @@ for i, part in enumerate(roles):
     ref = lfilter([1, -1], [1, -0.995], resample_poly(y, 441, 128))
     threshold = ref.std() * 0.05
     a = round(first[0] * rate / 1e6)
+    assert a + len(ref) + 2205 <= len(x), "Missing concert tail or comparison margin"
     rows = []
     for start in range(0, 216, 5):
         lo = start * rate

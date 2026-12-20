@@ -57,3 +57,10 @@ print("Exact / within one frame / maximum different channel values per tile")
 print(np.array(counts))
 print("All cells", np.sum(counts, axis=0)[:2], "of", 1083 * 32)
 (b / "pictures.json").write_text(json.dumps(counts))
+# Measured production baseline is 99.1% exact, with the slowest tile
+# matching 94% of frames within one flip. Reject stalls and global drift.
+if (
+    sum(row[0] for row in counts) < 0.98 * 1083 * 32
+    or min(row[1] for row in counts) < 0.90 * 1083
+):
+    raise ValueError("Wall timing outside QSB capture tolerance")

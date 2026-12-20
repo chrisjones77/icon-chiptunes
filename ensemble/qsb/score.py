@@ -120,10 +120,12 @@ for i, name in enumerate(names):
     x = np.frombuffer(result.stdout, "<i2").astype(float)
     (out / f"oracle{i}.pcm").write_bytes(result.stdout)
     rms = np.sqrt(np.mean(x.reshape(-1, 1280) ** 2, axis=1))
-    levels.append(
-        np.minimum(15, np.rint(15 * (rms / np.sort(rms)[-10]) ** 0.7)).astype(int)
-    )
-    ref = np.percentile(rms[rms > 5], 86)
+    # Short fills can occupy fewer than ten frames.
+    reference = np.sort(rms)[-10] or rms.max()
+    if reference <= 0:
+        raise ValueError(f"Silent MIDI part: {name}")
+    levels.append(np.minimum(15, np.rint(15 * (rms / reference) ** 0.7)).astype(int))
+    ref = np.percentile(rms[rms > 5], 86) if np.any(rms > 5) else reference
     weight = [1, 0.74, 0.87, 0.83, 0.47, 1.04, 1.1, 0.69, 0.82][i]
     meta.append(
         dict(

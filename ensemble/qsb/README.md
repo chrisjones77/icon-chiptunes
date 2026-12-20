@@ -40,6 +40,8 @@ FFmpeg, FFprobe and Chrome must be installed. The 220-second capture includes pr
 
 ## Capture check
 
+The recorder retries a missed cue at 1.8 seconds. All nine DACs must start within 3.3 seconds to leave 100 ms for waveform comparison after the concert. The picture audit requires at least 98% exact matches overall and at least 90% of each screen’s samples within one flip of the design. These are production checks for this edit.
+
 The 2026-12-20 run returned 32 clean QNX receipts, 1,083 frames per guest and 18,122 attacks. The earliest and latest observed audio starts were 910,589 and 910,859 microseconds from the recorder cue. Across 304 active windows the lowest waveform correlation within 1 ms of the common DAC epoch was 0.9149. This is a signal check, not listening approval.
 
 Of 34,656 raw tile samples, 34,351 matched the expected picture exactly. All differences were on tile 6 (drums, 24 samples) and tile 31 (LEXICON, 281 samples). The server ran about one frame ahead late in the piece. The movie keeps the shared capture clock, including occasional partial refreshes, and holds the previous full grid on the final frame. The portable design renderer is an audit reference only.

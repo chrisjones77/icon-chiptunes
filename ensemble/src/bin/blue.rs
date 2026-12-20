@@ -175,11 +175,17 @@ fn main() {
         if frame % 50 == 0 {
             println!("{}s {} packets {first:?}", frame / 5, r.lan.packets);
         }
-        if frame == 12 && first.iter().all(|&i| i == 0) {
+        // Retry at 1.8 s, leaving room for the DMA count-in and audit tail.
+        if frame == 8 && first.iter().all(|&i| i == 0) {
             r.type_text(0, " \r").unwrap();
         }
-        if frame == 40 && first.contains(&0) {
-            break;
+        if frame == 16 {
+            // 220 seconds minus 216.6 seconds of music and 100 ms of
+            // waveform comparison margin. Fail before exporting a short take.
+            assert!(
+                first.iter().all(|&us| (1..=3_300_000).contains(&us)),
+                "missing or late DAC start: {first:?}"
+            );
         }
     }
     drop(pipe);

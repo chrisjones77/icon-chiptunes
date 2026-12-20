@@ -9,6 +9,9 @@ b = root / "build/qsb"
 roles = json.loads((b / "score.json").read_text())
 cuts = json.loads((b / "cuts.json").read_text())
 audit = json.loads((b / "audit.json").read_text())
+starts = audit["first"]
+if len(starts) != 9 or min(starts) <= 0 or max(starts) > 3_300_000:
+    raise ValueError("Missing or late DAC start")
 first = audit["first"][0] / 1e6
 rate = 22050
 count = 1083
@@ -17,6 +20,8 @@ offset = round(first * rate)
 raw = np.stack(
     [np.fromfile(b / f"{i}.f32", "<f4")[offset : offset + length] for i in range(9)]
 )
+if raw.shape != (9, length):
+    raise ValueError("Incomplete guest recording")
 pan = np.array([0, -0.54, 0.31, -0.32, 0.58, 0, -0.08, 0.47, -0.52])
 levels = np.array([32768 / p["scale"] for p in roles])
 matrix = levels[:, None] * np.sqrt(np.column_stack((1 - pan, 1 + pan)))

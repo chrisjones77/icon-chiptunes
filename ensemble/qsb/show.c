@@ -129,12 +129,12 @@ char **argv;
   out_word(0xF6CA,4);
   out_word(0xF7E8,0);
  }
- if(lex && save){
+ if(lex && save && back){
   memxcpy(page,0,save,0,19200);
   for(i=0;i<4;++i)io_out(0xF900+2*i,(colours>>(4*i))&15);
   io_out(0xF983,io_in(0xF983)|5);
-  free_segment(save);
  }else if(screen_seg)screen_close();
+ if(save)free_segment(save);
  if(back)free_segment(back);
  for(i=0;i<5;++i)if(bank[i])free_segment(bank[i]);
  if(ring_seg)free_segment(ring_seg);
