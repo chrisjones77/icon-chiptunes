@@ -191,6 +191,13 @@ def sampler(events, x, budget):
     # Give every used key its own attack. Bound the whole table to one segment.
     keys = sorted({k for _, _, k, _ in events})
     width = min(4096, (56000 // len(keys)) // 16 * 16)
+    # The guest allocates all attacks before mixing a tick. A lane stays
+    # occupied through the tick containing its final sample, even for short gates.
+    occupied = np.zeros((len(x) + SLOT - 1) // SLOT, dtype=int)
+    for a, n, _, _ in events:
+        occupied[a // SLOT : (a + min(n, width) + SLOT - 1) // SLOT] += 1
+    if occupied.max() > 24:
+        raise ValueError("Sampler exceeds 24 voices in one tick")
     waves = []
     for key in keys:
         attacks = [(a, v) for a, n, k, v in events if k == key]

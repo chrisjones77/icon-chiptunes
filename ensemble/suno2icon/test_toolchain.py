@@ -9,10 +9,13 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 import mido
 import numpy as np
-from capture import compare
+from arrange import sampler, sha
+from capture import audit, compare
+from compare import package
 from score import notes, stems
 
 HERE = Path(__file__).resolve().parent
@@ -216,6 +219,53 @@ class Toolchain(unittest.TestCase):
         self.assertEqual([p["voice"] for p in routed if "voice" in p], [1, 2, 3])
         with self.assertRaises(ValueError):
             modes(parts, "robot-choir", "qsb")
+
+    def test_sampler_tick_capacity(self):
+        x = np.sin(np.arange(6400) * 0.1)
+        chord = [(0, 320, 60, 2)] * 24
+        sampler(chord + [(320, 100, 60, 2)], x, 27000)
+        for events in (
+            chord + [(0, 100, 60, 2)],
+            [(0, 100, 60, 2)] * 24 + [(200, 100, 60, 2)],
+            [(0, 321, 60, 2)] * 24 + [(400, 100, 60, 2)],
+        ):
+            with self.assertRaisesRegex(ValueError, "24 voices"):
+                sampler(events, x, 27000)
+        # A long MIDI gate releases at sample end (4096), before tick 13.
+        sampler([(0, 5000, 60, 2)] * 24 + [(4160, 100, 60, 2)], x, 27000)
+
+    def test_reaudit_rejects_different_speaker_bank_before_writes(self):
+        self.out.mkdir()
+        (self.out / "o0").write_bytes(b"ab")
+        plan = {"players": [{"model": "icon1", "node": 24}], "assets": ["o0"]}
+        report = self.tmp / "audit.json"
+        report.write_bytes(b"original")
+
+        def read_bank(image, name, target):
+            self.assertEqual((image, name), (self.tmp / "results.img", "o0"))
+            target.write_bytes(b"cd")
+
+        with (
+            patch("capture.disk_get", read_bank),
+            self.assertRaisesRegex(ValueError, "Disk/score mismatch"),
+        ):
+            audit(self.out, plan, self.tmp)
+        self.assertEqual(report.read_bytes(), b"original")
+
+    def test_compare_rejects_changed_build_with_identical_plan(self):
+        self.out.mkdir()
+        (self.out / "plan.json").write_bytes(b"{}")
+        (self.out / "hashes.json").write_bytes(b"new")
+        (self.tmp / "concert.wav").write_bytes(b"mix")
+        report = {
+            "plan_sha256": sha(b"{}"),
+            "mix_sha256": sha(b"mix"),
+            "build_sha256": sha(b"old"),
+        }
+        (self.tmp / "audit.json").write_text(json.dumps(report))
+        self.show.write_text(json.dumps([{"build": "build", "take": "."}]))
+        with self.assertRaisesRegex(ValueError, "Rerun audit"):
+            package(self.show, self.tmp / "out.html", lambda _: {})
 
     def test_invalid_audio(self):
         for samples in (50, 10000):

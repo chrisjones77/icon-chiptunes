@@ -71,9 +71,11 @@ def package(recipe, dest, verify):
         plan = verify(build)
         audit = json.loads((take / "audit.json").read_text())
         wav = take / "concert.wav"
-        if audit.get("plan_sha256") != sha(
-            (build / "plan.json").read_bytes()
-        ) or audit.get("mix_sha256") != sha(wav.read_bytes()):
+        if (
+            audit.get("build_sha256") != sha((build / "hashes.json").read_bytes())
+            or audit.get("plan_sha256") != sha((build / "plan.json").read_bytes())
+            or audit.get("mix_sha256") != sha(wav.read_bytes())
+        ):
             raise ValueError(f"Rerun audit for {take}")
         players = plan["players"]
         parts = plan.get("parts", players)

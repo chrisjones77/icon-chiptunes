@@ -20,10 +20,15 @@ def check(file):
         page.wait_for_function(
             "side===1 && position()>.15 && gains[1].gain.value>0 && gains[0].gain.value<.005"
         )
-        page.click("#loop")
-        assert page.evaluate("loop!==null")
-        page.wait_for_function("running && sources.every(s=>s.loop)")
-        page.select_option("#chapter", index=1)
+        can_loop = page.evaluate("song.duration >= 8")
+        assert page.is_enabled("#loop") == can_loop
+        if can_loop:
+            page.click("#loop")
+            page.wait_for_function("running && loop!==null && sources.every(s=>s.loop)")
+        if page.locator("#chapter option").count() > 1:
+            page.select_option("#chapter", index=1)
+        elif can_loop:
+            page.click("#loop")
         page.wait_for_function("running && loop===null")
         page.click("#play")
         for i in range(page.locator("#songs button").count()):

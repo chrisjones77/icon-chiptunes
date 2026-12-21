@@ -5,6 +5,7 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 import wave
 from pathlib import Path
 
@@ -27,11 +28,7 @@ def capture(out, plan, rom, image, take):
         check=True,
     )
     take.mkdir(parents=True)
-    for name in assets(plan):
-        disk_get(image, name, take / "readback")
-        if (take / "readback").read_bytes() != (out / name).read_bytes():
-            raise ValueError("Disk/score mismatch")
-    (take / "readback").unlink()
+    check_banks(out, plan, image)
     subprocess.run(
         [
             ROOT / "target/release/suno",
@@ -57,6 +54,17 @@ def disk_get(image, name, target):
     )
 
 
+def check_banks(out, plan, image):
+    # Receipts identify stations and progress, not the score they played.
+    with tempfile.TemporaryDirectory() as tmp:
+        for name in assets(plan):
+            readback = Path(tmp) / "readback"
+            disk_get(image, name, readback)
+            if readback.read_bytes() != (out / name).read_bytes():
+                raise ValueError(f"Disk/score mismatch: {name}")
+            readback.unlink()
+
+
 def compare(x, y, start):
     ref = lfilter([1, -1], [1, -0.995], resample_poly(y, 441, 128))
     if start + len(ref) + 2205 > len(x) or start < 22 or not np.isfinite(x).all():
@@ -80,6 +88,7 @@ def compare(x, y, start):
 
 
 def audit(out, plan, take):
+    check_banks(out, plan, take / "results.img")
     first = json.loads((take / "starts.json").read_text())
     dacs = sum(p.get("model") != "icon1" for p in plan["players"])
     if len(first) != dacs or (
@@ -175,6 +184,9 @@ def audit(out, plan, take):
                 "spread_us": spread,
                 "players": report,
                 "dac_starts_us": first,
+                "build_sha256": hashlib.sha256(
+                    (out / "hashes.json").read_bytes()
+                ).hexdigest(),
                 "plan_sha256": hashlib.sha256(
                     (out / "plan.json").read_bytes()
                 ).hexdigest(),
