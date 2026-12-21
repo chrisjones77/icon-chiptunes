@@ -41,27 +41,49 @@ def deploy(out, plan, socket, base, image):
         cli("mkdir", "/suno")
         ci("floppy-new")
         tag = secrets.token_hex(3)
-        for name in ["font.h", "pitch.h", "graphics.h", "sync.h", "hw.a", "play.c"]:
-            guest = {"hw.a": f"h{tag}.a", "play.c": f"m{tag}.c"}.get(name, name)
+        programs = []
+        if plan["players"][0].get("model") != "icon1":
+            programs.append("play")
+        if any(p.get("model") == "icon1" for p in plan["players"]):
+            programs.append("old")
+        for name in ["font.h", "pitch.h", "graphics.h", "sync.h", "hw.a"] + [
+            p + ".c" for p in programs
+        ]:
+            guest = {
+                "hw.a": f"h{tag}.a",
+                "play.c": f"m{tag}.c",
+                "old.c": f"v{tag}.c",
+            }.get(name, name)
             ci("put", "fd", out / name, "/" + guest, "--text")
             ci("run", f"copy 2:/{guest} /tmp/{guest}")
         ci("run", "cd /tmp")
         compile(f"cc /tmp/h{tag}.a -core", "Assembling")
-        compile(f"cc /tmp/m{tag}.c -core", "Assembling")
-        compile(f"cc /tmp/m{tag}.o /tmp/h{tag}.o s=4096 c=/tmp/m{tag}", "Total size is")
-        ci("run", f"copy /tmp/m{tag} 2:/play")
-        ci("get", "fd", "/play", work / "play")
-        if not (work / "play").stat().st_size:
-            raise ValueError("Empty executable")
-        files = [work / "play"] + [out / f"p{i}" for i in range(len(plan["players"]))]
+        for program in programs:
+            stem = ("m" if program == "play" else "v") + tag
+            compile(f"cc /tmp/{stem}.c -core", "Assembling")
+            compile(
+                f"cc /tmp/{stem}.o /tmp/h{tag}.o s=4096 c=/tmp/{stem}", "Total size is"
+            )
+            ci("run", f"copy /tmp/{stem} 2:/{program}")
+            ci("get", "fd", "/" + program, work / program)
+            if not (work / program).stat().st_size:
+                raise ValueError("Empty executable")
+        files = [work / program for program in programs] + [
+            out / name for name in assets(plan)
+        ]
         for f in files:
             path = "/suno/" + f.name
             cli("put", f, path)
             cli("get", path, work / "readback")
             if (work / "readback").read_bytes() != f.read_bytes():
                 raise ValueError(f"Readback failed: {path}")
-        cli("chmod", "/suno/play", "rwaem", "r--e-", "r--e-")
+        for program in programs:
+            cli("chmod", "/suno/" + program, "rwaem", "r--e-", "r--e-")
         if "; clean" not in cli("check"):
             raise ValueError("Disk check failed")
         os.link(disk, image)
         print(f"{image}: {len(files)} files verified")
+
+
+def assets(plan):
+    return plan.get("assets", [f"p{i}" for i in range(len(plan["players"]))])

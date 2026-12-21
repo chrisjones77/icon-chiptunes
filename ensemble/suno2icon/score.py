@@ -95,7 +95,7 @@ def pitch_table(pipe):
     )
 
 
-def compile_part(out, i, part, events, ticks, pipe):
+def compile_part(out, i, part, events, ticks, pipe, limit=27499):
     size = 24576 if pipe else 40016
     if len(events) >= (3072 if pipe else 5000):
         raise ValueError("Too many notes for one bank")
@@ -132,10 +132,10 @@ def compile_part(out, i, part, events, ticks, pipe):
         peak, count = map(int, r.stderr.split())
         if count != len(events) or len(r.stdout) != ticks * SLOT * 2:
             raise ValueError("Incomplete reference render")
-        if peak < 27500:
+        if peak <= limit:
             break
-        gain *= 25000 / peak
-    if not 0 < peak < 27500:
+        gain *= min(25000, limit * 0.92) / peak
+    if not 0 < peak <= limit:
         raise ValueError("Silent or overloaded part")
     (out / f"p{i}").write_bytes(data.ljust(size, b"\0"))
     (out / f"oracle{i}.pcm").write_bytes(r.stdout)

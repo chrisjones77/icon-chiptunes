@@ -22,10 +22,19 @@ fn idle(r: &mut Rig, t: f64) {
 fn main() {
     let args: Vec<_> = env::args().collect();
     let ticks: usize = args[3].parse().unwrap();
-    let nodes: Vec<u8> = args[4..].iter().map(|s| s.parse().unwrap()).collect();
+    let nodes: Vec<u8> = args[4..]
+        .iter()
+        .filter(|s| !s.starts_with("old"))
+        .map(|s| s.parse().unwrap())
+        .collect();
+    let old: Vec<u8> = args[4..]
+        .iter()
+        .filter_map(|s| s.strip_prefix("old").map(|id| id.parse().unwrap()))
+        .collect();
     let n = nodes.len();
-    assert!((1..=10).contains(&n) && nodes[0] == 24);
-    let mut r = Rig::new(&fs::read(&args[1]).unwrap(), 0).unwrap();
+    let total = n + old.len();
+    assert!((1..=10).contains(&total) && nodes.first().or(old.first()) == Some(&24));
+    let mut r = Rig::new(&fs::read(&args[1]).unwrap(), old.len()).unwrap();
     r.ram_kb = 1024;
     r.power_on_fileserver(Some(fs::read(&args[2]).unwrap()), None)
         .unwrap();
@@ -49,9 +58,41 @@ fn main() {
         prompts::send(&mut r, n, prompt, cmd);
         idle(&mut r, t);
     }
+    for (index, &id) in old.iter().enumerate() {
+        let j = index + 1;
+        let mut nv = r.boot_nvram(j);
+        nv[10] = (u16::from(id) << 8) | 1;
+        r.set_nvram(j, Some(nv)).unwrap();
+        r.power_on_workstation(j).unwrap();
+        idle(&mut r, 5.);
+    }
+    for j in 1..=old.len() {
+        r.wait_login(j).unwrap();
+        r.login(j, &user, &pass).unwrap();
+        r.run(j, "stty -edit").unwrap();
+        println!("ICON1 {j} login OK");
+    }
     for k in 0..n {
         ws(&mut r, k).type_text(&format!("/suno/play /suno/r{k} {k}\r"));
         idle(&mut r, 1.);
+    }
+    for k in n..total {
+        r.type_text(k - n + 1, &format!("/suno/old /suno/r{k} {k}\r"))
+            .unwrap();
+        idle(&mut r, 3.);
+    }
+    for j in 1..=old.len() {
+        for _ in 0..90 {
+            if r.screen(j).unwrap().contains("SUNO READY") {
+                break;
+            }
+            idle(&mut r, 1.);
+        }
+        if !r.screen(j).unwrap().contains("SUNO READY") {
+            fs::write("failed.img", r.hard_disk().unwrap()).unwrap();
+            panic!("ICON1 {j} missing ready marker");
+        }
+        println!("ICON1 {j} ready");
     }
     for _ in 0..90 {
         if (0..n).all(|k| port(&mut r, k, 0xf700) & 7 == 5) {
@@ -60,7 +101,7 @@ fn main() {
         idle(&mut r, 2.);
     }
     idle(&mut r, 3.);
-    let mut audio: Vec<_> = (0..n)
+    let mut audio: Vec<_> = (0..total)
         .map(|k| BufWriter::new(fs::File::create(format!("{k}.f32")).unwrap()))
         .collect();
     for k in 0..n {
@@ -68,9 +109,16 @@ fn main() {
         assert_eq!(port(&mut r, k, 0xf7e0) & 1, 0);
         ws(&mut r, k).audio_restart();
     }
+    for j in 1..=old.len() {
+        r.machine_mut(j).unwrap().board.audio_restart();
+    }
     let mut first = vec![0; n];
     let start = r.seconds();
-    ws(&mut r, 0).type_text(" ");
+    if n > 0 {
+        ws(&mut r, 0).type_text(" ");
+    } else {
+        r.type_text(1, " ").unwrap();
+    }
     for frame in 0..ticks + 80 {
         let end = start + (frame + 1) as f64 / 20.;
         while r.seconds() < end {
@@ -88,16 +136,24 @@ fn main() {
             }
         }
         for (k, file) in audio.iter_mut().enumerate() {
-            for s in ws(&mut r, k).take_audio(22050) {
+            let samples = if k < n {
+                ws(&mut r, k).take_audio(22050)
+            } else {
+                r.machine_mut(k - n + 1).unwrap().board.take_audio(22050)
+            };
+            for s in samples {
                 file.write_all(&s.to_le_bytes()).unwrap();
             }
-            if frame == ticks / 2 + 18 && port(&mut r, k, 0xf700) & 7 == 5 {
+            if k < n && frame == ticks / 2 + 18 && port(&mut r, k, 0xf700) & 7 == 5 {
                 fs::write(format!("{k}.rgba"), ws(&mut r, k).render_rgba()).unwrap();
             }
         }
         if frame == 60 {
             println!("DAC starts (us) {first:?}");
-            assert!(first.iter().all(|&t| t > 0));
+            if first.contains(&0) {
+                fs::write("failed.img", r.hard_disk().unwrap()).unwrap();
+                panic!("missing DAC start");
+            }
         }
     }
     for file in &mut audio {

@@ -26,7 +26,7 @@ def dump(path, value):
     path.write_text(json.dumps(value, indent=2))
 
 
-def init(source, path):
+def init(source, path, v2=False):
     files = stems(source)
     mapping = dict(
         zip(
@@ -52,12 +52,16 @@ def init(source, path):
         {"stem": name, "patch": mapping.get(name, "pulse"), "node": node}
         for name, node in zip(sorted(files), NODES)
     ]
+    if v2:
+        for part in parts:
+            del part["node"]
+            part["mode"] = "synth"
     with path.open("x") as f:
         json.dump(
             {
-                "version": 1,
+                "version": 2 if v2 else 1,
                 "title": source.stem,
-                "source": os.path.relpath(source, path.parent),
+                "source": os.path.relpath(source.resolve(), path.parent.resolve()),
                 "lead_ms": 200,
                 "parts": parts,
             },
@@ -67,11 +71,35 @@ def init(source, path):
     print(f"Wrote {path}. Review patch choices and order before building.")
 
 
-def compile_show(manifest, source, out):
+def compile_show(manifest, source, out, opts):
     path = (
         HERE / (manifest + ".json") if manifest in ("pipe", "qsb") else Path(manifest)
     )
     m = json.loads(path.read_text())
+    if m.get("version") not in (1, 2):
+        raise ValueError("Unsupported manifest version")
+    if m["version"] == 2 or opts.preset or opts.hardware or opts.mode:
+        audio = opts.audio or (path.parent / m["audio"] if "audio" in m else None)
+        voices = opts.voices or (path.parent / m["voices"] if "voices" in m else None)
+        hardware = opts.hardware or m.get("hardware", "spread")
+        if (
+            not opts.hardware
+            and isinstance(hardware, str)
+            and hardware not in ("solo", "quartet", "spread")
+        ):
+            hardware = str(path.parent / hardware)
+        from arrange import build
+
+        return build(
+            m,
+            source or path.parent / m["source"],
+            out,
+            opts.preset or m.get("preset"),
+            hardware,
+            audio,
+            voices,
+            opts.mode,
+        )
     layout = m.get("layout", "band")
     pipe = layout == "pipe"
     if (
@@ -196,8 +224,21 @@ def verify(out):
         "score.json",
         "cues.h",
     }
-    for i, _ in enumerate(plan["players"]):
-        required.update([f"p{i}", f"oracle{i}.pcm"])
+    if plan.get("version") == 2:
+        required.remove("cues.h")
+        required.update(plan["assets"])
+        required.update(
+            f"oracle{i}.pcm"
+            for i, p in enumerate(plan["players"])
+            if p["model"] == "icon2"
+        )
+        if any(p["model"] == "icon1" for p in plan["players"]):
+            required.add("old.c")
+        if plan["players"][0]["model"] == "icon1":
+            required.remove("play.c")
+    else:
+        for i, _ in enumerate(plan["players"]):
+            required.update([f"p{i}", f"oracle{i}.pcm"])
     if not required <= hashes.keys():
         raise ValueError("Incomplete build")
     print(f"Checked {len(hashes)} files")
@@ -211,9 +252,23 @@ def main():
     a = sub.add_parser("init", help="draft a manifest from a MIDI folder or ZIP")
     a.add_argument("source", type=Path)
     a.add_argument("manifest", type=Path)
+    a.add_argument("--v2", action="store_true", help="draft a per-part mode manifest")
     a = sub.add_parser("build", help="compile pipe, qsb or a JSON show")
     a.add_argument("manifest")
+    from arrange import PRESETS
+
     a.add_argument("--source", type=Path)
+    a.add_argument("--preset", choices=PRESETS)
+    a.add_argument(
+        "--mode",
+        action="append",
+        default=[],
+        metavar="STEM=MODE",
+        help="override one part, repeat as needed",
+    )
+    a.add_argument("--hardware", help="solo, quartet, spread or station map JSON")
+    a.add_argument("--audio", type=Path, help="recording directory or ZIP")
+    a.add_argument("--voices", type=Path, help="prepared ICON speech banks")
     a.add_argument("-o", "--out", type=Path, required=True)
     for command, help_text in {
         "verify": "check generated files against the build hashes",
@@ -231,9 +286,18 @@ def main():
         if command == "deploy":
             for arg in ("socket", "base", "image"):
                 a.add_argument("--" + arg, type=Path, required=True)
+    a = sub.add_parser(
+        "compare", help="bundle audited mixes into an offline A/B player"
+    )
+    a.add_argument("recipe", type=Path)
+    a.add_argument("-o", "--out", type=Path, required=True)
     args = p.parse_args()
+    if args.action == "compare":
+        from compare import package
+
+        return package(args.recipe, args.out, verify)
     if args.action == "init":
-        return init(args.source, args.manifest)
+        return init(args.source, args.manifest, args.v2)
     out = args.out.resolve()
     if args.action == "build":
         if args.out.is_symlink() or out.exists():
@@ -242,7 +306,7 @@ def main():
         with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
             stage = Path(tmp) / "show"
             stage.mkdir()
-            compile_show(args.manifest, args.source, stage)
+            compile_show(args.manifest, args.source, stage, args)
             verify(stage)
             stage.rename(out)
         print(out)

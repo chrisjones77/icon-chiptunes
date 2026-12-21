@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICON listening room • Suno2ICON</title>
+<style>
+*{box-sizing:border-box}body{--a:#ffbe69;--b:#5de2c0;--ink:#f3f1e7;--line:#34434a;margin:0;background:#10191f;color:var(--ink);font:16px system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:30px 24px 55px}header,.row,.controls,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(28px,5vw,54px);letter-spacing:-.05em;line-height:1.1;margin:26px 0 12px}header{padding-bottom:18px;border-bottom:1px solid var(--line)}b,small,.tag,time,th,summary{font: bold 12px ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}small{color:#a1b5bb}header b{color:var(--b)}header b:before{content:"▃▇▅▂▆▃";letter-spacing:2px;margin-right:10px}
+button,select,input{font:inherit;cursor:pointer;color:inherit;accent-color:var(--b)}button,select{background:#223039;border:1px solid #43535b;padding:10px 15px;border-radius:7px;font-weight:600;min-height:44px}button:hover,select:hover{border-color:#eff}button[aria-pressed=true]{color:#122127;background:var(--ink)}button:disabled{opacity:.45}select{max-width:100%}option{background:#18252a;color:white}
+#songs{justify-content:flex-start;gap:6px}#songs button{font-size:13px}p{color:#b8c8ca;line-height:1.5;margin:7px 0 20px}section{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 14px}article{--c:var(--a);padding:18px;border:1px solid var(--line);background:#19252d;border-radius:12px;min-width:0}article+article{--c:var(--b)}article.on{border-color:var(--c);box-shadow:inset 0 3px var(--c)}article select{width:100%;margin:14px 0;font-size:19px;background:#10191f}article button{color:var(--c);border-color:var(--c);font-size:16px}article.on button{background:var(--c);color:#142029}article b{color:var(--c)}article small{text-transform:none;font-size:11px;letter-spacing:0}
+#scope{position:relative;background:#0a1116;border:1px solid var(--line);border-radius:10px;overflow:hidden}canvas{display:block;width:100%;height:146px}input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;touch-action:pan-y}#scope:focus-within{outline:2px solid white}.controls{margin:16px 0}#play{min-width:110px;background:var(--ink);color:#142029}time{font-size:16px;letter-spacing:0}#chapter{max-width:44%;font-size:14px}#status{color:#b7c5cb;font:13px ui-monospace,monospace;min-height:20px}
+details{margin:24px 0 14px;border-top:1px solid var(--line);padding-top:18px}summary{cursor:pointer}table{width:100%;border-collapse:collapse;text-align:left;margin:16px 0}td,th{padding:9px;border-bottom:1px solid var(--line)}th:nth-child(2){color:var(--a)}th:nth-child(3){color:var(--b)}td{font:14px ui-monospace,monospace}footer{color:#98adb6;font-size:13px;line-height:1.6}.tag{color:var(--a)}@media(max-width:680px){main{padding:16px 12px}section{gap:8px}article{padding:10px}article select{font-size:14px;padding:7px 2px}article small{font-size:10px}#chapter{max-width:100%;flex-grow:1}td,th{font-size:11px;padding:7px 3px}header small{display:none}nav{gap:6px}button{padding:8px 11px}canvas{height:110px}}
+</style>
+<main>
+<header><b>Suno2ICON &nbsp; / &nbsp; 02</b><small>QNX 2 · ARCNET · Emulator recordings</small><span class="tag">Listening room</span></header>
+<h1>Same score. Different machines.</h1>
+<p>Choose two performances. Press play, then switch between A and B without losing the beat.</p>
+<nav id="songs" aria-label="Song"></nav>
+<section>
+<article><div class="row"><button id="a">Hear A</button><b></b></div><select id="left" aria-label="Performance A"></select><small></small></article>
+<article><div class="row"><button id="b">Hear B</button><b></b></div><select id="right" aria-label="Performance B"></select><small></small></article>
+</section>
+<div id="scope"><canvas></canvas><input type="range" id="seek" aria-label="Seek in seconds" min="0" step=".01" value="0"></div>
+<div class="controls"><nav><button id="play">▶ Play</button><button id="loop" aria-pressed="false">Loop 8 s</button></nav><time></time><select id="chapter" aria-label="Jump to chapter"></select></div>
+<div class="row"><label><input type="checkbox" id="level" checked> Match loudness</label><span id="status" role="status"></span></div>
+<details open><summary>Instrument routing</summary><table><thead><tr><th>Source stem</th><th>A · mode / node</th><th>B · mode / node</th></tr></thead><tbody></tbody></table></details>
+<footer>Space toggles playback. Press A or B to switch. Arrow keys seek five seconds. Each recording uses one common trim across all its nodes. The speaker edition starts at its key cue. Level matching uses integrated loudness. Grouped instruments share the gain and headroom of their node. Timing can drift on original ICONs. Device counts exclude the LEXICON. Spread measures ICON2 DAC starts only. “Vocals” carries the instrumental lead on QSB. No original audio is overlaid on these guest captures.</footer>
+</main>
+<script>
+const songs=/*DATA*/[], $=s=>document.querySelector(s), cards=[...document.querySelectorAll('article')], selects=[$('#left'),$('#right')],seek=$('#seek'),chapter=$('#chapter'),play=$('#play'),state=$('#status'),canvas=$('canvas'),pen=canvas.getContext('2d')
+let song,side=0,ctx,offset=0,epoch=0,running=false,loop=null,generation=0,sources=[],gains=[],cache=new Map(),loading=false
+const clock=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'), pair=()=>selects.map(s=>song.takes[+s.value])
+function position(){if(!running)return offset;let t=offset+Math.max(0,ctx.currentTime-epoch);return loop===null?Math.min(t,song.duration):loop+(t-loop)%8}
+function stop(){offset=position();generation++;running=loading=false;for(let s of sources){s.stop();s.disconnect()}for(let g of gains)g.disconnect();sources=[];gains=[];play.textContent='▶ Play';state.textContent='Ready'}
+function balance(){let t=ctx?.currentTime||0;gains.forEach((g,i)=>{let level=$('#level').checked?10**((song.target-pair()[i].lufs)/20):1;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(i===side?level:0,t,.006)})}
+async function start(){
+ stop();if(offset>=song.duration)offset=0
+ let id=generation;loading=true;play.textContent='Cancel';state.textContent='Decoding guest recordings…'
+ try{
+ ctx??=new AudioContext({sampleRate:22050});await ctx.resume();if(id!==generation)return
+ const takes=pair()
+ for(let t of cache.keys())if(!takes.includes(t))cache.delete(t)
+ let buffers=await Promise.all(takes.map(t=>{
+ if(!cache.has(t)){let bytes=Uint8Array.from(atob(document.getElementById(t.audio).textContent),c=>c.charCodeAt(0));cache.set(t,ctx.decodeAudioData(bytes.buffer))}
+ return cache.get(t)}))
+ if(id!==generation)return
+ epoch=ctx.currentTime+.05
+ for(let buffer of buffers){
+ let s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=buffer;s.connect(g).connect(ctx.destination);g.gain.value=0
+ if(loop!==null){s.loop=true;s.loopStart=loop;s.loopEnd=loop+8}
+ sources.push(s);gains.push(g);s.start(epoch,offset)}
+ balance();running=true;loading=false;play.textContent='Ⅱ Pause';state.textContent='Playing · '+('AB'[side])
+ }catch(e){if(id===generation){stop();cache.clear();state.textContent='Audio failed · '+e.message}}
+}
+function choose(i){side=i;cards.forEach((c,j)=>{c.classList.toggle('on',i===j);let b=c.querySelector('button');b.textContent=(j===i?'● ':'Hear ')+'AB'[j];b.setAttribute('aria-pressed',j===i)});balance();if(running)state.textContent='Playing · '+'AB'[i]}
+function jump(t,repeat=false){let resume=running||loading;stop();offset=Math.min(song.duration,Math.max(0,t));loop=repeat?Math.min(song.duration-8,offset):null;if(repeat)offset=loop;$('#loop').setAttribute('aria-pressed',repeat);if(resume)start()}
+function route(){
+ const takes=pair()
+ cards.forEach((c,i)=>{const t=takes[i];c.querySelector('b').textContent=[t.icon1?t.icon1+' ICON1':'',t.icon2?t.icon2+' ICON2':''].filter(Boolean).join(' + ');c.querySelector('small').textContent=t.lufs.toFixed(1)+' LUFS  ·  '+(t.spread!=null?t.spread+' µs spread':t.icon2?'Single DAC':t.routing.some(r=>r[1]==='speech')?'Speech chip':'1-bit timer')})
+ const body=$('tbody');body.replaceChildren()
+ for(let [name] of takes[0].routing){let tr=body.insertRow();tr.insertCell().textContent=name;for(let take of takes){let [,mode,nodes]=take.routing.find(r=>r[0]===name);tr.insertCell().textContent=mode+' / '+nodes.join('·')}}
+}
+function switchSong(i){
+ stop();song=songs[i];offset=0;loop=null;$('#loop').setAttribute('aria-pressed',false);$('#loop').disabled=song.duration<8
+ seek.max=song.duration;chapter.replaceChildren(...song.chapters.map(([t,n])=>new Option(clock(t/20)+'  '+n,t/20)))
+ selects.forEach((s,j)=>{s.replaceChildren(...song.takes.map((t,k)=>new Option(t.name,k)));s.value=j})
+ ;[...$('#songs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));choose(0);route()
+}
+songs.forEach((song,i)=>{let b=document.createElement('button');b.textContent=song.title;b.onclick=()=>switchSong(i);$('#songs').append(b)})
+selects.forEach((s,i)=>s.onchange=()=>{let resume=running||loading;stop();route();choose(i);if(resume)start()})
+$('#a').onclick=()=>choose(0);$('#b').onclick=()=>choose(1);play.onclick=()=>running||loading?stop():start()
+$('#level').onchange=balance;$('#loop').onclick=()=>jump(position(),loop===null);chapter.onchange=()=>{jump(+chapter.value);chapter.blur()}
+seek.oninput=()=>jump(+seek.value)
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;let k=e.key.toLowerCase();if(e.target.matches('select,input')&&k!=='a'&&k!=='b')return;if(k==='a'||k==='b')choose(k==='a'?0:1);if(k===' '){e.preventDefault();play.click()}if(k==='arrowright'||k==='arrowleft'){e.preventDefault();jump(position()+(k==='arrowright'?5:-5))}})
+function draw(){
+ let t=position();if(t>=song.duration&&running)stop()
+ seek.value=t;$('time').textContent=clock(t)+' / '+clock(song.duration)
+ if(document.activeElement!==chapter)chapter.selectedIndex=song.chapters.filter(c=>c[0]<=t*20).length-1
+ const w=canvas.clientWidth*2,h=canvas.clientHeight*2,x=w*t/song.duration
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ pen.clearRect(0,0,w,h)
+ if(loop!==null){pen.fillStyle='#ffffff22';pen.fillRect(w*loop/song.duration,0,w*8/song.duration,h)}
+ for(let [tick] of song.chapters){pen.fillStyle='#ffffff1c';pen.fillRect(w*tick/20/song.duration,0,2,h)}
+ pair().forEach((take,i)=>{pen.fillStyle=i?'#5de2c0':'#ffbe69';let y=h*(i?.75:.25);take.wave.forEach((v,j)=>{const left=j*w/take.wave.length;pen.globalAlpha=(i===side?1:.45)*(left<x?.5:1);let height=Math.max(2,v*h/75000);pen.fillRect(left,y-height/2,Math.max(1,w/take.wave.length-1),height)})})
+ pen.globalAlpha=1;pen.fillStyle='#fff';pen.fillRect(x,0,3,h)
+}
+switchSong(0);draw();setInterval(draw,50)
+</script>
+<!--AUDIO-->
+</html>

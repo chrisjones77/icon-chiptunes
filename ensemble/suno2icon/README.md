@@ -1,5 +1,9 @@
 # suno2icon
 
+**[Version 2 guide](V2.md)** covers per-instrument audio, hardware maps, original ICONs, mixed bands and the offline A/B player. Use `init --v2` for a new show. The original commands and reference builds below retain their v1 defaults.
+
+## Original MIDI workflow
+
 Compile a MIDI arrangement into a band of one to ten ICON2 Video workstations and a LEXICON. Each workstation reads a score bank, synthesizes one instrument in native Quantum C and assembly, and draws its own live scope, peak meter and chapter caption. One space on node 24 cues the band over ARCNET. The host records the DACs on a common clock.
 
 ## First build

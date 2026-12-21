@@ -1,14 +1,16 @@
 """Run the native band and validate device recordings on one shared timeline."""
 
+import hashlib
 import json
 import os
 import re
 import subprocess
+import tempfile
 import wave
 from pathlib import Path
 
 import numpy as np
-from deploy import TOOLS
+from deploy import TOOLS, assets
 from scipy.signal import correlate, lfilter, resample_poly
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,18 +28,17 @@ def capture(out, plan, rom, image, take):
         check=True,
     )
     take.mkdir(parents=True)
-    for i, _ in enumerate(plan["players"]):
-        disk_get(image, f"p{i}", take / "readback")
-        if (take / "readback").read_bytes() != (out / f"p{i}").read_bytes():
-            raise ValueError("Disk/score mismatch")
-    (take / "readback").unlink()
+    check_banks(out, plan, image)
     subprocess.run(
         [
             ROOT / "target/release/suno",
             rom.resolve(),
             image.resolve(),
             str(plan["ticks"]),
-            *[str(p["node"]) for p in plan["players"]],
+            *[
+                ("old" if p.get("model") == "icon1" else "") + str(p["node"])
+                for p in plan["players"]
+            ],
         ],
         cwd=take,
         check=True,
@@ -51,6 +52,17 @@ def disk_get(image, name, target):
         check=True,
         stdout=subprocess.DEVNULL,
     )
+
+
+def check_banks(out, plan, image):
+    # Receipts identify stations and progress, not the score they played.
+    with tempfile.TemporaryDirectory() as tmp:
+        for name in assets(plan):
+            readback = Path(tmp) / "readback"
+            disk_get(image, name, readback)
+            if readback.read_bytes() != (out / name).read_bytes():
+                raise ValueError(f"Disk/score mismatch: {name}")
+            readback.unlink()
 
 
 def compare(x, y, start):
@@ -76,14 +88,15 @@ def compare(x, y, start):
 
 
 def audit(out, plan, take):
+    check_banks(out, plan, take / "results.img")
     first = json.loads((take / "starts.json").read_text())
-    if (
-        len(first) != len(plan["players"])
-        or min(first) <= 0
-        or max(first) - min(first) >= 2000
+    dacs = sum(p.get("model") != "icon1" for p in plan["players"])
+    if len(first) != dacs or (
+        first
+        and (len(first) != dacs or min(first) <= 0 or max(first) - min(first) >= 2000)
     ):
         raise ValueError(f"Invalid DAC starts (us): {first}")
-    start = round(first[0] * RATE / 1e6)
+    start = round(first[0] * RATE / 1e6) if first else 0
     report = []
     mix = None
     rows = json.loads((out / "score.json").read_text())
@@ -92,6 +105,46 @@ def audit(out, plan, take):
         disk_get(take / "results.img", receipt.name, receipt)
         line = receipt.read_bytes().replace(b"\x1e", b"\n").decode().strip()
         fields = {k: int(v) for k, v in re.findall(r"(\w+)=(-?\d+)", line)}
+        x = np.fromfile(take / f"{i}.f32", "<f4")
+        if (
+            abs(len(x) / RATE - plan["ticks"] / 20 - 4) > 0.01
+            or not np.isfinite(x).all()
+        ):
+            raise ValueError(f"Wrong or invalid channel: {i}")
+        if mix is None:
+            mix = np.zeros(len(x))
+        if len(x) != len(mix):
+            raise ValueError("Unequal channels")
+        if p.get("model") == "icon1":
+            used = fields.get("used", 0)
+            if (
+                not line.startswith(f"NODE {p['node']} ")
+                or fields.get("error") != 0
+                or not 0 < used <= p["bytes"]
+            ):
+                raise ValueError("Original ICON receipt failed: " + line)
+            if p["mode"] == "speech" and used != p["bytes"]:
+                raise ValueError("Incomplete speech")
+            if p["mode"] == "speaker" and used < 0.98 * p["bytes"]:
+                raise ValueError("Missing timer frames")
+            # Exclude the DC settling transient from level checks.
+            levels = np.std(x[: len(x) // 441 * 441].reshape(-1, 441), axis=1)[4:]
+            active = levels[levels > 0.001]
+            if not len(active):
+                raise ValueError("No device signal on " + str(p["node"]))
+            weight = (
+                0.46
+                if p["mode"] == "speaker"
+                else (1.45 if "Vocals" in p["parts"] else 0.42)
+            )
+            mix += x * weight / (float(np.percentile(active, 85)) * 131072)
+            print(line, p["mode"], len(active), "active frames")
+            report.append(
+                dict(
+                    node=p["node"], **fields, active_frames=len(active), mode=p["mode"]
+                )
+            )
+            continue
         expected = {
             "error": 0,
             "ticks": plan["ticks"],
@@ -103,17 +156,9 @@ def audit(out, plan, take):
             or not expected.items() <= fields.items()
         ):
             raise ValueError(f"Unexpected receipt: {line}")
-        x = np.fromfile(take / f"{i}.f32", "<f4")
         y = np.fromfile(out / f"oracle{i}.pcm", "<i2").astype(float)
-        if (
-            len(y) != 320 * plan["ticks"]
-            or abs(len(x) / RATE - plan["ticks"] / 20 - 4) > 0.01
-        ):
-            raise ValueError(f"Wrong channel length: {i}")
-        if mix is None:
-            mix = np.zeros(len(x))
-        if len(x) != len(mix):
-            raise ValueError("Unequal channels")
+        if len(y) != 320 * plan["ticks"]:
+            raise ValueError("Wrong reference length")
         mix += x / rows[i]["scale"]
         scores = compare(x, y, start)
         report.append(
@@ -132,8 +177,25 @@ def audit(out, plan, take):
         f.writeframes(
             np.rint(mix * (30000 / np.max(np.abs(mix)))).astype("<i2").tobytes()
         )
-    spread = max(first) - min(first)
+    spread = max(first) - min(first) if len(first) > 1 else None
     (take / "audit.json").write_text(
-        json.dumps({"spread_us": spread, "players": report}, indent=2)
+        json.dumps(
+            {
+                "spread_us": spread,
+                "players": report,
+                "dac_starts_us": first,
+                "build_sha256": hashlib.sha256(
+                    (out / "hashes.json").read_bytes()
+                ).hexdigest(),
+                "plan_sha256": hashlib.sha256(
+                    (out / "plan.json").read_bytes()
+                ).hexdigest(),
+                "mix_sha256": hashlib.sha256(
+                    (take / "concert.wav").read_bytes()
+                ).hexdigest(),
+            },
+            indent=2,
+        )
     )
-    print(f"{spread} us start spread. Guest mix: {take / 'concert.wav'}")
+    timing = f"{spread} us" if spread is not None else "n/a"
+    print(f"DAC start spread: {timing}. Guest mix: {take / 'concert.wav'}")
