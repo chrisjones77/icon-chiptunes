@@ -1,0 +1,530 @@
+; Native QNX 2 / ICON kernel services. Arguments use Quantum C stack ABI.
+        seg 1
+<track_start>:
+        mov ax,#46
+        int 92
+        ret
+<track_stop>:
+        mov ax,#47
+        int 92
+        ret
+<track_x>:
+        mov ax,#48
+        int 92
+        ret
+<track_y>:
+        mov ax,#49
+        int 92
+        ret
+<nv_read>:
+        mov ax,#45
+        int 92
+        ret
+<speech_tid>:
+        mov ax,#5
+        int 112
+        ret
+<irq_disable>:
+        cli
+        ret
+<irq_enable>:
+        sti
+        ret
+<out_word>:
+        push bp
+        mov bp,sp
+        push dx
+        mov dx,4[bp]
+        mov ax,6[bp]
+    b   data 239
+        pop dx
+        pop bp
+        ret
+<machine_kind>:
+        mov ax,#19
+        int 92
+        ret
+<in_word>:
+        push bp
+        mov bp,sp
+        push dx
+        mov dx,4[bp]
+    b   data 237
+        pop dx
+        pop bp
+        ret
+; Mix one wavetable directly into signed PCM. AX returns the next phase.
+<tone_mix>:
+        push bp
+        mov bp,sp
+        push bx
+        push cx
+        push dx
+        push si
+        push di
+        mov di,4[bp]
+        mov si,6[bp]
+        mov dx,8[bp]
+        mov cx,12[bp]
+<tone_loop>:
+        xor bx,bx
+        mov bl,dh
+        shl bx,1
+        add bx,si
+        mov ax,0[bx]
+        add 0[di],ax
+        add di,#2
+        add dx,10[bp]
+        loop <tone_loop>
+        mov ax,dx
+        pop di
+        pop si
+        pop dx
+        pop cx
+        pop bx
+        pop bp
+        ret
+<robot_mix>:
+        push bp
+        mov bp,sp
+        push bx
+        push cx
+        push dx
+        push si
+        push di
+        mov di,4[bp]
+        mov si,6[bp]
+        mov dx,8[bp]
+        mov cx,12[bp]
+<robot_loop>:
+        xor bx,bx
+        mov bl,dh
+        add bx,si
+        mov al,0[bx]
+; IMUL byte [BP+14] multiplies the signed sample by its frame gain.
+    b   data 246,110,14
+        add 0[di],ax
+        add di,#2
+        add dx,10[bp]
+        loop <robot_loop>
+        mov ax,dx
+        pop di
+        pop si
+        pop dx
+        pop cx
+        pop bx
+        pop bp
+        ret
+; LZ4 block: far source segment/offset and byte count, near destination.
+<unpack_frame>:
+        push bp
+        mov bp,sp
+        push ds
+        push es
+        push si
+        push di
+        push bx
+        push cx
+        push dx
+        mov ax,ds
+        mov es,ax
+        mov ds,4[bp]
+        mov si,6[bp]
+        mov dx,8[bp]
+        add dx,si
+        mov di,10[bp]
+        cld
+<next_token>:
+        lodsb
+        mov bl,al
+        xor cx,cx
+        mov cl,al
+    b   data 193,233,4
+        call <extended_length>
+    b   data 243,164
+        cmp si,dx
+        jae <frame_ready>
+        lodsw
+        push si
+        mov si,di
+        sub si,ax
+        xor cx,cx
+        mov cl,bl
+        and cx,#15
+        pop ax
+        xchg ax,si
+        call <extended_length_saved>
+        add cx,#4
+        push si
+        mov si,ax
+        push ds
+        push es
+        pop ds
+    b   data 243,164
+        pop ds
+        pop si
+        jmp <next_token>
+<extended_length_saved>:
+        push ax
+        call <extended_length>
+        pop ax
+        ret
+<extended_length>:
+        cmp cx,#15
+        jne <len_done>
+<len_more>:
+        xor ax,ax
+        lodsb
+        add cx,ax
+        cmp al,#255
+        je <len_more>
+<len_done>:
+        ret
+<frame_ready>:
+        pop dx
+        pop cx
+        pop bx
+        pop di
+        pop si
+        pop es
+        pop ds
+        pop bp
+        ret
+; Copy changed byte runs from near memory into the packed display bitmap.
+<patch_frame>:
+        push bp
+        mov bp,sp
+        push es
+        push si
+        push di
+        push cx
+        mov es,4[bp]
+        mov si,6[bp]
+        cld
+<next_run>:
+        lodsw
+        mov di,ax
+        lodsw
+        mov cx,ax
+        or cx,cx
+        jz <runs_done>
+    b   data 243,164
+        jmp <next_run>
+<runs_done>:
+        pop cx
+        pop di
+        pop si
+        pop es
+        pop bp
+        ret
+; Rewind one mirrored 10240-word DMA ring within one sample period.
+; Keep the count and 20-bit source coherent, including a 64K borrow.
+; ED and EF are IN AX,DX and OUT DX,AX.
+<rewind_ring>:
+        push dx
+        pushf
+        cli
+        mov dx,#63178
+        mov ax,#4
+    b   data 239
+        mov dx,#63168
+    b   data 237
+        sub ax,#20480
+    b   data 239
+        jnc <ring_count>
+        mov dx,#63170
+    b   data 237
+        dec ax
+    b   data 239
+<ring_count>:
+        mov dx,#63176
+    b   data 237
+        add ax,#10240
+    b   data 239
+        mov dx,#63178
+        mov ax,#30375
+    b   data 239
+        popf
+        pop dx
+        ret
+<decode40>:
+        push bp
+        mov bp,sp
+        push bx
+        push cx
+        push dx
+        push si
+        push di
+        push es
+        mov ax,ds
+        mov es,ax
+        mov si,4[bp]
+        mov di,6[bp]
+        mov dx,12[bp]
+        mov cx,#5
+        cld
+<group>:
+        mov ax,0[si]
+
+        and ax,#7
+        shl ax,1
+        mov bx,8[bp]
+        add bx,ax
+        and dx,10[bp]
+        add dx,0[bx]
+        mov ax,dx
+        stosw
+        mov ax,0[si]
+    b   data 193,232,3
+
+        and ax,#7
+        shl ax,1
+        mov bx,8[bp]
+        add bx,ax
+        and dx,10[bp]
+        add dx,0[bx]
+        mov ax,dx
+        stosw
+        mov ax,0[si]
+    b   data 193,232,6
+
+        and ax,#7
+        shl ax,1
+        mov bx,8[bp]
+        add bx,ax
+        and dx,10[bp]
+        add dx,0[bx]
+        mov ax,dx
+        stosw
+        mov ax,1[si]
+    b   data 193,232,1
+
+        and ax,#7
+        shl ax,1
+        mov bx,8[bp]
+        add bx,ax
+        and dx,10[bp]
+        add dx,0[bx]
+        mov ax,dx
+        stosw
+        mov ax,1[si]
+    b   data 193,232,4
+
+        and ax,#7
+        shl ax,1
+        mov bx,8[bp]
+        add bx,ax
+        and dx,10[bp]
+        add dx,0[bx]
+        mov ax,dx
+        stosw
+        mov ax,1[si]
+    b   data 193,232,7
+
+        and ax,#7
+        shl ax,1
+        mov bx,8[bp]
+        add bx,ax
+        and dx,10[bp]
+        add dx,0[bx]
+        mov ax,dx
+        stosw
+        mov ax,2[si]
+    b   data 193,232,2
+
+        and ax,#7
+        shl ax,1
+        mov bx,8[bp]
+        add bx,ax
+        and dx,10[bp]
+        add dx,0[bx]
+        mov ax,dx
+        stosw
+        mov ax,2[si]
+    b   data 193,232,5
+
+        and ax,#7
+        shl ax,1
+        mov bx,8[bp]
+        add bx,ax
+        and dx,10[bp]
+        add dx,0[bx]
+        mov ax,dx
+        stosw
+
+        add si,#3
+        dec cx
+        jz <group_done>
+        jmp <group>
+<group_done>:
+        mov ax,dx
+        pop es
+        pop di
+        pop si
+        pop dx
+        pop cx
+        pop bx
+        pop bp
+        ret
+<vertical>:
+        push bp
+        mov bp,sp
+        push di
+        push cx
+        push ds
+        mov ds,4[bp]
+        mov di,6[bp]
+        mov ax,8[bp]
+        mov cx,10[bp]
+<bar_loop>:
+        mov 0[di],ax
+        add di,#160
+        loop <bar_loop>
+        pop ds
+        pop cx
+        pop di
+        pop bp
+        ret
+<sample_mix>:
+        push bp
+        mov bp,sp
+        push cx
+        push si
+        push di
+        mov di,4[bp]
+        mov si,6[bp]
+        mov cx,8[bp]
+<sample_next>:
+        mov al,0[si]
+    b   data 246,110,10
+        add 0[di],ax
+        inc si
+        add di,#2
+        loop <sample_next>
+        pop di
+        pop si
+        pop cx
+        pop bp
+        ret
+; Quantum C: tone(dst, waveform, count, gain, phase, increment).
+; DH is the high byte of a wrapping Q0.16 cycle. Signed 8 x 8 product.
+        seg 1
+<tone>:
+        push bp
+        mov bp,sp
+        push bx
+        push cx
+        push dx
+        push si
+        push di
+        mov di,4[bp]
+        mov bx,6[bp]
+        mov cx,8[bp]
+        mov dx,12[bp]
+        mov si,14[bp]
+<cycle>:
+        mov al,dh
+    b   data 215
+    b   data 246,110,10
+        add 0[di],ax
+        add dx,si
+        add di,#2
+        loop <cycle>
+        mov ax,dx
+        pop di
+        pop si
+        pop dx
+        pop cx
+        pop bx
+        pop bp
+        ret
+        export <tone>
+<expand>:
+        push bp
+        mov bp,sp
+        push es
+        push si
+        push di
+        push bx
+        push cx
+        push dx
+        mov es,4[bp]
+        mov si,6[bp]
+        mov bx,8[bp]
+        xor di,di
+        mov dx,#120
+        cld
+<row2>:
+        mov cx,#20
+<px2>:
+        lodsb
+        xor ah,ah
+        shl ax,1
+        mov bx,ax
+        add bx,8[bp]
+        mov ax,0[bx]
+        stosw
+        lodsb
+        xor ah,ah
+        shl ax,1
+        mov bx,ax
+        add bx,8[bp]
+        mov ax,0[bx]
+        stosw
+        lodsb
+        xor ah,ah
+        shl ax,1
+        mov bx,ax
+        add bx,8[bp]
+        mov ax,0[bx]
+        stosw
+        lodsb
+        xor ah,ah
+        shl ax,1
+        mov bx,ax
+        add bx,8[bp]
+        mov ax,0[bx]
+        stosw
+        loop <px2>
+        push ds
+        push si
+        push es
+        pop ds
+        mov si,di
+        sub si,#160
+        mov cx,#80
+    b   data 243,165
+        pop si
+        pop ds
+        dec dx
+        jnz <row2>
+        pop dx
+        pop cx
+        pop bx
+        pop di
+        pop si
+        pop es
+        pop bp
+        ret
+        seg 3
+        export <expand>
+        export <sample_mix>
+        export <decode40>
+        export <vertical>
+        export <rewind_ring>
+        export <unpack_frame>
+        export <patch_frame>
+        export <robot_mix>
+        export <tone_mix>
+        export <machine_kind>
+        export <in_word>
+        export <irq_disable>
+        export <irq_enable>
+        export <out_word>
+        export <track_start>
+        export <track_stop>
+        export <track_x>
+        export <track_y>
+        export <nv_read>
+        export <speech_tid>
+        end
