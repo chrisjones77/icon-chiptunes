@@ -1,0 +1,18 @@
+{
+  "harness": "Image and Card Coverage Harness",
+  "version": "1.5.0",
+  "artifact_id": "dam-overdrive",
+  "generation_id": "paddles-v2",
+  "asset_binding": {
+    "status": "verified",
+    "asset_ref": "Dam-Paddles.mp4",
+    "asset_sha256": "83ec97c41f6e219884a2926a56a10c851c5ea7ef152753af352d21e9546e0d2a"
+  },
+  "validation_status": "clear",
+  "reviewer_decision": "hold",
+  "reviewer_kind": "assistant",
+  "release_outcome": "hold",
+  "blocker_count": 0,
+  "findings": [],
+  "scope_note": "Validates declared coverage, lineage, local asset digest, and evidence-record completeness; does not inspect pixels or establish truth of human observations. A verified asset binding identifies bytes only; review judgments remain declarations; role and acceptance evidence are recorded, not authenticated."
+}
