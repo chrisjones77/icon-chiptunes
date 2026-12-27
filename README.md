@@ -6,6 +6,7 @@ WRBG music experiments for the Unisys ICON and ICON2 running QNX 2. This private
 
 | Project | What to explore |
 |---|---|
+| [Leave the Light On · Christmas Wall](ensemble/christmas/) | Twelve QNX workstations share one recording over eleven DAC handoffs. Includes the cabinet, clean grid and backstage cut. |
 | [suno2icon](ensemble/suno2icon/) | Arrange MIDI, recordings and speech for mixed ICON hardware, capture native QNX performances and [compare them offline](ensemble/suno2icon/V2.md). |
 | [Quantize Something Blue · 5-Bit Wall](ensemble/qsb/) | Nine MIDI-driven ICON2 synthesizers, a 32-screen panorama, offline mixer, reconstructed syslog and phone editions. |
 | [5-Bit ICON Video Wall](ensemble/five/) | [31 ICON2s and one LEXICON](ensemble/lab/), native marquee, ten-channel offline mixer and diagnostic cut. See the [build guide](ensemble/BUILD.md) and [verification record](ensemble/five/verification.json). |

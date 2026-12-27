@@ -6,6 +6,8 @@ The [oscillator edition](synth/README.md) synthesizes all ten MIDI parts in nati
 
 See the [build and verification guide](BUILD.md) and the [public ICON Music Video skill](https://github.com/chrisjones77/skills/tree/main/icon-music-video). Movie, mixer and receipt links under `build/` refer to private, locally generated files.
 
+The [Christmas Wall](christmas/) uses twelve ICON2s and a LEXICON for *Leave the Light On*. Its backstage cut follows the ARCNET start and eleven audio handoffs.
+
 Start with the [5-Bit ICON Video Wall and syslog cut](five/README.md), watch the [music-responsive performance](groove/README.md) or compare the [original 32-monitor lab](lab/README.md). Thirty-one ICON2 workstations and one LEXICON each drive a single screen. Click ARCNET Top in the mixer to see the five reporting nodes on the server.
 
 The [21-workstation treatment train](train/README.md) uses auxiliary video pages. Five dedicated ICON2s receive live readings from ten musicians, alongside the six animation screens and the LEXICON.
