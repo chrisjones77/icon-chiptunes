@@ -8,7 +8,7 @@ sys.path.insert(0,str(root/'wall'))
 sys.argv.append('--native')
 import export as wall
 lab='--lab' in sys.argv
-base=wall.wall=root/('build/groove' if '--groove' in sys.argv else 'build/lab' if lab else 'build/train')
+base=wall.wall=root/('build/synth' if '--synth' in sys.argv else 'build/groove' if '--groove' in sys.argv else 'build/lab' if lab else 'build/train')
 cap=wall.cap=wall.band.cap=base/'stage/build/capture'
 ids=[24,16,17,18,19,20,21,22,23,25,26,27,28,29,30,31,32,33,34,35,36]
 slots=[8,16,9,17,13,21,14,22,15,23,10,11,12,18,19,20,25,26,27,28,29]

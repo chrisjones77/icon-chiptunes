@@ -1,0 +1,117 @@
+[
+  {
+    "name": "BOOT / INSTRUMENTAL",
+    "action": "Instrumental opening; no sung phrase shown.",
+    "tick": 0
+  },
+  {
+    "name": "INTRO / PLANT",
+    "action": "The sung telemetry intro opens onto the fictional river plant.",
+    "tick": 129
+  },
+  {
+    "name": "GAUGES",
+    "action": "First verse: gauges and queue arrive.",
+    "tick": 350
+  },
+  {
+    "name": "THERMOS / BLUE",
+    "action": "Operator and unusual blue readings.",
+    "tick": 428
+  },
+  {
+    "name": "REPORTS",
+    "action": "Reports fill the buffer and the console hesitates.",
+    "tick": 492
+  },
+  {
+    "name": "CAPACITY QUESTION",
+    "action": "First pre-chorus question.",
+    "tick": 620
+  },
+  {
+    "name": "SELF CHECK",
+    "action": "The meter answers its own audit.",
+    "tick": 677
+  },
+  {
+    "name": "FIRST OVERFLOW",
+    "action": "First chorus: green display contradicts the overflowing queue.",
+    "tick": 771
+  },
+  {
+    "name": "FORTY MORE",
+    "action": "Returned alarms and the first pipe question.",
+    "tick": 867
+  },
+  {
+    "name": "NIGHT SHIFT",
+    "action": "Second verse starts at the alarm list.",
+    "tick": 1026
+  },
+  {
+    "name": "CABINET TONE",
+    "action": "Field tech, cabinet and river.",
+    "tick": 1092
+  },
+  {
+    "name": "COUNTER",
+    "action": "Counter rolls past its frame.",
+    "tick": 1226
+  },
+  {
+    "name": "CHART RESPONSE",
+    "action": "Second pre-chorus leads to the chart response.",
+    "tick": 1314
+  },
+  {
+    "name": "SECOND OVERFLOW",
+    "action": "Second chorus and repeated pipe question.",
+    "tick": 1448
+  },
+  {
+    "name": "GLITCH BREAK",
+    "action": "Digits peel from the panel.",
+    "tick": 1718
+  },
+  {
+    "name": "LATE SHIFT",
+    "action": "Human beside panel, then ask the late shift.",
+    "tick": 1838
+  },
+  {
+    "name": "VISIBLE LIMIT",
+    "action": "Visible limit, off-line copy and human interpretation.",
+    "tick": 1976
+  },
+  {
+    "name": "CAPACITY ALARM",
+    "action": "Spoken capacity alarm and instrumental gap.",
+    "tick": 2172
+  },
+  {
+    "name": "BACKUP / KEY",
+    "action": "Spare key, recovery and plain-print note.",
+    "tick": 2305
+  },
+  {
+    "name": "FINAL CHORUS",
+    "action": "Final chorus moves from overflow to person and gauge.",
+    "tick": 2640
+  },
+  {
+    "name": "NEXT SHIFT",
+    "action": "Outro questions and shift handoff.",
+    "tick": 2958
+  },
+  {
+    "name": "NEW READING",
+    "action": "Last sung/spoken packet arrives.",
+    "tick": 3034
+  },
+  {
+    "name": "INSTRUMENTAL TAIL",
+    "action": "Instrumental tail; no lyric phrase held after the voice.",
+    "tick": 3090
+  }
+]

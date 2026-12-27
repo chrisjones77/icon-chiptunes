@@ -4,12 +4,13 @@ import subprocess as sp,sys,os
 os.umask(0o077)
 here=Path(__file__).resolve().parent
 root=here.parent
-groove='--groove' in sys.argv
+synth='--synth' in sys.argv
+groove=synth or '--groove' in sys.argv
 lab=groove or '--lab' in sys.argv
 train=lab or '--train' in sys.argv
 plant=train or '--plant' in sys.argv
-out=root/('build/groove' if groove else 'build/lab' if lab else 'build/train' if train else 'build/plant' if plant else 'build/opera')
-ten=root/'build/ten'
+out=root/('build/synth' if synth else 'build/groove' if groove else 'build/lab' if lab else 'build/train' if train else 'build/plant' if plant else 'build/opera')
+ten=out/'headers' if synth else root/'build/ten'
 tools=root.parents[1]/'icon-emu/target/release'
 release=root.parent/'icon/wrbg-pipe-release/qnx'
 def ci(*args):
@@ -28,10 +29,15 @@ s=s.replace('if (!part) {','if (part) { while ((getchar()&255)!=32) ; }\n if (!p
 video=(ten/'graphics.h').read_text()
 (out/'display.h').write_text(video[video.index('static screen_open'):])
 hw=(ten/'hw.a').read_text()
+if synth:
+    sys.path.insert(0,str(root/'synth'))
+    from player import player as synth_player
+    hw=hw.replace('        seg 3\n',(root/'synth/phase.a').read_text()+'        seg 3\n')
 (out/'hw.a').write_text(hw[:hw.rindex('        end')]+(here/'paint.a').read_text()+'        end\n')
 player=root/'ten/player.c'
 if plant:
     a=player.read_text()
+    if synth:a=synth_player(a)
     a=a[:a.index('static panel()')]+(root/'plant/meter.h').read_text()+a[a.index('static start()'):]
     if groove:
         a=a[:a.index('static scope()')]+(root/'groove/meter.h').read_text()+a[a.index('static start()'):]
@@ -65,7 +71,7 @@ if lab:
     extra.extend([out/'unit.c',root/'lab/station.h',root/'lab/relay.h',root/'lab/top.c'])
 if groove:extra.extend([root/'groove/stage.h',root/'groove/lights.h'])
 ci('floppy-new')
-for f in [here/'video.c',here/'scene.h',out/'display.h',out/'cues.h',out/'vsync.h',out/'sync.h',player,ten/'steps.h',ten/'graphics.h',root/'ten/sampler.h',release/'font.h',out/'hw.a']+extra:
+for f in [here/'video.c',here/'scene.h',out/'display.h',out/'cues.h',out/'vsync.h',out/'sync.h',player,out/'pitch.h' if synth else ten/'steps.h',ten/'graphics.h',*([] if synth else [root/'ten/sampler.h']),release/'font.h',out/'hw.a']+extra:
     ci('put','fd',f,'/'+f.name,'--text')
     run('copy 2:/'+f.name+' /tmp/'+f.name)
 run('cd /tmp')

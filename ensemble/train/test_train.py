@@ -4,7 +4,7 @@ import sys
 lab='--lab' in sys.argv
 cap=Path(__file__).resolve().parents[1]/('build/groove' if '--groove' in sys.argv else 'build/lab' if lab else 'build/train')/'stage/build/capture'
 five='--five' in sys.argv
-if five:cap=cap.parents[3]/'five'
+if five:cap=cap.parents[3]/('synth' if '--synth' in sys.argv else 'five')
 if lab and '--review' in sys.argv:cap=cap/'review'
 with sync_playwright() as p:
     b=p.chromium.launch(channel='chrome')

@@ -7,12 +7,12 @@ root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'train'))
 sys.argv+=['--lab','--groove']
 from take import ids,cap,single
-base=root/'build/five'
+from edition import out as base,title as marquee,synth
 font=ImageFont.truetype('/System/Library/Fonts/Menlo.ttc',21)
 bold=ImageFont.truetype('/System/Library/Fonts/Menlo.ttc',23,index=1)
 net=np.array([[int(k) for k in row.split()[:2]] for row in (cap/'network').read_text().splitlines()])
 assert len(net)==2535 and np.all(net[:,0]==np.arange(len(net)))
-clock=np.loadtxt(base/'stage/build/clock')
+clock=np.loadtxt(marquee/'stage/build/clock')
 meta=json.loads((cap/'mix.json').read_text())
 receipts=(cap/'receipt.txt').read_text().splitlines()
 summary=next(s for s in receipts if s.startswith('TOP '))
@@ -54,7 +54,7 @@ with sp.Popen(cmd,stdin=sp.PIPE) as enc:
         k=f-60
         if k==0:event(f,'TITLE','Separate guest take  /  31 ICON2 + LEXICON')
         if k%5==0:
-            row=clock[int(np.load(base/'indices.npy')[k])]
+            row=clock[int(np.load(marquee/'indices.npy')[k])]
             event(f,'MARQUEE',f'frame {k:02}   +{row[1]:5.2f}s    {int(row[2])} packets   mode {int(row[3])}')
         line(1050,17,'02  /  THIRTY-TWO NATIVE VIEWPORTS',gold,bold)
         for n in range(32):
@@ -70,7 +70,7 @@ with sp.Popen(cmd,stdin=sp.PIPE) as enc:
             delta=packets-net[max(0,k*3-16),1]
             flips=sum(np.searchsorted(x['us'],k*200000,'right') for x in views)
             event(f,'ARCNET',f'{packets:6} packets   +{delta:3}   {flips:5} stage + plant flips')
-        line(1050,17,'03  /  RECORDED CHANNEL LEVELS    •    RMS',gold,bold)
+        line(1050,17,'03  /  NATIVE SYNTHESIS    •    RMS' if synth else '03  /  RECORDED CHANNEL LEVELS    •    RMS',gold,bold)
         for i,r in enumerate(meta['roles']):
             x=1050+i//5*425;y=69+i%5*55
             line(x,y,f"{r['node']}  {r['name'].upper()}",light)

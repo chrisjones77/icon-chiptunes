@@ -1,4 +1,8 @@
-# The Pipe Says Who? • Local ICON2 ensembles
+# The Pipe Says Who? • Local ICON ensembles
+
+The [ICON choir](choir/README.md) pairs four singing original ICONs with 27 ICON2s and one LEXICON. The [full show](build/encore/Pipe-Choir.mp4) opens with the network boot and a 32-screen animated marquee. In the [offline mixer](build/encore/Pipe-Choir.html), select **5-Bit title** or jump to **Concert**. The [behind-the-scenes cut](build/encore/Pipe-Choir-Syslog.mp4) follows the speech chips, instrument scores and ARCNET activity. The [concert-only cut](build/choir/Pipe-Choir.mp4) is also available.
+
+The [oscillator edition](synth/README.md) synthesizes all ten MIDI parts in native QNX code, including wordless lead and harmony voices. It needs no recorded audio inputs.
 
 See the [build and verification guide](BUILD.md) and the [public ICON Music Video skill](https://github.com/chrisjones77/skills/tree/main/icon-music-video). Movie, mixer and receipt links under `build/` refer to private, locally generated files.
 

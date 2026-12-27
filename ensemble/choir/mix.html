@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Pipe Says Who? · ICON choir</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      padding: 16px;
+      max-width: 1550px;
+      color: #ecf7fb;
+      background: #080f19;
+      font: 15px system-ui;
+    }
+    header,
+    .row,
+    footer,
+    .strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+    }
+    h1 {
+      font-size: clamp(21px, 3vw, 32px);
+      letter-spacing: -0.04em;
+      margin: 0;
+    }
+    small,
+    footer,
+    time {
+      color: #a1bbc9;
+      font:
+        12px ui-monospace,
+        monospace;
+    }
+    b {
+      color: #65efbd;
+    }
+    #glass {
+      position: relative;
+      margin: 15px 0 0;
+      background: #040810;
+      overflow: hidden;
+      cursor: zoom-in;
+      aspect-ratio: 8/3;
+      border: 1px solid #304960;
+    }
+    video {
+      width: 100%;
+      display: block;
+      transform-origin: 0 0;
+    }
+    #glass.zoom.stage {
+      aspect-ratio: 2/1;
+      width: min(100%, 120vh);
+    }
+    #glass.zoom {
+      cursor: zoom-out;
+      aspect-ratio: 4/3;
+      width: min(100%, 80vh);
+      margin-inline: auto;
+    }
+    .zoom video {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: fill;
+    }
+    #lyric {
+      text-align: center;
+      background: #112031;
+      color: #ffdb83;
+      padding: 8px;
+      font-weight: 650;
+      font-size: clamp(14px, 2vw, 22px);
+      min-height: 2.4em;
+    }
+    button,
+    select {
+      font: 600 14px system-ui;
+      cursor: pointer;
+      color: #e0e8f9;
+      background: #1b2a3e;
+      border: 1px solid #37495f;
+      border-radius: 5px;
+      padding: 7px 12px;
+    }
+    button:hover,
+    button:focus-visible,
+    select:hover {
+      border-color: #6de5ce;
+    }
+    button[aria-pressed="true"],
+    #play {
+      background: #65efbd;
+      color: #092421;
+    }
+    button:disabled {
+      opacity: 0.55;
+    }
+    #seek {
+      flex: 1;
+      min-width: 95px;
+    }
+    .row {
+      margin: 10px 0;
+    }
+    input {
+      accent-color: #75ead4;
+      cursor: pointer;
+    }
+    #board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .strip {
+      padding: 9px;
+      background: #101e30;
+      border-radius: 6px;
+      border-top: 2px solid var(--ink);
+    }
+    .strip strong {
+      flex: 1;
+      color: var(--ink);
+    }
+    .strip button {
+      font-size: 12px;
+      padding: 5px 8px;
+    }
+    .strip input {
+      width: calc(100% - 55px);
+      accent-color: var(--ink);
+    }
+    .strip output {
+      font: 12px monospace;
+      width: 37px;
+      text-align: right;
+    }
+    .strip.off {
+      border-color: #354358;
+    }
+    .off strong {
+      opacity: 0.55;
+    }
+    .rail {
+      width: 100%;
+      height: 5px;
+      background: #28374c;
+      overflow: hidden;
+    }
+    .rail span {
+      display: block;
+      height: 100%;
+      background: var(--ink);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+    @media (min-width: 1150px) {
+      #board {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      .strip {
+        gap: 5px;
+        padding: 7px;
+      }
+    }
+    @media (min-width: 850px) and (max-width: 1149px) {
+      #board {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 550px) {
+      body {
+        padding: 8px;
+      }
+      .strip {
+        gap: 4px;
+        padding: 6px;
+      }
+      .strip small {
+        display: none;
+      }
+      .strip button {
+        padding: 4px 6px;
+      }
+      #board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .strip input {
+        min-width: 0;
+      }
+      button,
+      select {
+        font-size: 13px;
+        padding: 7px;
+      }
+    }
+    footer {
+      justify-content: space-between;
+      line-height: 1.5;
+    }
+    .strip button[aria-pressed="true"].mute {
+      background: #ff9475;
+    }
+  </style>
+  <header>
+    <h1>The Pipe Says Who? <b> / ICON Choir</b></h1>
+    <small>4 ICON1 · 27 ICON2 · 1 LEXICON &nbsp; / &nbsp; QNX + ARCNET</small>
+  </header>
+  <div id="glass" title="Click any workstation to enlarge it. Click again to return.">
+    <video muted playsinline preload="auto" id="screen"></video>
+  </div>
+  <div id="lyric" aria-live="off">Loading guest recordings…</div>
+  <div class="row">
+    <button id="play" disabled>Play</button><time id="clock">0:00</time>
+    <input id="seek" type="range" aria-label="Position" min="0" max="169" step=".05" value="0" />
+    <time id="length">2:49</time
+    ><select id="jump" aria-label="Jump to section">
+      <option value="0">From the top</option>
+    </select>
+    <button id="stage">Band stage</button><button id="zoom">Lead screen</button
+    ><button id="top">ARCNET Top</button
+    ><select id="focus" aria-label="Choose screen">
+      <option value="-1">Full wall</option>
+      <option value="32">Band stage</option>
+    </select>
+  </div>
+  <div class="row" id="presets"><small>LISTEN</small></div>
+  <div id="board"></div>
+  <footer>
+    <span>Click a screen to zoom · S solo · M mute · Quartet feeds Intake · Space plays or pauses</span
+    ><span>12 guest recordings · 22.05 kHz · Local playback</span>
+  </footer>
+  <script>
+    const data = __PAYLOAD__,
+      $ = (id) => document.getElementById(id),
+      v = $("screen"),
+      play = $("play"),
+      seek = $("seek");
+    const total = 169 + (data.intro || 0);
+    seek.max = total;
+    if (data.intro) {
+      $("length").textContent = "3:15";
+      $("jump").options[0].textContent = "Power on";
+      for (const [t, name] of [
+        [7, "Login"],
+        [10, "Marquee commands"],
+        [12, "5-Bit title"],
+        [24, "Band commands"],
+        [26, "Concert"],
+      ]) {
+        $("jump").add(new Option(name, t));
+      }
+      for (const [id, t, name] of [
+        ["title", 12, "5-Bit title"],
+        ["song", 26, "Concert"],
+      ]) {
+        const b = document.createElement("button");
+        b.id = id;
+        b.textContent = name;
+        b.onclick = () => {
+          $("jump").value = t;
+          move(t);
+        };
+        $("jump").before(b);
+      }
+    }
+    const ctx = new AudioContext({ sampleRate: 22050 }),
+      channels = [],
+      master = ctx.createGain();
+    master.connect(ctx.destination);
+    function bytes(s) {
+      const raw = atob(s),
+        a = new Uint8Array(raw.length);
+      for (let i = 0; i < a.length; i++) a[i] = raw.charCodeAt(i);
+      return a;
+    }
+    v.src = URL.createObjectURL(new Blob([bytes(data.movie)], { type: "video/mp4" }));
+    function update() {
+      const solo = channels.some((c) => c.solo);
+      for (const c of channels) {
+        const enabled = !c.mute && (!solo || c.solo);
+        c.gain.gain.setTargetAtTime(enabled ? c.input.value / 100 : 0, ctx.currentTime, 0.008);
+        c.el.classList.toggle("off", !enabled);
+        c.el.querySelector("output").textContent = c.input.value + "%";
+        for (const role of ["solo", "mute"])
+          c.el.querySelector("." + role).setAttribute("aria-pressed", c[role]);
+      }
+    }
+    for (const [i, part] of data.parts.entries()) {
+      const el = document.createElement("div");
+      el.className = "strip";
+      el.style.setProperty(
+        "--ink",
+        i === 0 ? "#ffda7c" : i < 4 ? "#ffadd6" : i === 7 || i === 8 ? "#75e9d6" : "#92c7ff",
+      );
+      el.innerHTML =
+        "<small>" +
+        part.node +
+        "</small><strong>" +
+        part.name +
+        '</strong><button class="solo" aria-label="Solo ' +
+        part.name +
+        '">S</button><button class="mute" aria-label="Mute ' +
+        part.name +
+        '">M</button><input type="range" min=0 max=150 value=100 aria-label="' +
+        part.name +
+        ' volume"><output></output><div class="rail" aria-hidden="true"><span></span></div>';
+      $("board").append(el);
+      const c = { el, solo: false, mute: false, gain: ctx.createGain(), input: el.querySelector("input") };
+      c.bar = el.querySelector(".rail span");
+      c.analyser = ctx.createAnalyser();
+      c.analyser.fftSize = 1024;
+      c.values = new Float32Array(1024);
+      c.gain.connect(c.analyser);
+      channels.push(c);
+      c.input.oninput = update;
+      const stereo = ctx.createChannelMerger(2);
+      part.pair.forEach((val, j) => {
+        const g = ctx.createGain();
+        g.gain.value = val;
+        c.gain.connect(g);
+        g.connect(stereo, 0, j);
+      });
+      stereo.connect(master);
+      for (const key of ["solo", "mute"])
+        el.querySelector("." + key).onclick = () => {
+          c[key] = !c[key];
+          update();
+        };
+    }
+    for (const [label, lo, hi] of [
+      ["Reset mix", 0, 12],
+      ["Lead", 0, 1],
+      ["Trio", 1, 4],
+      ["Quartet", 0, 4],
+      ["Band", 4, 12],
+      ["Rhythm", 7, 10],
+      ["Aeration", 4, 6],
+      ["Pumping", 6, 8],
+      ["Clarifier", 8, 10],
+      ["UV", 10, 12],
+    ]) {
+      const b = document.createElement("button");
+      b.textContent = label;
+      b.onclick = () => {
+        channels.forEach((c, i) => {
+          c.mute = false;
+          c.solo = hi - lo !== 12 && i >= lo && i < hi;
+          if (hi - lo === 12) c.input.value = 100;
+        });
+        update();
+      };
+      $("presets").append(b);
+    }
+    update();
+    for (const [line, title] of [
+      [1, "Telemetry"],
+      [3, "Verse 1"],
+      [11, "Roll call"],
+      [15, "First chorus"],
+      [21, "Verse 2"],
+      [33, "Second chorus"],
+      [39, "Glitch"],
+      [43, "Bridge"],
+      [51, "Alarm"],
+      [52, "Verse 3"],
+      [60, "Final chorus"],
+      [68, "Outro"],
+    ]) {
+      $("jump").add(new Option(title, data.lines[line - 1][0] - 0.25));
+    }
+    let playing = false,
+      at = 0,
+      epoch = 0,
+      sources = [];
+    const pos = () => (playing ? Math.min(total, ctx.currentTime - epoch) : at);
+    function stop() {
+      at = pos();
+      playing = false;
+      for (const s of sources) s.stop();
+      sources = [];
+      v.pause();
+      play.textContent = "Play";
+    }
+    function start() {
+      if (at >= total - 0.001) at = 0;
+      ctx.resume();
+      epoch = ctx.currentTime + 0.04 - at;
+      for (const c of channels) {
+        const s = ctx.createBufferSource();
+        s.buffer = c.buf;
+        s.connect(c.gain);
+        s.start(epoch + at, at);
+        sources.push(s);
+      }
+      playing = true;
+      v.currentTime = at;
+      v.play().catch((e) => {
+        if (e.name !== "AbortError") stop();
+      });
+      play.textContent = "Pause";
+    }
+    function move(t) {
+      const resume = playing;
+      stop();
+      at = +t;
+      v.currentTime = at;
+      if (resume && at < total) start();
+    }
+    play.onclick = () => (playing ? stop() : start());
+    seek.oninput = () => move(seek.value);
+    $("jump").onchange = (e) => move(e.target.value);
+    document.onkeydown = (e) => {
+      if (e.code === "Space" && !e.target.matches("button,select,input")) {
+        e.preventDefault();
+        play.click();
+      }
+    };
+    const ids = [
+      37, 38, 42, 1, 43, 39, 40, 41, 24, 17, 26, 27, 28, 19, 21, 23, 16, 18, 29, 30, 31, 20, 22, 25, 44, 32,
+      33, 34, 35, 36, 45, 46,
+    ];
+    ids.forEach((id, i) => $("focus").add(new Option("Node " + id, i)));
+    function focusCell(index) {
+      const big = index !== -1,
+        stage = index === 32;
+      $("glass").classList.toggle("zoom", big);
+      $("glass").classList.toggle("stage", stage);
+      $("focus").value = String(index);
+      v.style.transform = stage
+        ? "translate(-66.666667%,-50%) scale(2.66666667,2)"
+        : big
+          ? "translate(" + -100 * (index % 8) + "%," + -100 * Math.floor(index / 8) + "%) scale(8,4)"
+          : "";
+      $("zoom").textContent = big ? "Full wall" : "Lead screen";
+    }
+    $("stage").onclick = () => focusCell(32);
+    $("top").onclick = () => focusCell(3);
+    $("focus").onchange = (e) => focusCell(Number(e.target.value));
+    function zoom(index) {
+      focusCell($("glass").classList.contains("zoom") ? -1 : index);
+    }
+    $("zoom").onclick = () => zoom(12);
+    $("glass").onclick = (e) => {
+      const r = $("glass").getBoundingClientRect();
+      zoom(
+        Math.floor(((e.clientX - r.left) * 8) / r.width) +
+          8 * Math.floor(((e.clientY - r.top) * 4) / r.height),
+      );
+    };
+    function draw() {
+      for (const c of channels) {
+        c.analyser.getFloatTimeDomainData(c.values);
+        let peak = 0;
+        if (playing)
+          for (let i = 0; i < c.values.length; i += 2) peak = Math.max(peak, Math.abs(c.values[i]));
+        c.bar.style.transform = "scaleX(" + Math.max(0, Math.min(1, 1 + Math.log10(peak + 1e-6) / 2.5)) + ")";
+      }
+      const t = Math.max(0, pos());
+      seek.value = t;
+      $("clock").textContent = Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+      const line = data.lines.find((l) => t >= l[0] && t < l[1]);
+      $("lyric").textContent =
+        t < data.intro
+          ? t < 3.6
+            ? "Network boot · Silent until 0:12"
+            : t < 8.8
+              ? "QNX login"
+              : t < 12
+                ? "Loading the marquee"
+                : t < 24
+                  ? "5-Bit ICON Video Wall"
+                  : "Starting the band"
+          : line
+            ? line[2]
+            : "♫";
+      if (playing && t >= total) stop();
+      else if (playing && !v.seeking && Math.abs(v.currentTime - t) > 0.22) v.currentTime = t;
+      requestAnimationFrame(draw);
+    }
+    Promise.all(
+      data.parts.map(async (p, i) => {
+        channels[i].buf = await ctx.decodeAudioData(bytes(p.audio).buffer);
+      }),
+    )
+      .then(() => {
+        play.disabled = false;
+        draw();
+      })
+      .catch((e) => {
+        $("lyric").textContent = "Audio decoding failed. Try Chrome. " + e.message;
+      });
+  </script>
+</html>

@@ -49,7 +49,7 @@ if lab and '--review' in sys.argv:
         if not (wall.cap/name).exists():(wall.cap/name).hardlink_to(cap/name)
 if '--five' in sys.argv:
     assert '--groove' in sys.argv and '--lab' in sys.argv
-    wall.cap=root/'build/five'
+    wall.cap=root/('build/synth' if '--synth' in sys.argv else 'build/five')
     def title(s):
         s=customize(s)
         s=s.replace('24+Math.min(...tracks','Math.min(...tracks').replace('t.src.start(start+Math.max(0,24-offset),Math.max(0,offset-24))','t.src.start(start,offset)')
@@ -57,6 +57,10 @@ if '--five' in sys.argv:
         s=s.replace('<button data-t="12">Login</button><button data-t="18">Shell</button>', '<button data-t="5">Login</button><button data-t="10">Shell</button><button data-t="12">5-Bit title</button>')
         s=s.replace('Press Play for the condensed boot or select Music and press Play.', 'Choose 5-Bit title for the native marquee and instrumental reprise, or Music for the complete song. Press Play.')
         s=s.replace('Native QNX sync · No timing edits','Native QNX · Title reprise at 0:12 · Full take at 0:24')
+        if '--synth' in sys.argv:
+            s=s.replace('8 MIDI instruments · 2 sampled voices','10 MIDI parts · native oscillators')
+            s=s.replace('<h1>The Pipe Says Who?</h1>', '<h1>The Pipe Says Who? · Synth edition</h1>')
+            s=s.replace('Band stage enlarges','Ten ICON2s synthesize every note from MIDI. The singers play wordless melodies. Band stage enlarges')
         return s
     wall.console(title,'Five-Bit.html')
 else:wall.console(customize,'Pipe-Lab.html' if lab else 'Pipe-Train.html')

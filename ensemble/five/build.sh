@@ -1,10 +1,16 @@
 set -eu
 umask 077
 : "${SOCKET:?Set SOCKET to a logged-in private compiler guest}"
-: "${BASE:?Set BASE to an unmounted disk with no /pipe directory}"
+: "${BASE:?Set BASE to an unmounted disk with no /pipe directory, or the choir show image for MIXED=1}"
 base=$(cd "$(dirname "$BASE")" && pwd)/$(basename "$BASE")
 tools="$PWD/../../icon-emu/target/release"
-cd build/five
+if [[ ${MIXED:-0} == 1 ]]; then
+ mkdir -p build/encore
+ cp build/synth/{hw.a,display.h} build/encore/
+ cd build/encore
+else
+ cd build/five
+fi
 test ! -e "$1.img" && test ! -L "$1.img" || { echo "Choose a fresh disk name" >&2; exit 1; }
 ci(){ "$tools/icon-ci" --socket "$SOCKET" "$@"; }
 
@@ -23,7 +29,12 @@ compile(){
 ci floppy-new
 for file in hw.a display.h ../../../icon/wrbg-pipe-release/qnx/font.h ../../five/art.h ../../five/marq.c; do
  name=$(basename "$file")
- case "$name" in hw.a) name="h$tag.a";; marq.c) name="m$tag.c";; esac
+ case "$name" in hw.a) name="h$tag.a";; marq.c)
+   name="m$tag.c"
+   if [[ ${MIXED:-0} == 1 ]]; then
+    { echo '#define MIXED 1'; cat "$file"; } > mixed.c
+    file=mixed.c
+   fi;; esac
  ci put fd "$file" "/$name" --text
  ci run "copy 2:/$name /tmp/$name"
 done
@@ -37,7 +48,7 @@ test -s "marq.$tag"
 mv "marq.$tag" marq
 (set -C; cat "$base" > "$1.img")
 disk(){ "$tools/icon-cli" disk "$1.img" "${@:2}"; }
-disk "$1" mkdir /pipe
+if [[ ${MIXED:-0} != 1 ]]; then disk "$1" mkdir /pipe; fi
 disk "$1" put marq /pipe/marq
 disk "$1" chmod /pipe/marq rwaem r--e- r--e-
 disk "$1" get /pipe/marq check
