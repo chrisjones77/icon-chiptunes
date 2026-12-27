@@ -21,6 +21,17 @@ with sync_playwright() as p:
     assert page.evaluate(
         "(n)=>channels.every(c=>Math.abs(c.buf.duration-n)<.02)", 169 + offset
     )
+    # Exercise the 40 ms scheduling lead-in in one browser task.
+    page.evaluate("""() => {
+        move(0);
+        play.click();
+        play.click();
+        if (at < 0 || at > total) throw Error('invalid paused position: ' + at);
+        play.click();
+        if (!playing || sources.length !== channels.length) throw Error('restart failed');
+        play.click();
+        move(0);
+    }""")
     if opening:
         page.locator("#title").click()
         page.locator("#play").click()

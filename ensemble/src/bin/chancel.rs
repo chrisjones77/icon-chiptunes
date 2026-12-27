@@ -20,6 +20,38 @@ mod prelude;
 #[allow(dead_code)]
 #[path = "../prompts.rs"]
 mod prompts;
+fn missing_node(r: &mut Rig) -> Option<u8> {
+    for (k, &node) in IDS.iter().enumerate() {
+        if !ready(r, k) {
+            return Some(node);
+        }
+    }
+    for j in 1..=4 {
+        if r.machine_mut(j).unwrap().board.io_read8(0xf983) & 4 != 0 {
+            return Some(27 + j as u8);
+        }
+    }
+    None
+}
+
+// Check at t=0 and once more after the final simulated second.
+fn wait_for_band<T>(
+    state: &mut T,
+    mut missing: impl FnMut(&mut T) -> Option<u8>,
+    mut tick: impl FnMut(&mut T),
+) -> Result<(), u8> {
+    for _ in 0..60 {
+        if missing(state).is_none() {
+            return Ok(());
+        }
+        tick(state);
+    }
+    match missing(state) {
+        Some(node) => Err(node),
+        None => Ok(()),
+    }
+}
+
 fn main() {
     let title = env::var_os("PIPE_MARQUEE").is_some();
     let args: Vec<_> = env::args().collect();
@@ -118,14 +150,8 @@ fn main() {
             .unwrap();
         idle(&mut r, 4.);
     }
-    for _ in 0..60 {
-        if (0..27).all(|k| ready(&mut r, k))
-            && (1..=4).all(|j| r.machine_mut(j).unwrap().board.io_read8(0xf983) & 4 == 0)
-        {
-            break;
-        }
-        idle(&mut r, 1.);
-    }
+    wait_for_band(&mut r, missing_node, |rig| idle(rig, 1.))
+        .unwrap_or_else(|node| panic!("node {node} not ready after 60 seconds; capture cancelled"));
     println!("armed {}", r.seconds());
     let mut video = Command::new("ffmpeg")
         .args([
@@ -259,4 +285,30 @@ fn command(k: usize) -> String {
         _ => ("relay", format!("{}{}", (k - 12) % 5, (k - 12) / 5)),
     };
     format!("/pipe/{name} /pipe/r{} {arg}", IDS[k])
+}
+
+#[cfg(test)]
+mod tests {
+    use super::wait_for_band;
+
+    #[test]
+    fn stalled_station_blocks_capture() {
+        for node in [24, 31] {
+            let mut seconds = 0;
+            let result = wait_for_band(&mut seconds, |_| Some(node), |t| *t += 1);
+            assert_eq!(result, Err(node));
+            assert_eq!(seconds, 60);
+        }
+    }
+
+    #[test]
+    fn readiness_includes_the_last_tick() {
+        for deadline in [0, 1, 60] {
+            let mut seconds = 0;
+            let result =
+                wait_for_band(&mut seconds, |t| (*t < deadline).then_some(28), |t| *t += 1);
+            assert_eq!(result, Ok(()));
+            assert_eq!(seconds, deadline);
+        }
+    }
 }

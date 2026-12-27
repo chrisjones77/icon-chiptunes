@@ -382,7 +382,10 @@
       at = 0,
       epoch = 0,
       sources = [];
-    const pos = () => (playing ? Math.min(total, ctx.currentTime - epoch) : at);
+    // The audio clock starts 40 ms in the future. Pausing during that
+    // lead-in must keep the requested start position, even at zero.
+    const clampTime = t => Math.max(0, Math.min(total, t));
+    const pos = () => clampTime(playing ? Math.max(at, ctx.currentTime - epoch) : at);
     function stop() {
       at = pos();
       playing = false;
@@ -412,7 +415,7 @@
     function move(t) {
       const resume = playing;
       stop();
-      at = +t;
+      at = clampTime(+t);
       v.currentTime = at;
       if (resume && at < total) start();
     }
