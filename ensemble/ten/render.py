@@ -6,7 +6,8 @@ from PIL import Image,ImageDraw,ImageFont
 from scipy.signal import resample_poly,correlate,lfilter
 here=Path(__file__).resolve().parent
 root=here.parent
-base=root/'build/ten'
+synth='--synth' in sys.argv
+base=root/('build/synth' if synth else 'build/ten')
 cap=base/'take/build/capture'
 art=root.parent/'icon/wrbg-pipe-release'
 roles=json.loads((base/'score.json').read_text())
@@ -30,7 +31,7 @@ def audio(first):
     stems=[]
     for i,role in enumerate(roles):
         x=np.fromfile(cap/f"{role['node']}.f32",'<f4')
-        y=np.fromfile(base/(f'ref{i}.pcm' if i<2 else f'midi{i}.pcm'),'<i2').astype(float)
+        y=np.fromfile(base/(f'oracle{i}.pcm' if synth else f'ref{i}.pcm' if i<2 else f'midi{i}.pcm'),'<i2').astype(float)
         assert len(x)>=168*rate and np.isfinite(x).all() and x.std()>.0001
         # Filter the codec preview like the emulator speaker. Measure only.
         ref=lfilter([1,-1],[1,-.995],resample_poly(y,441,128))
@@ -54,12 +55,13 @@ def audio(first):
     pan=np.array([0,-.24,.27,-.34,.48,0,.02,.38,-.48,-.15])
     # Restore relative stem levels and give quieter instrumental lines some room.
     level=np.array([1.1,.9,.94,.95,1.6,1.04,.96,1.35,1.35,1.13])/np.array([r['scale'] for r in roles])
+    if synth:level=1/np.array([r['scale'] for r in roles])
     matrix=level[:,None]*np.sqrt(np.column_stack((1-pan,1+pan)))
     stereo=raw.T@matrix
     gain=.82/np.abs(stereo).max()
     assert np.max(np.abs(raw)*matrix.max(axis=1)[:,None])*gain<1
     mix=(stereo*gain).astype('<f4')
-    sp.run(ff+['-f','f32le','-ar',str(rate),'-ac','2','-i','-','-c:a','pcm_s24le',cap/'Pipe-Ten.wav'],input=mix.tobytes(),check=True)
+    sp.run(ff+['-f','f32le','-ar',str(rate),'-ac','2','-i','-','-c:a',*(['flac','-sample_fmt','s32',cap/'band.flac'] if synth else ['pcm_s24le',cap/'Pipe-Ten.wav'])],input=mix.tobytes(),check=True)
     for i,x in enumerate(raw):
         m=matrix[i].max()
         roles[i].update(pair=(matrix[i]/m).tolist(),gain=float(m*gain),color=colors[i])

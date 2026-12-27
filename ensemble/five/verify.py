@@ -1,11 +1,11 @@
 from pathlib import Path
 import subprocess as sp,json,hashlib,base64
 import numpy as np
-b=Path(__file__).resolve().parents[1]/'build/five'
+from edition import out as b, music,song,capture,title as marquee
 def sound(p):
     return np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',p,'-map','0:a','-ar','22050','-f','f32le','-']),'<f4').reshape(-1,2)
-orig=sound(b.parent/'groove/stage/build/capture/Pipe-Ten.wav')
-mix=sound(b/'mix.wav')
+orig=sound(song)
+mix=sound(music)
 assert np.max(abs(orig-mix[24*22050:]))<.0001
 html=(b/'Five-Bit.html').read_text()
 for file in ['display.mp4']+[f'{i}.flac' for i in range(10)]:
@@ -24,7 +24,7 @@ for name,w,h in [('Five-Bit',2560,960),('Five-Bit-Syslog',1920,1080)]:
         print(name,start,end,corr)
     print(file.name,hashlib.sha256(file.read_bytes()).hexdigest())
 assert np.array_equal(*audio)
-title=np.load(b/'title.npy')
+title=np.load(marquee/'title.npy')
 for file in ['display.mp4','Five-Bit.mp4','Five-Bit-Syslog.mp4']:
     data=sp.check_output(['ffmpeg','-v','error','-ss','12','-i',b/file,'-frames:v','60','-vf',('crop=1920:720:0:0,' if 'Syslog' in file else '')+'scale=640:240:flags=neighbor','-pix_fmt','rgb24','-f','rawvideo','-'])
     decoded=np.frombuffer(data,'u1').reshape(title.shape)
@@ -35,6 +35,6 @@ for file in ['display.mp4','Five-Bit.mp4','Five-Bit-Syslog.mp4']:
     assert err.max()<15
 
 from performance import reference,verify
-refs=reference(b.parent/'groove/stage/build/capture')
+refs=reference(capture)
 for name in ('display.mp4','Five-Bit.mp4','Five-Bit-Syslog.mp4'):
     verify(b/name,refs)

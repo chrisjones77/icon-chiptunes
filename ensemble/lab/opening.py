@@ -5,6 +5,7 @@ from functools import lru_cache
 from PIL import Image
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'train'))
 sys.argv.append('--lab')
+from console_crop import public_command
 from take import cap, ids, slots, np, unit, single, lex
 out=cap/'review'
 out.mkdir(exist_ok=True)
@@ -27,7 +28,9 @@ def command(n,lines):
     img.paste(area.resize((304,30*lines),0),(8,90))
     return img
 def boot(f):
-    place(3,still('server' if f<86 else 'command',1).resize((320,240),0))
+    console=still('server' if f<86 else 'command',1)
+    if f>=86 and '--synth' in sys.argv:console=public_command(console)
+    place(3,console.resize((320,240),0))
     for k,n in enumerate(ids):
         # Stagger boot and login. Launch receivers before players as in the rig.
         rank=30-k if k>=16 else 15+k

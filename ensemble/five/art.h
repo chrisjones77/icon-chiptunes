@@ -98,7 +98,11 @@ int n,t;
   word(29,y+5,"5-BIT ICON",10,15);word(25,y,"5-BIT ICON",10,16);
   x=143+(f<23?(23-f)*53:0);
   word(x+3,113,"VIDEO WALL",6,1);word(x,109,"VIDEO WALL",6,17);
+#ifdef MIXED
+  word(141,167,"4 ICON1 + 27 ICON2 + 1 LEXICON",2,5);
+#else
   word(201,167,"31 ICON2 + 1 LEXICON",2,5);
+#endif
   word(207,187,"32 SCREENS / 5 BITS",2,11);
  }else{
   word(156,28,"THE PIPE",7,17);

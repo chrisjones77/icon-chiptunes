@@ -48,7 +48,11 @@ char **argv;
  unsigned start,swap;
  if(argc!=2) return 1;
  n=atoi(argv[1]);if(n<0 || n>31) return 2;
+#ifdef MIXED
+ lex=machine_kind()!=3;
+#else
  lex=n==3;
+#endif
  if(!setup()) return 3;
  draw(n,0);
  getchar();
