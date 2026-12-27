@@ -1,0 +1,44 @@
+{
+  "Dam-Paddles.mp4": {
+    "sha": "83ec97c41f6e219884a2926a56a10c851c5ea7ef152753af352d21e9546e0d2a",
+    "audio": "SHA256=ab7270ea2e192939e65289f19b7e5cded8712e36b6e4a947136c70c737664ac8",
+    "streams": [
+      {
+        "width": 640,
+        "height": 360,
+        "r_frame_rate": "25/1",
+        "duration": "122.000000",
+        "nb_frames": "3050"
+      },
+      {
+        "r_frame_rate": "0/0",
+        "duration": "121.960068",
+        "nb_frames": "5254"
+      }
+    ]
+  },
+  "Dam-River.mp4": {
+    "sha": "8c6ca4540269869f5f0d014fb6b47df2b8130261869576bba6743b8dabbe21c1",
+    "audio": "SHA256=ab7270ea2e192939e65289f19b7e5cded8712e36b6e4a947136c70c737664ac8",
+    "streams": [
+      {
+        "width": 640,
+        "height": 360,
+        "r_frame_rate": "25/1",
+        "duration": "122.000000",
+        "nb_frames": "3050"
+      },
+      {
+        "r_frame_rate": "0/0",
+        "duration": "121.960068",
+        "nb_frames": "5254"
+      }
+    ]
+  },
+  "upper_max_mean_absolute_difference": 14.733566623263888,
+  "min_frame_change": 1.6267491319444445,
+  "lower_change_ranges": [
+    0,
+    3050
+  ]
+}

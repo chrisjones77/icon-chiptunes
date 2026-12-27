@@ -1,0 +1,18 @@
+{
+  "harness": "Image and Card Coverage Harness",
+  "version": "1.5.0",
+  "artifact_id": "dam-overdrive",
+  "generation_id": "river-v3",
+  "asset_binding": {
+    "status": "verified",
+    "asset_ref": "Dam-River.mp4",
+    "asset_sha256": "8c6ca4540269869f5f0d014fb6b47df2b8130261869576bba6743b8dabbe21c1"
+  },
+  "validation_status": "clear",
+  "reviewer_decision": "hold",
+  "reviewer_kind": "assistant",
+  "release_outcome": "hold",
+  "blocker_count": 0,
+  "findings": [],
+  "scope_note": "Validates declared coverage, lineage, local asset digest, and evidence-record completeness; does not inspect pixels or establish truth of human observations. A verified asset binding identifies bytes only; review judgments remain declarations; role and acceptance evidence are recorded, not authenticated."
+}

@@ -1,0 +1,434 @@
+{
+  "schema_version": "1.5.0",
+  "artifact_id": "dam-overdrive",
+  "artifact_type": "other",
+  "brief": {
+    "subject": "Dam Overdrive private landscape pixel music video. Phone preview at half scale.",
+    "canonical_constraints": [
+      {
+        "constraint_id": "geometry",
+        "coverage_mode": "state",
+        "statement": "Full landscape frame at 640x360 and 320x180 preview",
+        "source": "Tail revision and review brief",
+        "mutability": "immutable"
+      },
+      {
+        "constraint_id": "faces",
+        "coverage_mode": "sequence",
+        "statement": "Solo faces and band remain identifiable",
+        "source": "Tail revision and review brief",
+        "mutability": "immutable"
+      },
+      {
+        "constraint_id": "paddle",
+        "coverage_mode": "animation",
+        "statement": "Flat textured tails slap with lateral wake",
+        "source": "Tail revision and review brief",
+        "mutability": "immutable"
+      },
+      {
+        "constraint_id": "titles",
+        "coverage_mode": "sequence",
+        "statement": "Main headlines readable at both sizes",
+        "source": "Tail revision and review brief",
+        "mutability": "immutable"
+      },
+      {
+        "constraint_id": "ending",
+        "coverage_mode": "sequence",
+        "statement": "Keep the false ending and encore order",
+        "source": "Tail revision and review brief",
+        "mutability": "immutable"
+      }
+    ],
+    "forbidden_drift": [
+      "phallic tail silhouette",
+      "swastika-like shapes"
+    ],
+    "required_text": [
+      {
+        "text_id": "T0",
+        "exact": "BIONIC BEAVER",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T1",
+        "exact": "BLISTERING BLUEGRASS BEATS",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T2",
+        "exact": "TAIL SLAP",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T3",
+        "exact": "RELEASE THE KITS",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T4",
+        "exact": "COPPER WIRE",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T5",
+        "exact": "TEETH IN THE GEARBOX",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T6",
+        "exact": "BANJO  vs  CHIP FIDDLE",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T7",
+        "exact": "THREE-WAY PICK OFF",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T8",
+        "exact": "WHO TOUCHED THE TEMPO?",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T9",
+        "exact": "BIG CHISEL",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T10",
+        "exact": "PIP",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T11",
+        "exact": "GNAWBERT",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T12",
+        "exact": "REWIND THE DAM",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T13",
+        "exact": "ALL PAWS ON DECK",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T14",
+        "exact": "OVERDRIVE",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T15",
+        "exact": "THE LODGE HAS LIFT-OFF",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T16",
+        "exact": "UP THE CREEK",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T17",
+        "exact": "THE BRAKES WERE WOOD",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T18",
+        "exact": "THE END",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T19",
+        "exact": "... ONE MORE?",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T20",
+        "exact": "PIP SAID FASTER",
+        "case_sensitive": true
+      },
+      {
+        "text_id": "T21",
+        "exact": "DAM OVERDRIVE",
+        "case_sensitive": true
+      }
+    ],
+    "technical_claims": [
+      {
+        "claim_id": "native",
+        "text": "Native hardware capture",
+        "status": "excluded",
+        "evidence_ref": null
+      }
+    ],
+    "creative_deviations_policy": "Preserve palette, musical performance, titles and tail fix."
+  },
+  "generation": {
+    "id": "river-v3",
+    "parent_generation_id": "paddles-v2",
+    "parent_sha256": "83ec97c41f6e219884a2926a56a10c851c5ea7ef152753af352d21e9546e0d2a",
+    "requested_delta": [
+      "Clear title stars",
+      "Separate kits",
+      "Enlarge labels"
+    ],
+    "preservation_targets": [
+      "band and river palette",
+      "frames 0 through 3049 at 25 fps",
+      "original AAC"
+    ],
+    "regression_checks": [
+      {
+        "check_id": "timing",
+        "requirement": "Keep runtime and audio",
+        "status": "pass",
+        "evidence_note": "QA-River/metrics.json records matching copied AAC hashes and stream durations. Both decode to 3050 frames. No pixel identity claimed."
+      },
+      {
+        "check_id": "tail",
+        "requirement": "Retain flat tail silhouettes",
+        "status": "pass",
+        "evidence_note": "motion.png and timeline.png show wide flat paddles with visible beaver heads in all five sampled runs."
+      },
+      {
+        "check_id": "faces",
+        "requirement": "Separate kits",
+        "status": "pass",
+        "evidence_note": "timeline.png solos clear, detail.png frames 2235,2250,2256,2270 show staggered kits clear of foreground faces."
+      },
+      {
+        "check_id": "titles",
+        "requirement": "Clear title and readable labels",
+        "status": "pass",
+        "evidence_note": "timeline.png at 320x180 shows readable nameplates. detail.png shows stars clear of text at 1556,1575,1600,1660."
+      }
+    ]
+  },
+  "review": {
+    "artifact_type_fit": {
+      "status": "pass",
+      "note": "Landscape video, reduced view simulates phone only."
+    },
+    "canonical_constraints": [
+      {
+        "constraint_id": "geometry",
+        "status": "pass",
+        "evidence_note": "timeline.png shows both BPM panels, stage and river retained. No portrait crop tested."
+      },
+      {
+        "constraint_id": "faces",
+        "status": "pass",
+        "evidence_note": "timeline.png solos clear, detail.png frames 2235,2250,2256,2270 show staggered kits clear of foreground faces."
+      },
+      {
+        "constraint_id": "paddle",
+        "status": "pass",
+        "evidence_note": "motion.png first row parent, then candidate frames 0 to 45 every 3 frames. Brown diamonds move down and across with cyan ripples."
+      },
+      {
+        "constraint_id": "titles",
+        "status": "pass",
+        "evidence_note": "timeline.png at 320x180 shows readable nameplates. detail.png shows stars clear of text at 1556,1575,1600,1660."
+      },
+      {
+        "constraint_id": "ending",
+        "status": "pass",
+        "evidence_note": "timeline.png frames 2846,2871,2897,2997 show THE END, ... ONE MORE?, PIP SAID FASTER and DAM OVERDRIVE."
+      }
+    ],
+    "forbidden_drift": [
+      {
+        "item": "phallic tail silhouette",
+        "status": "pass",
+        "evidence_note": "motion.png and timeline.png show wide flat paddles with visible beaver heads in all five sampled runs."
+      },
+      {
+        "item": "swastika-like shapes",
+        "status": "pass",
+        "evidence_note": "No hooked crosses observed in sampled star fields, rays, instruments or tail hatching."
+      }
+    ],
+    "regression_review": {
+      "status": "pass",
+      "note": "Visual sampling and full decode separate from listening review.",
+      "compared_to": [
+        "paddles-v2",
+        "DAST"
+      ]
+    },
+    "minimal_delta": {
+      "status": "pass",
+      "note": "Matching stream timing, stage palette and audio. Compression differs.",
+      "preserved_target_ids": [
+        "band and river palette",
+        "frames 0 through 3049 at 25 fps",
+        "original AAC"
+      ]
+    },
+    "synthetic_familiarity": {
+      "status": "pass",
+      "note": "Repeating kits are intentional.",
+      "unrequested_recurring_elements_checked": [
+        "unrelated props",
+        "people"
+      ]
+    },
+    "reference_fidelity": {
+      "status": "not_applicable",
+      "reference_ids": [],
+      "deidentification_review": "not_applicable"
+    },
+    "technical_evidence": {
+      "status": "pass",
+      "included_claim_ids": [],
+      "excluded_claim_ids": [
+        "native"
+      ],
+      "fictional_labelled_claim_ids": []
+    },
+    "typography": {
+      "status": "pass",
+      "items": [
+        {
+          "text_id": "T0",
+          "status": "pass",
+          "observed_text": "BIONIC BEAVER"
+        },
+        {
+          "text_id": "T1",
+          "status": "pass",
+          "observed_text": "BLISTERING BLUEGRASS BEATS"
+        },
+        {
+          "text_id": "T2",
+          "status": "pass",
+          "observed_text": "TAIL SLAP"
+        },
+        {
+          "text_id": "T3",
+          "status": "pass",
+          "observed_text": "RELEASE THE KITS"
+        },
+        {
+          "text_id": "T4",
+          "status": "pass",
+          "observed_text": "COPPER WIRE"
+        },
+        {
+          "text_id": "T5",
+          "status": "pass",
+          "observed_text": "TEETH IN THE GEARBOX"
+        },
+        {
+          "text_id": "T6",
+          "status": "pass",
+          "observed_text": "BANJO  vs  CHIP FIDDLE"
+        },
+        {
+          "text_id": "T7",
+          "status": "pass",
+          "observed_text": "THREE-WAY PICK OFF"
+        },
+        {
+          "text_id": "T8",
+          "status": "pass",
+          "observed_text": "WHO TOUCHED THE TEMPO?"
+        },
+        {
+          "text_id": "T9",
+          "status": "pass",
+          "observed_text": "BIG CHISEL"
+        },
+        {
+          "text_id": "T10",
+          "status": "pass",
+          "observed_text": "PIP"
+        },
+        {
+          "text_id": "T11",
+          "status": "pass",
+          "observed_text": "GNAWBERT"
+        },
+        {
+          "text_id": "T12",
+          "status": "pass",
+          "observed_text": "REWIND THE DAM"
+        },
+        {
+          "text_id": "T13",
+          "status": "pass",
+          "observed_text": "ALL PAWS ON DECK"
+        },
+        {
+          "text_id": "T14",
+          "status": "pass",
+          "observed_text": "OVERDRIVE"
+        },
+        {
+          "text_id": "T15",
+          "status": "pass",
+          "observed_text": "THE LODGE HAS LIFT-OFF"
+        },
+        {
+          "text_id": "T16",
+          "status": "pass",
+          "observed_text": "UP THE CREEK"
+        },
+        {
+          "text_id": "T17",
+          "status": "pass",
+          "observed_text": "THE BRAKES WERE WOOD"
+        },
+        {
+          "text_id": "T18",
+          "status": "pass",
+          "observed_text": "THE END"
+        },
+        {
+          "text_id": "T19",
+          "status": "pass",
+          "observed_text": "... ONE MORE?"
+        },
+        {
+          "text_id": "T20",
+          "status": "pass",
+          "observed_text": "PIP SAID FASTER"
+        },
+        {
+          "text_id": "T21",
+          "status": "pass",
+          "observed_text": "DAM OVERDRIVE"
+        }
+      ]
+    },
+    "collection_consistency": {
+      "status": "pass",
+      "collection_id": "Blistering",
+      "baseline_ref": "Dam-Paddles.mp4",
+      "dimensions_checked": [
+        "stage",
+        "palette",
+        "titles"
+      ]
+    },
+    "creative_deviations": {
+      "status": "not_applicable",
+      "items": []
+    },
+    "reviewer": "Codex",
+    "reviewer_kind": "assistant",
+    "decision": "hold",
+    "advisories": [],
+    "counts": "0 imported stills, 1 continuous procedural shot, 3 visible change groups by function: title, crowd and nameplates. Evidence in QA-River."
+  },
+  "provenance": {
+    "source_kind": "procedural_animation",
+    "created_for_archive": false,
+    "asset_ref": "Dam-River.mp4",
+    "asset_sha256": "8c6ca4540269869f5f0d014fb6b47df2b8130261869576bba6743b8dabbe21c1"
+  }
+}
